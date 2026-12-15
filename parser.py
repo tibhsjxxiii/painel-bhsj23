@@ -42,6 +42,8 @@ def canonicalize_mun(raw):
 def _clean(v):
     if v is None:
         return None
+    if isinstance(v, float) and pd.isna(v):
+        return None
     s = str(v).strip()
     return s if s else None
 
@@ -249,9 +251,12 @@ def parse_year_sheet(df, year):
     return {"expeditions": expeditions, "specialties": specialties, "exams": exams}
 
 def time_to_minutes(time_str):
-    """Converte formato HH:MM ou H:MM para minutos totais."""
+    """Converte formato HH:MM, H:MM, HH:MM:SS ou datetime.time para minutos totais."""
     if not time_str or (isinstance(time_str, float) and pd.isna(time_str)):
         return 0
+    # Handle datetime.time objects (from pandas reading time columns)
+    if hasattr(time_str, 'hour') and hasattr(time_str, 'minute'):
+        return time_str.hour * 60 + time_str.minute
     time_str = str(time_str).strip()
     if not time_str or time_str == "-":
         return 0
@@ -276,9 +281,12 @@ def extract_navigation_data(ods_path):
             row = df.iloc[idx]
             ano = row[0]
             num_exp = row[1]
+            municipio = row[2]  # Cidade Destino
             comunidade = row[3]
             nav_ida = row[6]  # Navegação Ida
             nav_volta = row[9]  # Navegação Volta
+            observacoes = row[12]  # Observações Gerais
+            diesel = row[11]  # Consumo de Diesel (Ida e Volta)
 
             # Validar ano (deve ser número)
             if not ano or (isinstance(ano, float) and pd.isna(ano)):
@@ -290,23 +298,47 @@ def extract_navigation_data(ods_path):
 
             if 2020 <= ano <= 2030:
                 # Extrair número da expedição (ex: "2ª Expedição" -> 2)
-                try:
-                    num_match = re.search(r'(\d+)', str(num_exp))
+                # Tratar caso especial "Expedição Extra"
+                num = None
+                num_exp_str = str(num_exp).strip()
+                if 'EXTRA' in num_exp_str.upper() or 'Extra' in num_exp_str:
+                    # Para expedição extra, usar um identificador especial
+                    num = "EXTRA"
+                else:
+                    num_match = re.search(r'(\d+)', num_exp_str)
                     if num_match:
                         num = int(num_match.group(1))
                     else:
                         continue
-                except:
-                    continue
 
                 key = f"{ano}_{num}"
                 ida_min = time_to_minutes(nav_ida)
                 volta_min = time_to_minutes(nav_volta)
 
+                # Limpar observações - converter NaN para string vazia
+                if observacoes is None or (isinstance(observacoes, float) and pd.isna(observacoes)):
+                    obs_clean = ""
+                else:
+                    obs_clean = str(observacoes).strip()
+                    if obs_clean.lower() == "nan":
+                        obs_clean = ""
+
+                # Processar consumo de diesel
+                if diesel is None or (isinstance(diesel, float) and pd.isna(diesel)):
+                    diesel_clean = None
+                else:
+                    try:
+                        diesel_clean = float(str(diesel).replace(',', '.').strip())
+                    except:
+                        diesel_clean = None
+
                 navigation[key] = {
+                    "municipio": _clean(municipio),
                     "comunidade": _clean(comunidade),
                     "idaMin": ida_min,
                     "voltaMin": volta_min,
+                    "observacoes": obs_clean,
+                    "diesel": diesel_clean,
                 }
 
     except Exception as e:

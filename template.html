@@ -14,7 +14,7 @@
 <style>
 :root{
   /* Light theme (default) */
-  --bg:#ffffff; --panel:#ffffff; --panel-2:#f9f8f7;
+  --bg:#fdfbf7; --panel:#ffffff; --panel-2:#f5f2eb;
   --navy:#0f2a4a; --navy-2:#173a63; --navy-soft:#e8edf3;
   --gold:#b8934a; --gold-dim:rgba(184,147,74,0.12);
   --teal:#1a5d50; --teal-dim:rgba(26,93,80,0.10);
@@ -31,6 +31,21 @@
   --chart-grid-color:rgba(15,42,74,0.05);
   --chart-line-primary:#0f2a4a;
   --chart-legend-text:#14202e;
+
+  /* Chart palette variables (light) - Pie/Doughnut */
+  --chart-pie-1:#0f2a4a; --chart-pie-2:#b8934a; --chart-pie-3:#0e8f6f;
+  --chart-pie-4:#a9564a; --chart-pie-5:#7a5ea8; --chart-pie-6:#3f7fa6;
+  --chart-pie-7:#e0917f; --chart-pie-8:#2f6d4e; --chart-pie-9:#8bd450;
+  --chart-pie-10:#d9c07e; --chart-pie-11:#4f9e78; --chart-pie-12:#173a63;
+
+  /* Chart palette variables (light) - Category bars */
+  --chart-cat-1:#0e8f6f; --chart-cat-2:#173a63; --chart-cat-3:#b8934a;
+  --chart-cat-4:#a9564a; --chart-cat-5:#7a5ea8; --chart-cat-6:#4f9e78;
+  --chart-cat-7:#3f7fa6;
+
+  /* Chart palette variables (light) - Exam averages */
+  --chart-exam-avg-1:#b8934a; --chart-exam-avg-2:#173a63; --chart-exam-avg-3:#0e8f6f;
+  --chart-exam-avg-4:#7a5ea8; --chart-exam-avg-5:#a9564a; --chart-exam-avg-6:#3f7fa6;
 
   /* Fluid typography scale */
   --fs-xs:clamp(0.65rem,0.6rem+0.25vw,0.75rem);
@@ -67,16 +82,31 @@
     --navy-text:var(--bg);
 
     /* Chart theme variables (dark) */
-    --chart-axis-text:#e8edf3;
+    --chart-axis-text:#f0f3f7;
     --chart-grid-color:rgba(255,255,255,0.08);
     --chart-line-primary:#e8edf3;
-    --chart-legend-text:#e8edf3;
+    --chart-legend-text:#f0f3f7;
+
+    /* Chart palette variables (dark) - Pie/Doughnut */
+    --chart-pie-1:#e8edf3; --chart-pie-2:#c9a85c; --chart-pie-3:#2ec4b6;
+    --chart-pie-4:#e57c6b; --chart-pie-5:#7aa8a0; --chart-pie-6:#6ab0c8;
+    --chart-pie-7:#d9a85c; --chart-pie-8:#4fc49e; --chart-pie-9:#a8d46a;
+    --chart-pie-10:#d9c87e; --chart-pie-11:#6fd498; --chart-pie-12:#b8c5d6;
+
+    /* Chart palette variables (dark) - Category bars */
+    --chart-cat-1:#2ec4b6; --chart-cat-2:#b8c5d6; --chart-cat-3:#c9a85c;
+    --chart-cat-4:#e57c6b; --chart-cat-5:#7aa8a0; --chart-cat-6:#6fd498;
+    --chart-cat-7:#6ab0c8;
+
+    /* Chart palette variables (dark) - Exam averages */
+    --chart-exam-avg-1:#c9a85c; --chart-exam-avg-2:#b8c5d6; --chart-exam-avg-3:#2ec4b6;
+    --chart-exam-avg-4:#7aa8a0; --chart-exam-avg-5:#e57c6b; --chart-exam-avg-6:#6ab0c8;
   }
 }
 
 /* Allow manual theme override via data-theme attribute */
 :root[data-theme="light"]{
-  --bg:#ffffff; --panel:#ffffff; --panel-2:#f9f8f7;
+  --bg:#fdfbf7; --panel:#ffffff; --panel-2:#f5f2eb;
   --navy:#0f2a4a; --navy-2:#173a63; --navy-soft:#e8edf3;
   --gold:#b8934a; --gold-dim:rgba(184,147,74,0.12);
   --teal:#1a5d50; --teal-dim:rgba(26,93,80,0.10);
@@ -91,6 +121,18 @@
   --chart-grid-color:rgba(15,42,74,0.05);
   --chart-line-primary:#0f2a4a;
   --chart-legend-text:#14202e;
+  /* Chart palette variables (light) - Pie/Doughnut */
+  --chart-pie-1:#0f2a4a; --chart-pie-2:#b8934a; --chart-pie-3:#0e8f6f;
+  --chart-pie-4:#a9564a; --chart-pie-5:#7a5ea8; --chart-pie-6:#3f7fa6;
+  --chart-pie-7:#e0917f; --chart-pie-8:#2f6d4e; --chart-pie-9:#8bd450;
+  --chart-pie-10:#d9c07e; --chart-pie-11:#4f9e78; --chart-pie-12:#173a63;
+  /* Chart palette variables (light) - Category bars */
+  --chart-cat-1:#0e8f6f; --chart-cat-2:#173a63; --chart-cat-3:#b8934a;
+  --chart-cat-4:#a9564a; --chart-cat-5:#7a5ea8; --chart-cat-6:#4f9e78;
+  --chart-cat-7:#3f7fa6;
+  /* Chart palette variables (light) - Exam averages */
+  --chart-exam-avg-1:#b8934a; --chart-exam-avg-2:#173a63; --chart-exam-avg-3:#0e8f6f;
+  --chart-exam-avg-4:#7a5ea8; --chart-exam-avg-5:#a9564a; --chart-exam-avg-6:#3f7fa6;
 }
 :root[data-theme="dark"]{
   --bg:#0b1a2e; --panel:#11243d; --panel-2:#0f1f38;
@@ -105,10 +147,22 @@
   --overlay-bg:rgba(0,0,0,0.55);
   --navy-text:var(--bg);
   /* Chart theme variables (dark) */
-  --chart-axis-text:#e8edf3;
+  --chart-axis-text:#f0f3f7;
   --chart-grid-color:rgba(255,255,255,0.08);
   --chart-line-primary:#e8edf3;
-  --chart-legend-text:#e8edf3;
+  --chart-legend-text:#f0f3f7;
+  /* Chart palette variables (dark) - Pie/Doughnut */
+  --chart-pie-1:#e8edf3; --chart-pie-2:#c9a85c; --chart-pie-3:#2ec4b6;
+  --chart-pie-4:#e57c6b; --chart-pie-5:#7aa8a0; --chart-pie-6:#6ab0c8;
+  --chart-pie-7:#d9a85c; --chart-pie-8:#4fc49e; --chart-pie-9:#a8d46a;
+  --chart-pie-10:#d9c87e; --chart-pie-11:#6fd498; --chart-pie-12:#b8c5d6;
+  /* Chart palette variables (dark) - Category bars */
+  --chart-cat-1:#2ec4b6; --chart-cat-2:#b8c5d6; --chart-cat-3:#c9a85c;
+  --chart-cat-4:#e57c6b; --chart-cat-5:#7aa8a0; --chart-cat-6:#6fd498;
+  --chart-cat-7:#6ab0c8;
+  /* Chart palette variables (dark) - Exam averages */
+  --chart-exam-avg-1:#c9a85c; --chart-exam-avg-2:#b8c5d6; --chart-exam-avg-3:#2ec4b6;
+  --chart-exam-avg-4:#7aa8a0; --chart-exam-avg-5:#e57c6b; --chart-exam-avg-6:#6ab0c8;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
@@ -183,6 +237,35 @@ footer.app-footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--li
 .comp-content ul li{padding:6px 0;color:var(--text);font-size:0.9rem;border-bottom:1px solid var(--line-2,rgba(231,229,223,0.5));}
 .comp-content ul li:last-child{border-bottom:none;}
 .mobile-nav-toggle{display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;width:38px;height:38px;align-items:center;justify-content:center;color:var(--navy);cursor:pointer;flex-shrink:0;box-shadow:var(--shadow);}
+
+/* MapLibre/Mapbox GL popup theme override */
+.maplibregl-popup-content,
+.mapboxgl-popup-content{
+  background:var(--panel) !important;
+  color:var(--text) !important;
+  border-radius:10px !important;
+  box-shadow:var(--shadow-lg) !important;
+  padding:12px 16px !important;
+  max-width:280px !important;
+}
+.maplibregl-popup-tip,
+.mapboxgl-popup-tip{
+  border-top-color:var(--panel) !important;
+}
+.maplibregl-popup-close-button,
+.mapboxgl-popup-close-button{
+  color:var(--muted) !important;
+  background:var(--panel-2) !important;
+  border-radius:50% !important;
+  width:24px !important;
+  height:24px !important;
+  line-height:20px !important;
+}
+.maplibregl-popup-close-button:hover,
+.mapboxgl-popup-close-button:hover{
+  background:var(--danger-dim) !important;
+  color:var(--danger) !important;
+}
 .mobile-nav-toggle svg{width:20px;height:20px;}
 .sidebar-backdrop{display:none;}
 @media(max-width:820px){
@@ -218,7 +301,7 @@ footer.app-footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--li
 .sidebar-live{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2.2s ease-in-out infinite;margin-bottom:12px;}
 
 /* Sidebar theme variables - defaults (light) */
-:root{ --sidebar-bg: var(--navy); --sidebar-text-muted: rgba(255,255,255,0.6); --sidebar-text-hover: #fff; --sidebar-hover-bg: rgba(255,255,255,0.06); }
+:root{ --sidebar-bg: var(--navy); --sidebar-text-muted: rgba(255,255,255,0.6); --sidebar-text-hover: var(--navy-text); --sidebar-hover-bg: rgba(255,255,255,0.06); }
 
 /* Dark mode sidebar overrides */
 :root[data-theme="dark"]{ --sidebar-bg: var(--panel); --sidebar-text-muted: var(--muted); --sidebar-text-hover: var(--text); --sidebar-hover-bg: rgba(255,255,255,0.08); }
@@ -266,7 +349,7 @@ select#langSel{background:var(--panel);color:var(--text);border:1px solid var(--
 .chart-type-toggle button:hover:not(.active){background:rgba(15,42,74,0.08);color:var(--navy);}
 .info-icon{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:var(--navy-soft);color:var(--navy);font-size:0.62rem;font-style:italic;font-family:Georgia,serif;cursor:pointer;border:none;flex-shrink:0;}
 .info-icon:hover{background:var(--gold);color:#fff;}
-.info-popover{position:absolute;background:var(--navy);color:#fff;font-size:0.76rem;padding:10px 13px;border-radius:8px;max-width:270px;box-shadow:0 10px 28px rgba(0,0,0,0.3);z-index:9998;line-height:1.5;}
+.info-popover{position:absolute;background:var(--panel);color:var(--text);font-size:0.76rem;padding:10px 13px;border-radius:8px;max-width:270px;box-shadow:0 10px 28px rgba(0,0,0,0.3);z-index:9998;line-height:1.5;border:1px solid var(--line);}
 .panel-sub{color:var(--muted);font-size:0.8rem;margin-bottom:10px;}
 
 .dash-grid-v2{display:flex;flex-direction:column;gap:16px;height:calc(100vh - 100px);}
@@ -428,7 +511,10 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
 
           <!-- Viagens da Expedição (Compacto) -->
           <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="tripInfoTitle">Viagens da Expedição</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
+              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
+            </div>
             <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
           </div>
 
@@ -573,8 +659,11 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div class="stack">
         <div class="bignum-row">
           <div class="bignum"><div class="v mono" id="bigNavHoras">—</div><div class="l" data-i18n="navBigHoras">Horas Navegando</div></div>
+          <div class="bignum"><div class="v mono" id="bigNavKm">—</div><div class="l" data-i18n="navBigKm">Distância Navegada</div><button class="info-icon" data-info="infoNavKm" style="margin-left:6px;vertical-align:top;">?</button></div>
           <div class="bignum"><div class="v mono" id="bigNavDias">—</div><div class="l" data-i18n="navBigDias">Média de Dias por Expedição</div></div>
-          <div class="bignum"><div class="v mono" id="bigNavIncidente">—</div><div class="l" data-i18n="navBigIncidente">Horas Perdidas (Incidentes)</div></div>
+          <div class="bignum"><div class="v mono" id="bigNavDieselTotal">—</div><div class="l" data-i18n="navDieselTotal">Total de Diesel</div></div>
+          <div class="bignum"><div class="v mono" id="bigNavDieselMedia">—</div><div class="l" data-i18n="navDieselMedia">Média por Expedição</div></div>
+          <div class="bignum"><div class="v mono" id="bigNavDieselMissoes">—</div><div class="l" data-i18n="navDieselMissoes">Expedições com Dados</div></div>
         </div>
         <div class="panel">
           <div class="panel-title"><span data-i18n="navMapTitle">Mapa das Expedições</span><button class="info-icon" data-info="infoNavMap">i</button></div>
@@ -590,11 +679,16 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           <div class="panel-title"><span data-i18n="navHighlightTitle">Destaques Operacionais</span></div>
           <div id="navHighlightBody"></div>
         </div>
+        <div class="panel" id="navDieselPanel" style="display:none;">
+          <div class="panel-title"><span data-i18n="navDieselTitle">Consumo de Diesel</span></div>
+          <div class="panel-sub" data-i18n="navDieselSub">Consumo de diesel por expedição (apenas 2026). Dados de 2025 não disponíveis.</div>
+          <div id="navDieselBody"></div>
+        </div>
         <div class="panel">
           <div class="panel-title"><span data-i18n="navTableTitle">Detalhamento por Expedição</span></div>
           <table><thead><tr>
             <th data-i18n="colExp">Expedição</th><th data-i18n="colMun">Município / Comunidade</th>
-            <th data-i18n="navColDias">Dias</th><th data-i18n="navColIda">Ida</th><th data-i18n="navColVolta">Volta</th><th data-i18n="navColNota">Observação</th>
+            <th data-i18n="navColDias">Dias</th><th data-i18n="navColIda">Ida</th><th data-i18n="navColVolta">Volta</th><th data-i18n="navColKm">Distância (km)</th><button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button><th data-i18n="navColDiesel">Consumo Diesel (L)</th>
           </tr></thead><tbody id="navTableBody"></tbody></table>
         </div>
       </div>
@@ -903,7 +997,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           <section class="report-section">
             <h2>4. <span data-i18n="reportS4">Ranking de Municípios Atendidos</span></h2>
             <table>
-              <thead><tr><th data-i18n="colMun">Município</th><th data-i18n="colExp">Expedições</th><th data-i18n="colDiasAtendimento">Dias Atendimento</th><th data-i18n="colGeral">Atendimento Geral</th></tr></thead>
+              <thead><tr><th data-i18n="colMun">Município</th><th data-i18n="colExp">Expedições</th><th data-i18n="colDiasAtendimento">Dias Atendimento</th><th data-i18n="colGeral">Atendimento Geral</th><th data-i18n="navColDiesel">Consumo Diesel (L)</th></tr></thead>
               <tbody id="reportRankBody"></tbody>
             </table>
           </section>
@@ -1109,7 +1203,7 @@ function gerarComparativo(exps) {
     const v26 = spec2026[s] || 0;
     const med25 = Math.round(v25 / exp2025.length);
     const med26 = Math.round(v26 / exp2026.length);
-    const var_ = v25 > 0 ? (((v26 - v25) / v25) * 100).toFixed(1) : '—';
+    const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
     htmlSpec += `<tr><td>${s}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-especialidades').innerHTML = htmlSpec;
@@ -1134,7 +1228,7 @@ function gerarComparativo(exps) {
     const v26 = exam2026[ex] || 0;
     const med25 = Math.round(v25 / exp2025.length);
     const med26 = Math.round(v26 / exp2026.length);
-    const var_ = v25 > 0 ? (((v26 - v25) / v25) * 100).toFixed(1) : '—';
+    const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
     htmlExam += `<tr><td>${ex}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-exames').innerHTML = htmlExam;
@@ -1153,7 +1247,7 @@ function gerarComparativo(exps) {
     const v26 = dados[2026];
     const med25 = Math.round(v25 / exp2025.length);
     const med26 = Math.round(v26 / exp2026.length);
-    const var_ = v25 > 0 ? (((v26 - v25) / v25) * 100).toFixed(1) : '—';
+    const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
     htmlTipos += `<tr><td>${tipo}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-atendimentos').innerHTML = htmlTipos;
@@ -1163,7 +1257,7 @@ function gerarComparativo(exps) {
   const cirMed2026 = exp2026.reduce((s, e) => s + (e.cirMedia || 0), 0);
   const medCirMed2025 = Math.round(cirMed2025 / exp2025.length);
   const medCirMed2026 = Math.round(cirMed2026 / exp2026.length);
-  const varCirMed = cirMed2025 > 0 ? (((cirMed2026 - cirMed2025) / cirMed2025) * 100).toFixed(1) : '—';
+  const varCirMed = medCirMed2025 > 0 ? (((medCirMed2026 - medCirMed2025) / medCirMed2025) * 100).toFixed(1) : '—';
   const htmlCirMed = `<tr><td>Cirurgias de Média Complexidade</td><td style="text-align: right;">${cirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirMed >= 0 || varCirMed === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varCirMed === '—' ? '—' : (varCirMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirMed) + '%'}</td></tr>`;
   document.getElementById('table-cirmedia').innerHTML = htmlCirMed;
 
@@ -1172,7 +1266,7 @@ function gerarComparativo(exps) {
   const cirBax2026 = exp2026.reduce((s, e) => s + (e.cirBaixa || 0), 0);
   const medCirBax2025 = Math.round(cirBax2025 / exp2025.length);
   const medCirBax2026 = Math.round(cirBax2026 / exp2026.length);
-  const varCirBax = cirBax2025 > 0 ? (((cirBax2026 - cirBax2025) / cirBax2025) * 100).toFixed(1) : '—';
+  const varCirBax = medCirBax2025 > 0 ? (((medCirBax2026 - medCirBax2025) / medCirBax2025) * 100).toFixed(1) : '—';
   const htmlCirBax = `<tr><td>Cirurgias de Baixa Complexidade</td><td style="text-align: right;">${cirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirBax >= 0 || varCirBax === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varCirBax === '—' ? '—' : (varCirBax >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirBax) + '%'}</td></tr>`;
   document.getElementById('table-cirbaixa').innerHTML = htmlCirBax;
 
@@ -1181,7 +1275,7 @@ function gerarComparativo(exps) {
   const farm2026 = exp2026.reduce((s, e) => s + (e.farm || 0), 0);
   const medFarm2025 = Math.round(farm2025 / exp2025.length);
   const medFarm2026 = Math.round(farm2026 / exp2026.length);
-  const varFarm = farm2025 > 0 ? (((farm2026 - farm2025) / farm2025) * 100).toFixed(1) : '—';
+  const varFarm = medFarm2025 > 0 ? (((medFarm2026 - medFarm2025) / medFarm2025) * 100).toFixed(1) : '—';
   const htmlFarm = `<tr><td>Medicamentos/Farmácia</td><td style="text-align: right;">${farm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${farm2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varFarm >= 0 || varFarm === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varFarm === '—' ? '—' : (varFarm >= 0 ? '▲' : '▼') + ' ' + Math.abs(varFarm) + '%'}</td></tr>`;
   document.getElementById('table-farmacia').innerHTML = htmlFarm;
 
@@ -1190,14 +1284,15 @@ function gerarComparativo(exps) {
   const alim2026 = exp2026.reduce((s, e) => s + (e.alim || 0), 0);
   const medAlim2025 = Math.round(alim2025 / exp2025.length);
   const medAlim2026 = Math.round(alim2026 / exp2026.length);
-  const varAlim = alim2025 > 0 ? (((alim2026 - alim2025) / alim2025) * 100).toFixed(1) : '—';
+  const varAlim = medAlim2025 > 0 ? (((medAlim2026 - medAlim2025) / medAlim2025) * 100).toFixed(1) : '—';
   const htmlAlim = `<tr><td>Alimentação</td><td style="text-align: right;">${alim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${alim2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varAlim >= 0 || varAlim === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varAlim === '—' ? '—' : (varAlim >= 0 ? '▲' : '▼') + ' ' + Math.abs(varAlim) + '%'}</td></tr>`;
   document.getElementById('table-alimentacao').innerHTML = htmlAlim;
 
   // PACIENTES ÚNICOS
   const medPac2025 = Math.round(pac2025 / exp2025.length);
   const medPac2026 = Math.round(pac2026 / exp2026.length);
-  const htmlPac = `<tr><td>Pacientes Únicos</td><td style="text-align: right;">${pac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${pac2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varPac >= 0 ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varPac >= 0 ? '▲' : '▼'} ${Math.abs(varPac)}%</td></tr>`;
+  const varPacMed = medPac2025 > 0 ? (((medPac2026 - medPac2025) / medPac2025) * 100).toFixed(1) : '—';
+  const htmlPac = `<tr><td>Pacientes Únicos</td><td style="text-align: right;">${pac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${pac2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varPacMed >= 0 || varPacMed === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varPacMed === '—' ? '—' : (varPacMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varPacMed) + '%'}</td></tr>`;
   document.getElementById('table-pacientes').innerHTML = htmlPac;
 }
 
@@ -1327,7 +1422,6 @@ function currentExams(){
 }
 
 const CAT_KEYS = ['consultas','odonto','exames','naoMed','farm','oft','proc'];
-const CAT_COLORS = ['#0e8f6f','#173a63','#b8934a','#a9564a','#7a5ea8','#4f9e78','#3f7fa6'];
 const CAT_LABELS_I18N = {
   pt:["Consultas","Odontologia","Exames","Enfermagem","Farmácia","Oftalmologia","Procedimentos"],
   en:["Consultations","Dentistry","Exams","Nursing","Pharmacy","Ophthalmology","Procedures"],
@@ -1476,18 +1570,26 @@ const I18N = {
   navNavegacao:"Navegação",
   navBigHoras:"Horas Navegando",
   navBigDias:"Média de Dias por Expedição",
-  navBigIncidente:"Horas Perdidas (Incidentes)",
   navBigKm:"Distância Percorrida (estimada)",
   navMn:"milhas náuticas",
   navChartTitle:"Navegação por Expedição — Ida vs. Volta",
   navChartSub:"Horas de navegação de ida e de volta, na ordem cronológica das expedições.",
   infoNavChart:"Cada barra mostra quantas horas o barco navegou na ida e na volta daquela expedição. Diferenças grandes entre ida e volta podem indicar corrente do rio, parada em mais de uma comunidade, ou algum imprevisto operacional.",
+  infoNavKm:"A distância em km é uma ESTIMATIVA baseada no tempo real de navegação (ida + volta) multiplicado pela velocidade média calibrada de 14,15 km/h. Esta velocidade foi calculada a partir de expedições com distância fluvial conhecida (Tefé e Novo Aripuanã). O barco não navega em linha reta — segue o curso dos rios com curvas, correntezas na descida e subida, e paradas em comunidades. Os valores reais podem variar.",
   navHighlightTitle:"Destaques Operacionais",
   navTableTitle:"Detalhamento por Expedição",
   navColDias:"Dias",
   navColIda:"Ida",
   navColVolta:"Volta",
-  navColNota:"Observação",
+  navColKm:"Distância (km) (estimada)",
+  navColDiesel:"Consumo Diesel (L)",
+  navDieselTitle:"Consumo de Diesel",
+  navDieselSub:"Consumo de diesel por expedição (apenas 2026). Dados de 2025 não disponíveis.",
+  navDieselTotal:"Total de Diesel:",
+  navDieselMedia:"Média por Expedição:",
+  navDieselMissoes:"Expedições com Dados:",
+  navDieselAviso:"Dados de consumo de diesel disponíveis apenas para 2026. Dados de 2025 não foram registrados.",
+  navDieselSemInfo:"Sem informações",
   graphsTitle:"Gráficos Interativos",
   chartCompTitle:"Comparativo 2025 vs 2026",
   chartPieTitle:"Distribuição 2026",
@@ -1681,18 +1783,27 @@ const I18N = {
   navNavegacao:"Navigation",
   navBigHoras:"Hours Navigated",
   navBigDias:"Average Days per Expedition",
-  navBigIncidente:"Hours Lost (Incidents)",
   navBigKm:"Distance Traveled (estimated)",
   navMn:"nautical miles",
   navChartTitle:"Navigation by Expedition — Outbound vs. Return",
   navChartSub:"Outbound and return navigation hours, in chronological order of expeditions.",
   infoNavChart:"Each bar shows how many hours the boat navigated outbound and on the return of that expedition. Large differences between the two can indicate river current, a stop at more than one community, or an operational incident.",
+  infoNavKm:"The distance in km is an ESTIMATE based on actual navigation time (outbound + return) multiplied by the calibrated average speed of 14.15 km/h. This speed was calculated from expeditions with known river distances (Tefé and Novo Aripuanã). The boat does not travel in a straight line — it follows the river course with curves, currents on the way down and up, and stops at communities. Actual values may vary.",
   navHighlightTitle:"Operational Highlights",
   navTableTitle:"Expedition Breakdown",
   navColDias:"Days",
   navColIda:"Outbound",
   navColVolta:"Return",
+  navColKm:"Distance (km) (estimated)",
   navColNota:"Note",
+  navColDiesel:"Diesel Consumption (L)",
+  navDieselTitle:"Diesel Consumption",
+  navDieselSub:"Diesel consumption per expedition (2026 only). 2025 data not available.",
+  navDieselTotal:"Total Diesel:",
+  navDieselMedia:"Average per Expedition:",
+  navDieselMissoes:"Expeditions with Data:",
+  navDieselAviso:"Diesel consumption data available only for 2026. 2025 data not recorded.",
+  navDieselSemInfo:"No data available",
   graphsTitle:"Interactive Graphs",
   chartCompTitle:"Comparison 2025 vs 2026",
   chartPieTitle:"Distribution 2026",
@@ -1702,7 +1813,7 @@ const I18N = {
   chartMediaExp:"Avg/Exp",
   tripInfoTitle:"Expedition Travel",
   tripInfoSub:"The boat's navigation time (based on departure/arrival times) — see the Navigation menu for the full breakdown.",
-  infoTripInfo:"Summary of how much time the boat spends navigating, calculated from each expedition's departure and arrival times. * Distance is a straight-line estimate (Manaus to each municipality, round trip) — the actual river distance is greater, since the river winds.",
+  infoTripInfo:"Summary of how much time the boat spends navigating, calculated from each expedition's departure and arrival times. * Distance uses actual navigation time per expedition multiplied by an average speed of 14.15 km/h — calibrated from 2 destinations with known real river distance (Tefé and Novo Aripuanã). Since it uses real time, this estimate already reflects river curves, unlike a simple straight-line distance on the map.",
   navLongest:"Longest expedition by navigation time",
   navMostIncident:"Expedition with the most downtime",
   navMapTitle:"Expedition Map",
@@ -1826,6 +1937,7 @@ const I18N = {
   colMun:"Gemeinde",colExp:"Expeditionen",colDiasAtendimento:"Servicetage",colGeral:"Gesamtbehandlungen",
   diasExpTitle:"Gesamttage der Expeditionen",infoDiasExp:"Gesamttage, die das Boot navigiert hat (einschließlich Hinfahrt, Rückfahrt und Stopps).",
   diasAtendTitle:"Gesamttage für Serviceleistungen",infoDiasAtend:"Gesamttage, die in den besuchten Gemeinden für medizinische Dienstleistungen aufgewendet wurden.",
+  diasAtendLabel:"Diensttage",
   insightsAutoTitle:"Automatische Highlights",insightsAutoSub:"Erstellt aus den Daten des gewählten Zeitraums",
   aiTitle:"Datenassistent",aiSub:"Fragen Sie zu Fachrichtungen, Untersuchungen, Kategorien oder Gemeinden — sofortige Berechnung, ohne Internet.",
   aiPlaceholder:"Z. B.: Was ist der Durchschnitt der chirurgischen Beratungen?",aiAskBtn:"Fragen",
@@ -1871,18 +1983,26 @@ const I18N = {
   navNavegacao:"Navigation",
   navBigHoras:"Navigationsstunden",
   navBigDias:"Durchschnittliche Tage pro Expedition",
-  navBigIncidente:"Verlorene Stunden (Zwischenfälle)",
   navBigKm:"Zurückgelegte Strecke (geschätzt)",
   navMn:"Seemeilen",
   navChartTitle:"Navigation pro Expedition — Hin- vs. Rückfahrt",
   navChartSub:"Navigationsstunden der Hin- und Rückfahrt, in chronologischer Reihenfolge der Expeditionen.",
   infoNavChart:"Jeder Balken zeigt, wie viele Stunden das Boot bei der Hin- und Rückfahrt dieser Expedition navigiert ist. Große Unterschiede können auf Flussströmung, einen Halt an mehr als einer Gemeinde oder einen Betriebsvorfall hinweisen.",
+  infoNavKm:"Die Distanz in km ist eine SCHÄTZUNG basierend auf der tatsächlichen Navigationszeit (Hin- + Rückfahrt) multipliziert mit der kalibrierten Durchschnittsgeschwindigkeit von 14,15 km/h. Diese Geschwindigkeit wurde aus Expeditionen mit bekannten Flussstrecken (Tefé und Novo Aripuanã) berechnet. Das Boot fährt nicht in gerader Linie — es folgt dem Flusslauf mit Kurven, Strömungen tal- und bergauf sowie Stopps in Gemeinden. Die tatsächlichen Werte können abweichen.",
   navHighlightTitle:"Betriebliche Highlights",
   navTableTitle:"Aufschlüsselung nach Expedition",
   navColDias:"Tage",
   navColIda:"Hinfahrt",
   navColVolta:"Rückfahrt",
-  navColNota:"Anmerkung",
+  navColKm:"Distanz (km) (geschätzt)",
+  navColDiesel:"Dieselverbrauch (L)",
+  navDieselTitle:"Dieselverbrauch",
+  navDieselSub:"Dieselverbrauch pro Expedition (nur 2026). Daten für 2025 nicht verfügbar.",
+  navDieselTotal:"Gesamt Diesel:",
+  navDieselMedia:"Durchschnitt pro Expedition:",
+  navDieselMissoes:"Expeditionen mit Daten:",
+  navDieselAviso:"Daten zum Dieselverbrauch nur für 2026 verfügbar. Daten für 2025 nicht erfasst.",
+  navDieselSemInfo:"Keine Daten verfügbar",
   graphsTitle:"Interaktive Grafiken",
   chartCompTitle:"Vergleich 2025 vs 2026",
   chartPieTitle:"Verteilung 2026",
@@ -1892,7 +2012,7 @@ const I18N = {
   chartMediaExp:"Ø/Exp",
   tripInfoTitle:"Expeditionsreisen",
   tripInfoSub:"Die Navigationszeit des Bootes (basierend auf Abfahrts-/Ankunftszeiten) — siehe Menü Navigation für die vollständige Aufschlüsselung.",
-  infoTripInfo:"Zusammenfassung der Navigationszeit des Bootes, berechnet aus den Abfahrts- und Ankunftszeiten jeder Expedition — eine von der Behandlungstabelle unabhängige Quelle.",
+  infoTripInfo:"Zusammenfassung der Navigationszeit des Bootes, berechnet aus den Abfahrts- und Ankunftszeiten jeder Expedition. * Die Distanz verwendet die tatsächliche Navigationszeit jeder Expedition multipliziert mit einer Durchschnittsgeschwindigkeit von 14,15 km/h — kalibriert anhand von 2 Zielen mit bekanntem realem Flussabstand (Tefé und Novo Aripuanã). Da echte Zeit verwendet wird, spiegelt diese Schätzung bereits Flusskurven wider, im Gegensatz zu einer einfachen Luftlinienentfernung auf der Karte.",
   navLongest:"Längste Expedition nach Navigationszeit",
   navMostIncident:"Expedition mit der meisten Ausfallzeit",
   navMapTitle:"Expeditionskarte",
@@ -2057,18 +2177,26 @@ const I18N = {
   navNavegacao:"Navegación",
   navBigHoras:"Horas Navegando",
   navBigDias:"Promedio de Días por Expedición",
-  navBigIncidente:"Horas Perdidas (Incidentes)",
   navBigKm:"Distancia Recorrida (estimada)",
   navMn:"millas náuticas",
   navChartTitle:"Navegación por Expedición — Ida vs. Vuelta",
   navChartSub:"Horas de navegación de ida y vuelta, en orden cronológico de las expediciones.",
   infoNavChart:"Cada barra muestra cuántas horas navegó el barco de ida y de vuelta en esa expedición. Diferencias grandes entre ida y vuelta pueden indicar corriente del río, parada en más de una comunidad, o algún incidente operativo.",
+  infoNavKm:"La distancia en km es una ESTIMACIÓN basada en el tiempo real de navegación (ida + vuelta) multiplicado por la velocidad promedio calibrada de 14,15 km/h. Esta velocidad se calculó a partir de expediciones con distancias fluviales conocidas (Tefé y Novo Aripuanã). El barco no navega en línea recta — sigue el curso de los ríos con curvas, corrientes en la bajada y subida, y paradas en comunidades. Los valores reales pueden variar.",
   navHighlightTitle:"Destacados Operativos",
   navTableTitle:"Detalle por Expedición",
   navColDias:"Días",
   navColIda:"Ida",
   navColVolta:"Vuelta",
-  navColNota:"Observación",
+  navColKm:"Distancia (km) (estimada)",
+  navColDiesel:"Consumo Diésel (L)",
+  navDieselTitle:"Consumo de Diésel",
+  navDieselSub:"Consumo de diésel por expedición (solo 2026). Datos de 2025 no disponibles.",
+  navDieselTotal:"Total de Diésel:",
+  navDieselMedia:"Promedio por Expedición:",
+  navDieselMissoes:"Expediciones con Datos:",
+  navDieselAviso:"Datos de consumo de diésel disponibles solo para 2026. Datos de 2025 no registrados.",
+  navDieselSemInfo:"Sin datos",
   graphsTitle:"Gráficos Interactivos",
   chartCompTitle:"Comparación 2025 vs 2026",
   chartPieTitle:"Distribución 2026",
@@ -2078,7 +2206,7 @@ const I18N = {
   chartMediaExp:"Promedio/Exp",
   tripInfoTitle:"Viajes de la Expedición",
   tripInfoSub:"Tiempo de navegación del barco (datos de horario de salida y llegada) — vea el menú Navegación para el detalle completo.",
-  infoTripInfo:"Resumen del tiempo que el barco pasa navegando, calculado a partir de los horarios de salida y llegada de cada expedición — dato independiente de la planilla de atenciones.",
+  infoTripInfo:"Resumen del tiempo que el barco pasa navegando, calculado a partir de los horarios de salida y llegada de cada expedición. * La distancia usa el tiempo real de navegación de cada expedición multiplicado por una velocidad media de 14,15 km/h — calibrada a partir de 2 destinos con distancia fluvial real conocida (Tefé y Novo Aripuanã). Como usa el tiempo real, esta estimación ya refleja las curvas del río, a diferencia de una simple distancia en línea recta en el mapa.",
   navLongest:"Expedición más larga en navegación",
   navMostIncident:"Expedición con más tiempo de parada",
   navMapTitle:"Mapa de las Expediciones",
@@ -2345,18 +2473,28 @@ const I18N = {
   navNavegacao:"Навигация",
   navBigHoras:"Часов в пути",
   navBigDias:"Среднее число дней на экспедицию",
-  navBigIncidente:"Часов потеряно (инциденты)",
   navBigKm:"Пройденное расстояние (оценка)",
   navMn:"морских миль",
   navChartTitle:"Навигация по экспедициям — Туда и обратно",
   navChartSub:"Часы навигации туда и обратно, в хронологическом порядке экспедиций.",
   infoNavChart:"Каждый столбец показывает, сколько часов судно шло туда и обратно в этой экспедиции. Большая разница между ними может указывать на течение реки, остановку более чем в одной общине или технический инцидент.",
+  infoNavKm:"Расстояние в км — это ОЦЕНКА, основанная на реальном времени навигации (туда + обратно), умноженной на калиброванную среднюю скорость 14,15 км/ч. Скорость вычислена по экспедициям с известными речными расстояниями (Тефэ и Ново Арипуанья). Судно не движется по прямой — оно следует по руслу реки с поворотами, течениями при спуске и подъеме, и остановками в общинах. Реальные значения могут отличаться.",
   navHighlightTitle:"Эксплуатационные показатели",
   navTableTitle:"Детализация по экспедициям",
   navColDias:"Дней",
   navColIda:"Туда",
   navColVolta:"Обратно",
+  navColKm:"Расстояние (км) (оценка)",
   navColNota:"Примечание",
+  navColDiesel:"Расход дизеля (L)",
+  diasAtendLabel:"Дни приема",
+  navDieselTitle:"Расход дизеля",
+  navDieselSub:"Расход дизеля на экспедицию (только 2026). Данные за 2025 отсутствуют.",
+  navDieselTotal:"Всего дизеля:",
+  navDieselMedia:"Среднее на экспедицию:",
+  navDieselMissoes:"Экспедиций с данными:",
+  navDieselAviso:"Данные о расходе дизеля доступны только для 2026. Данные за 2025 не зафиксированы.",
+  navDieselSemInfo:"Данных нет",
   graphsTitle:"Интерактивные графики",
   chartCompTitle:"Сравнение 2025 vs 2026",
   chartPieTitle:"Распределение 2026",
@@ -2449,7 +2587,7 @@ function applyI18n(){
   if(upd) upd.textContent = t.updatedPrefix + GENERATED_AT;
   const footerEl = document.querySelector('[data-i18n="footerText"]');
   if(footerEl && t.footerText) footerEl.textContent = t.footerText.replace('{date}', GENERATED_AT);
-  if(chartsInitialized){ renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(ALL_EXPEDITIONS); }
+  if(chartsInitialized){ renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(currentExpeditions()); }
 }
 
 /* ================= mobile nav toggle ================= */
@@ -2599,6 +2737,15 @@ async function exportViewPdf(viewName){
       const municipios = new Set(exp.map(d=>d.mun));
       const avgPerExp = exp.length? totalGeral/exp.length : 0;
 
+      // Calcular km navegados para o relatório
+      const withNavReport = exp.map(e=>({e, nav:getNavData(e)||{idaMin:0,voltaMin:0,extraMin:0}}));
+      const withValidNavReport = withNavReport.filter(x=>x.nav && x.nav.idaMin && x.nav.voltaMin);
+      let totalKmReport = 0;
+      if(withValidNavReport.length) {
+        const totalMinReport = withValidNavReport.reduce((a,x)=>a+x.nav.idaMin+x.nav.voltaMin+(x.nav.extraMin||0),0);
+        totalKmReport = (totalMinReport / 60 * AVG_SPEED_KMH).toFixed(0);
+      }
+
       addTableSection('Indicadores Principais', '', [I18N[CUR_LANG].reportColIndicador, I18N[CUR_LANG].reportColValor], ()=>[
         [I18N[CUR_LANG].miniExpL, String(exp.length)],
         [I18N[CUR_LANG].miniMunL, String(municipios.size)],
@@ -2609,6 +2756,7 @@ async function exportViewPdf(viewName){
         [I18N[CUR_LANG].pacientesL, totalPacientes>0 ? fmt(totalPacientes) : I18N[CUR_LANG].pacientesNA],
         [I18N[CUR_LANG].miniAlimL, fmt(totalAlim)],
         [I18N[CUR_LANG].miniAvgL, fmt(Math.round(avgPerExp))],
+        ['Distância Navegada (km)', Number(totalKmReport).toLocaleString('pt-BR')+' km'],
       ]);
       break;
 
@@ -2625,7 +2773,7 @@ async function exportViewPdf(viewName){
       break;
 
     case 'navegacao':
-      addTableSection('Detalhamento por Expedição', 'navTableBody', [I18N[CUR_LANG].colExp, I18N[CUR_LANG].colMun, I18N[CUR_LANG].navColDias, I18N[CUR_LANG].navColIda, I18N[CUR_LANG].navColVolta, I18N[CUR_LANG].navColNota]);
+      addTableSection('Detalhamento por Expedição', 'navTableBody', [I18N[CUR_LANG].colExp, I18N[CUR_LANG].colMun, I18N[CUR_LANG].navColDias, I18N[CUR_LANG].navColIda, I18N[CUR_LANG].navColVolta, 'Distância (km)', I18N[CUR_LANG].navColDiesel, I18N[CUR_LANG].navColNota]);
       break;
 
     case 'municipios':
@@ -2679,7 +2827,7 @@ function renderYearSelector(){
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     YEAR = b.dataset.year;
     renderYearSelector();
-    renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(ALL_EXPEDITIONS);
+    renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(currentExpeditions());
     writeUrlState();
   }));
 }
@@ -2707,10 +2855,15 @@ function computeYoyDelta(metricKey){
     curYear = YEARS[idx];
     prevYear = YEARS[idx-1];
   }
-  const curVal = sum(ALL_EXPEDITIONS.filter(d=>d.year===curYear), metricKey);
-  const prevVal = sum(ALL_EXPEDITIONS.filter(d=>d.year===prevYear), metricKey);
-  if(!prevVal) return null;
-  return { pct: ((curVal-prevVal)/prevVal)*100, prevYear, curYear };
+  const curExps = ALL_EXPEDITIONS.filter(d=>d.year===curYear);
+  const prevExps = ALL_EXPEDITIONS.filter(d=>d.year===prevYear);
+  const curVal = sum(curExps, metricKey);
+  const prevVal = sum(prevExps, metricKey);
+  // Calcular média por expedição
+  const curAvg = curExps.length ? curVal / curExps.length : 0;
+  const prevAvg = prevExps.length ? prevVal / prevExps.length : 0;
+  if(!prevAvg) return null;
+  return { pct: ((curAvg-prevAvg)/prevAvg)*100, prevYear, curYear, curAvg, prevAvg, curTotal: curVal, prevTotal: prevVal };
 }
 function renderYoyBadge(elId, metricKey){
   const el = document.getElementById(elId);
@@ -2720,7 +2873,13 @@ function renderYoyBadge(elId, metricKey){
   const t = I18N[CUR_LANG];
   const up = d.pct >= 0;
   el.className = 'delta ' + (up?'up':'down');
-  el.innerHTML = `${up?'▲':'▼'} ${Math.abs(d.pct).toFixed(1)}% <span style="color:var(--muted-2);font-weight:500;">${t.yoyVs} ${d.prevYear}</span>`;
+  // Calcular contagens de expedições para o tooltip
+  const curExps = ALL_EXPEDITIONS.filter(x=>x.year===d.curYear);
+  const prevExps = ALL_EXPEDITIONS.filter(x=>x.year===d.prevYear);
+  // Mostrar variação baseada na média por expedição
+  el.innerHTML = `${up?'▲':'▼'} ${Math.abs(d.pct).toFixed(1)}% <span style="color:var(--muted-2);font-weight:500;">${t.yoyVs} ${d.prevYear} (média: ${Math.round(d.curAvg).toLocaleString('pt-BR')} vs ${Math.round(d.prevAvg).toLocaleString('pt-BR')})</span>`;
+  // Tooltip com detalhes
+  el.title = `Total ${d.curYear}: ${d.curTotal.toLocaleString('pt-BR')} (${curExps.length} exp.)\nTotal ${d.prevYear}: ${d.prevTotal.toLocaleString('pt-BR')} (${prevExps.length} exp.)\nMédia ${d.curYear}: ${Math.round(d.curAvg).toLocaleString('pt-BR')}\nMédia ${d.prevYear}: ${Math.round(d.prevAvg).toLocaleString('pt-BR')}`;
 }
 function getNavData(exp){ return exp.horarios || NAVIGATION_DATA[`${exp.year}_${exp.n}`] || null; }
 function navMinToHours(min){ return min/60; }
@@ -2786,8 +2945,12 @@ function renderTripInfo(){
   const totalMin = totalIdaMin + totalVoltaMin;
   const avgDias = withNav.length > 0 ? withNav.reduce((a,x)=>a+(parseFloat(x.nav.diasTotal)||0),0)/withNav.length : 0;
 
+  // Calcular km navegados (velocidade média calibrada 14.15 km/h)
+  const totalHoras = totalMin / 60;
+  const totalKm = (totalHoras * AVG_SPEED_KMH).toFixed(0);
+
   // Formatar valores
-  const horasTotal = (totalMin / 60).toFixed(1);
+  const horasTotal = totalHoras.toFixed(1);
   const avgDiasStr = avgDias.toFixed(1);
 
   // Renderizar painel compacto
@@ -2796,6 +2959,10 @@ function renderTripInfo(){
       <div>
         <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigHoras}</div>
         <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--navy);">${horasTotal}h</div>
+      </div>
+      <div>
+        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigKm || 'Distância Navegada'}</div>
+        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--teal);">${Number(totalKm).toLocaleString('pt-BR')} km</div>
       </div>
       <div>
         <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigDias}</div>
@@ -2840,15 +3007,23 @@ async function renderNavMap(){
   function popupHtml(label, exps){
     const rows = exps.map(e=>{
       const nav = getNavData(e);
+      if (nav && nav.idaMin && nav.voltaMin) {
+        const horasTotal = (nav.idaMin + nav.voltaMin + (nav.extraMin||0)) / 60;
+        const kmEst = (horasTotal * AVG_SPEED_KMH).toFixed(0);
+        const navText = ` · ${fmtAvg(navMinToHours(nav.idaMin))}h${t.navColIda.slice(0,1).toLowerCase()} / ${fmtAvg(navMinToHours(nav.voltaMin))}h${t.navColVolta.slice(0,1).toLowerCase()} · ${Number(kmEst).toLocaleString('pt-BR')} km`;
+        const comText = nav && nav.comunidade && nav.comunidade !== label ? ` — ${nav.comunidade}` : '';
+        return `<div style="padding:3px 0;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--text);">#${e.n}${comText}<br><span style="color:var(--muted-2);">${e.data}${navText}</span></div>`;
+      }
       const navText = nav ? ` · ${fmtAvg(navMinToHours(nav.idaMin))}h${t.navColIda.slice(0,1).toLowerCase()} / ${fmtAvg(navMinToHours(nav.voltaMin))}h${t.navColVolta.slice(0,1).toLowerCase()}` : '';
       const comText = nav && nav.comunidade && nav.comunidade !== label ? ` — ${nav.comunidade}` : '';
-      return `<div style="padding:3px 0;border-bottom:1px solid var(--line);font-size:0.78rem;">#${e.n}${comText}<br><span style="color:var(--muted-2);">${e.data}${navText}</span></div>`;
+      return `<div style="padding:3px 0;border-bottom:1px solid var(--line);font-size:0.78rem;color:var(--text);">#${e.n}${comText}<br><span style="color:var(--muted-2);">${e.data}${navText}</span></div>`;
     }).join('');
-    return `<div style="max-width:220px;"><strong>${label}</strong><div style="font-size:0.7rem;color:var(--muted-2);margin-bottom:4px;">${exps.length} ${t.navMapExpeditions.toLowerCase()}</div>${rows}</div>`;
+    return `<div style="max-width:220px;color:var(--text);"><strong>${label}</strong><div style="font-size:0.7rem;color:var(--muted-2);margin-bottom:4px;">${exps.length} ${t.navMapExpeditions.toLowerCase()}</div>${rows}</div>`;
   }
   function addMarker(coordLatLng, html, color, size){
     const el = document.createElement('div');
-    el.style.cssText = `background:${color};width:${size}px;height:${size}px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,0.45);cursor:pointer;`;
+    const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff';
+    el.style.cssText = `background:${color};width:${size}px;height:${size}px;border-radius:50%;border:2px solid ${borderColor};box-shadow:0 1px 5px rgba(0,0,0,0.45);cursor:pointer;`;
     const marker = new maplibregl.Marker({element: el})
       .setLngLat([coordLatLng[1], coordLatLng[0]]) // MapLibre expects [lng, lat]
       .setPopup(new maplibregl.Popup({offset:14}).setHTML(html))
@@ -2896,56 +3071,107 @@ function renderNavegacao(){
   if(document.getElementById('mapAmazonas')) renderNavMap();
   const t = I18N[CUR_LANG];
   const exp = [...currentExpeditions()].sort((a,b)=> a.year-b.year || (parseFloat(a.n)||0)-(parseFloat(b.n)||0));
-  const withNav = exp.map(e=>({e, nav:getNavData(e)||{comunidade:'nada consta',data:'',diasTotal:'nada consta',idaMin:0,voltaMin:0,extraMin:0}}));
+  const withNav = exp.map(e=>({e, nav:getNavData(e)||{comunidade:'nada consta',data:'',diasTotal:'nada consta',idaMin:0,voltaMin:0,extraMin:0,diesel:null}}));
 
   // Para gráficos e totais, usar apenas dados válidos
   const withValidNav = withNav.filter(x=>x.nav && x.nav.idaMin && x.nav.voltaMin);
   if(!withValidNav.length){
     document.getElementById('bigNavHoras').textContent = '—';
+    document.getElementById('bigNavKm').textContent = '—';
     document.getElementById('bigNavDias').textContent = '—';
-    document.getElementById('bigNavIncidente').textContent = '—';
     document.getElementById('navTableBody').innerHTML = '';
     document.getElementById('navHighlightPanel').style.display = 'none';
+    document.getElementById('navDieselPanel').style.display = 'none';
     destroyIfExists(chartNav);
     return;
   }
 
   const totalMin = withValidNav.reduce((a,x)=>a+x.nav.idaMin+x.nav.voltaMin+x.nav.extraMin,0);
-  const incidentMin = withValidNav.reduce((a,x)=>a+x.nav.extraMin,0);
+  const totalHoras = totalMin / 60;
+  const totalKm = (totalHoras * AVG_SPEED_KMH).toFixed(0);
   const avgDias = withValidNav.reduce((a,x)=>a+(parseFloat(x.nav.diasTotal)||0),0)/withValidNav.length;
   document.getElementById('bigNavHoras').textContent = fmtAvg(navMinToHours(totalMin))+'h';
   document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
-  document.getElementById('bigNavIncidente').textContent = fmtAvg(navMinToHours(incidentMin))+'h';
+  document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
+
+  // Calcular totais de diesel
+  const dieselValidos = withValidNav.filter(x => x.nav.diesel !== null && x.nav.diesel !== undefined && !isNaN(x.nav.diesel));
+  const totalDiesel = dieselValidos.reduce((a,x)=>a+(x.nav.diesel||0),0);
+  const avgDiesel = dieselValidos.length ? (totalDiesel/dieselValidos.length).toFixed(0) : 0;
+  const totalDieselFmt = Number(totalDiesel).toLocaleString('pt-BR');
+  const avgDieselFmt = Number(avgDiesel).toLocaleString('pt-BR');
+  const dieselMissoes = dieselValidos.length;
+  const temDiesel = dieselValidos.length > 0;
+
+  document.getElementById('bigNavHoras').textContent = fmtAvg(navMinToHours(totalMin))+'h';
+  document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
+  document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
+  document.getElementById('bigNavDieselTotal').textContent = Number(totalDiesel).toLocaleString('pt-BR')+' L';
+  document.getElementById('bigNavDieselMedia').textContent = Number(avgDiesel).toLocaleString('pt-BR')+' L';
+  document.getElementById('bigNavDieselMissoes').textContent = dieselValidos.length + ' de ' + withValidNav.length;
 
   // table
-  document.getElementById('navTableBody').innerHTML = withNav.map(({e,nav})=>`
-    <tr><td>${e.mun} #${e.n}</td><td>${nav.comunidade}</td><td class="mono">${nav.diasTotal}</td>
+  document.getElementById('navTableBody').innerHTML = withNav.map(({e,nav})=>{
+    const horasTotal = (nav.idaMin + nav.voltaMin + (nav.extraMin||0)) / 60;
+    const kmEst = (horasTotal * AVG_SPEED_KMH).toFixed(0);
+    const diesel = nav.diesel !== null && nav.diesel !== undefined && !isNaN(nav.diesel)
+      ? Number(nav.diesel).toLocaleString('pt-BR')
+      : (e.year === 2025 ? (t.navDieselSemInfo || 'Sem informações') : '—');
+    return `<tr><td>${e.mun} #${e.n}</td><td>${nav.comunidade}</td><td class="mono">${nav.diasTotal}</td>
     <td class="mono">${minToHHMM(nav.idaMin)}h</td><td class="mono">${minToHHMM(nav.voltaMin)}h</td>
-    <td style="font-size:0.78rem;color:var(--muted);">${nav.nota||''}</td></tr>`).join('');
+    <td class="mono">${Number(kmEst).toLocaleString('pt-BR')} km</td>
+    <td class="mono">${diesel}</td>
+    <td style="font-size:0.78rem;color:var(--muted);">${nav.nota||''}</td></tr>`;
+  }).join('');
 
-  // highlights: longest total nav time + most incident time
+  // highlights: longest total nav time + most distance + diesel
   const longest = [...withValidNav].sort((a,b)=>(b.nav.idaMin+b.nav.voltaMin+b.nav.extraMin)-(a.nav.idaMin+a.nav.voltaMin+a.nav.extraMin))[0];
-  const incidentOnes = withValidNav.filter(x=>x.nav.extraMin>0).sort((a,b)=>b.nav.extraMin-a.nav.extraMin);
+  const longestKm = ((longest.nav.idaMin + longest.nav.voltaMin + (longest.nav.extraMin||0)) / 60 * AVG_SPEED_KMH).toFixed(0);
   const hlPanel = document.getElementById('navHighlightPanel');
-  if(longest || incidentOnes.length){
+  if(longest){
     hlPanel.style.display = '';
-    let html = `<div style="margin-bottom:10px;"><span style="color:var(--muted);font-size:0.8rem;">${t.navLongest}:</span> <strong>${longest.e.mun} #${longest.e.n}</strong> — ${fmtAvg(navMinToHours(longest.nav.idaMin+longest.nav.voltaMin+longest.nav.extraMin))}h (${longest.nav.diasTotal} dias)</div>`;
-    if(incidentOnes.length){
-      html += `<div><span style="color:var(--muted);font-size:0.8rem;">${t.navMostIncident}:</span> <strong>${incidentOnes[0].e.mun} #${incidentOnes[0].e.n}</strong> — ${fmtAvg(navMinToHours(incidentOnes[0].nav.extraMin))}h (${incidentOnes[0].nav.nota||''})</div>`;
-    }
+    let html = `<div style="margin-bottom:10px;"><span style="color:var(--muted);font-size:0.8rem;">${t.navLongest}:</span> <strong>${longest.e.mun} #${longest.e.n}</strong> — ${fmtAvg(navMinToHours(longest.nav.idaMin+longest.nav.voltaMin+longest.nav.extraMin))}h / ${Number(longestKm).toLocaleString('pt-BR')} km (${longest.nav.diasTotal} dias)</div>`;
     document.getElementById('navHighlightBody').innerHTML = html;
   } else { hlPanel.style.display = 'none'; }
+
+  // Diesel panel
+  const dieselPanel = document.getElementById('navDieselPanel');
+  if(temDiesel){
+    dieselPanel.style.display = '';
+    dieselPanel.innerHTML = `
+      <div style="margin-bottom:10px;">
+        <span style="color:var(--muted);font-size:0.8rem;">${t.navDieselTotal || 'Total de Diesel:'}</span>
+        <strong>${totalDieselFmt} L</strong>
+      </div>
+      <div style="margin-bottom:10px;">
+        <span style="color:var(--muted);font-size:0.8rem;">${t.navDieselMedia || 'Média por Expedição:'}</span>
+        <strong>${avgDieselFmt} L</strong>
+      </div>
+      <div style="margin-bottom:10px;">
+        <span style="color:var(--muted);font-size:0.8rem;">${t.navDieselMissoes || 'Expedições com Dados:'}</span>
+        <strong>${dieselMissoes} de ${withValidNav.length}</strong>
+      </div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:10px;">
+        ${t.navDieselAviso || 'Dados de consumo de diesel disponíveis apenas para 2026. Dados de 2025 não foram registrados.'}
+      </div>
+    `;
+    dieselPanel.style.display = '';
+  } else {
+    dieselPanel.style.display = 'none';
+  }
 
   // chart
   destroyIfExists(chartNav);
   if(window.HAS_CHART && document.getElementById('chartNav')){
     const colors = getChartColors();
     const ctx = document.getElementById('chartNav').getContext('2d');
+    const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
+    const tealColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#1a5d50';
     chartNav = new Chart(ctx,{type:'bar',
       data:{labels:withValidNav.map(({e})=>`${e.mun} #${e.n}`),
         datasets:[
-          {label:t.navColIda, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.idaMin)*10)/10), backgroundColor:colors.linePrimary, borderRadius:4, maxBarThickness:16},
-          {label:t.navColVolta, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.voltaMin)*10)/10), backgroundColor:'#b8934a', borderRadius:4, maxBarThickness:16}
+          {label:t.navColIda, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.idaMin)*10)/10), backgroundColor:goldColor, borderRadius:4, maxBarThickness:16},
+          {label:t.navColVolta, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.voltaMin)*10)/10), backgroundColor:tealColor, borderRadius:4, maxBarThickness:16}
         ]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}}},
         scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:60,minRotation:60},grid:{display:false}},y:{title:{display:true,text:'h',font:{size:9},color:colors.axisText},grid:{color:colors.gridColor}}}}
@@ -3091,14 +3317,14 @@ function showContextTooltip(el, exp, type){
   });
   const entries = Object.entries(data).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
   const rows = entries.length
-    ? entries.map(([n,v])=>`<div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0;"><span>${translate(n)}</span><b class="mono" style="flex-shrink:0;">${fmt(v)}</b></div>`).join('')
-    : `<div style="opacity:0.75;">—</div>`;
+    ? entries.map(([n,v])=>`<div style="display:flex;justify-content:space-between;gap:14px;padding:2px 0;color:var(--text);"><span>${translate(n)}</span><b class="mono" style="flex-shrink:0;color:var(--navy);">${fmt(v)}</b></div>`).join('')
+    : `<div style="opacity:0.75;color:var(--muted);">—</div>`;
   const pop = document.createElement('div');
   pop.className = 'info-popover';
   pop.id = 'contextTooltip';
   pop.style.maxHeight = '260px';
   pop.style.overflowY = 'auto';
-  pop.innerHTML = `<div style="font-weight:700;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.25);padding-bottom:5px;">${exp.mun} · ${exp.year}·${exp.n}${exp.data? ' · '+exp.data : ''}</div>${rows}`;
+  pop.innerHTML = `<div style="font-weight:700;margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:5px;color:var(--text);">${exp.mun} · ${exp.year}·${exp.n}${exp.data? ' · '+exp.data : ''}</div>${rows}`;
   document.body.appendChild(pop);
   const r = el.getBoundingClientRect();
   let left = r.left + window.scrollX - 90;
@@ -3130,7 +3356,7 @@ function openExpeditionModal(exp){
   overlay.id = 'expModalOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
-    <div class="modal-card-light" style="background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
         <div>
           <div class="serif" style="font-size:1.25rem;font-weight:600;color:var(--navy);">${exp.mun}</div>
@@ -3187,7 +3413,46 @@ let EXAM_AVG_MODE = 'geral';
 
 /* ================= tipo de gráfico selecionável (barra / linha / pizza) ================= */
 const CHART_TYPE_STATE = { specialties:'bar', examsBar:'bar', top10:'bar', cirTop10:'bar', breakdown:'bar' };
-const PIE_PALETTE = ['#0f2a4a','#b8934a','#0e8f6f','#a9564a','#7a5ea8','#3f7fa6','#e0917f','#2f6d4e','#8bd450','#d9c07e','#4f9e78','#173a63'];
+function getPiePalette(){
+  const root = document.documentElement;
+  return [
+    getComputedStyle(root).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a',
+    getComputedStyle(root).getPropertyValue('--chart-pie-2').trim() || '#b8934a',
+    getComputedStyle(root).getPropertyValue('--chart-pie-3').trim() || '#0e8f6f',
+    getComputedStyle(root).getPropertyValue('--chart-pie-4').trim() || '#a9564a',
+    getComputedStyle(root).getPropertyValue('--chart-pie-5').trim() || '#7a5ea8',
+    getComputedStyle(root).getPropertyValue('--chart-pie-6').trim() || '#3f7fa6',
+    getComputedStyle(root).getPropertyValue('--chart-pie-7').trim() || '#e0917f',
+    getComputedStyle(root).getPropertyValue('--chart-pie-8').trim() || '#2f6d4e',
+    getComputedStyle(root).getPropertyValue('--chart-pie-9').trim() || '#8bd450',
+    getComputedStyle(root).getPropertyValue('--chart-pie-10').trim() || '#d9c07e',
+    getComputedStyle(root).getPropertyValue('--chart-pie-11').trim() || '#4f9e78',
+    getComputedStyle(root).getPropertyValue('--chart-pie-12').trim() || '#173a63'
+  ];
+}
+function getCatColors(){
+  const root = document.documentElement;
+  return [
+    getComputedStyle(root).getPropertyValue('--chart-cat-1').trim() || '#0e8f6f',
+    getComputedStyle(root).getPropertyValue('--chart-cat-2').trim() || '#173a63',
+    getComputedStyle(root).getPropertyValue('--chart-cat-3').trim() || '#b8934a',
+    getComputedStyle(root).getPropertyValue('--chart-cat-4').trim() || '#a9564a',
+    getComputedStyle(root).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8',
+    getComputedStyle(root).getPropertyValue('--chart-cat-6').trim() || '#4f9e78',
+    getComputedStyle(root).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6'
+  ];
+}
+function getExamAvgColors(){
+  const root = document.documentElement;
+  return [
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-1').trim() || '#b8934a',
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-2').trim() || '#173a63',
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-3').trim() || '#0e8f6f',
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-4').trim() || '#7a5ea8',
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-5').trim() || '#a9564a',
+    getComputedStyle(root).getPropertyValue('--chart-exam-avg-6').trim() || '#3f7fa6'
+  ];
+}
 function getChartColors(){
   // Read CSS variables from document root
   const root = document.documentElement;
@@ -3201,8 +3466,9 @@ function getChartColors(){
 function buildTypedChart(ctx, type, labels, data, color, opts={}){
   const colors = getChartColors();
   if(type==='pie'){
+    const piePalette = getPiePalette();
     return new Chart(ctx,{type:'doughnut',
-      data:{labels, datasets:[{data, backgroundColor:labels.map((_,i)=>PIE_PALETTE[i%PIE_PALETTE.length]), borderWidth:2, borderColor:'#ffffff'}]},
+      data:{labels, datasets:[{data, backgroundColor:labels.map((_,i)=>piePalette[i%piePalette.length]), borderWidth:2, borderColor:getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff'}]},
       options:{responsive:true,maintainAspectRatio:false, plugins:{legend:{position:'right',labels:{color:colors.legendText,boxWidth:10,font:{size:9}}}}}
     });
   }
@@ -3265,7 +3531,7 @@ function openLastExpeditionModal(){
   overlay.id = 'lastExpModalOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
-    <div class="modal-card-light" style="background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M3 16L4.5 12H19.5L21 16C21 16 18 18 12 18C6 18 3 16 3 16Z"/><path d="M6 12V6H15L18 12"/><path d="M12 6V3"/></svg>
@@ -3338,7 +3604,7 @@ function openExpeditionReportModal(expIndex){
   overlay.id = 'expReportModalOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
-    <div class="modal-card-light" style="background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M3 16L4.5 12H19.5L21 16C21 16 18 18 12 18C6 18 3 16 3 16Z"/><path d="M6 12V6H15L18 12"/><path d="M12 6V3"/></svg>
@@ -3416,11 +3682,14 @@ function buildAllCharts(){
 
   destroyIfExists(chartArea);
   const ctx3 = document.getElementById('chartArea').getContext('2d');
+  const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
+  const goldRgba = goldColor.startsWith('#') ? goldColor.replace(/^#/, '').match(/.{2}/g).map(c => parseInt(c, 16)).join(',') : '184,147,74';
   const gradFill = ctx3.createLinearGradient(0,0,0,220);
-  gradFill.addColorStop(0,'rgba(184,147,74,0.35)'); gradFill.addColorStop(1,'rgba(184,147,74,0.02)');
+  gradFill.addColorStop(0,`rgba(${goldRgba},0.35)`); gradFill.addColorStop(1,`rgba(${goldRgba},0.02)`);
+  // Use gold color for the line in both themes for better visibility
   chartArea = new Chart(ctx3,{type:'line',
     data:{labels:exp.map(x=>(YEAR==='all'?x.year+'·':'')+x.n),
-      datasets:[{data:exp.map(x=>x.geral),borderColor:colors.linePrimary,backgroundColor:gradFill,fill:true,tension:0.35,pointRadius:2,pointBackgroundColor:'#b8934a'}]},
+      datasets:[{data:exp.map(x=>x.geral),borderColor:goldColor,backgroundColor:gradFill,fill:true,tension:0.35,pointRadius:2,pointBackgroundColor:goldColor}]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{display:false},tooltip:{callbacks:{
         title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : '',
@@ -3434,12 +3703,15 @@ function buildAllCharts(){
   if(document.getElementById('chartCirEvol')){
     const t = I18N[CUR_LANG];
     const ctxCE = document.getElementById('chartCirEvol').getContext('2d');
+    const cirMedColor = getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-4').trim() || '#a9564a';
+    const cirBaixaColor = getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-7').trim() || '#e0917f';
+    const internacaoColor = getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-8').trim() || '#2f6d4e';
     chartCirEvol = new Chart(ctxCE,{type:'line',
       data:{labels:exp.map(x=>(YEAR==='all'?x.year+'·':'')+x.n),
         datasets:[
-          {label:t.procCirMedia, data:exp.map(x=>x.cirMedia||0), borderColor:'#a9564a', backgroundColor:'#a9564a', tension:0.3, pointRadius:2},
-          {label:t.procCirBaixa, data:exp.map(x=>x.cirBaixa||0), borderColor:'#e0917f', backgroundColor:'#e0917f', tension:0.3, pointRadius:2},
-          {label:t.catInternacao, data:exp.map(x=>x.internClinCir||0), borderColor:'#2f6d4e', backgroundColor:'#2f6d4e', tension:0.3, pointRadius:2}
+          {label:t.procCirMedia, data:exp.map(x=>x.cirMedia||0), borderColor:cirMedColor, backgroundColor:cirMedColor, tension:0.3, pointRadius:2},
+          {label:t.procCirBaixa, data:exp.map(x=>x.cirBaixa||0), borderColor:cirBaixaColor, backgroundColor:cirBaixaColor, tension:0.3, pointRadius:2},
+          {label:t.catInternacao, data:exp.map(x=>x.internClinCir||0), borderColor:internacaoColor, backgroundColor:internacaoColor, tension:0.3, pointRadius:2}
         ]},
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}},tooltip:{callbacks:{
@@ -3455,7 +3727,7 @@ function buildAllCharts(){
   if(document.getElementById('chartExamsMini')){
     const ctxEM = document.getElementById('chartExamsMini').getContext('2d');
     chartExamsMini = new Chart(ctxEM,{type:'bar',
-      data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:CAT_COLORS.concat(['#7a5ea8','#3f7fa6']),borderRadius:5,maxBarThickness:26}]},
+      data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']),borderRadius:5,maxBarThickness:26}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
         scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:30,minRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
     });
@@ -3466,16 +3738,16 @@ function buildAllCharts(){
   if(document.getElementById('chartBreakdown')){
     const t = I18N[CUR_LANG];
     const BREAKDOWN = [
-      {label:t.catEspecialidade, val:sum(exp,'consultas'), color:'#0f2a4a'},
-      {label:t.catExames, val:sum(exp,'exames'), color:'#3f7fa6'},
-      {label:t.procCirMedia, val:sum(exp,'cirMedia'), color:'#a9564a'},
-      {label:t.procCirBaixa, val:sum(exp,'cirBaixa'), color:'#e0917f'},
-      {label:t.procOdontoL, val:sum(exp,'procOdonto'), color:'#b8934a'},
-      {label:t.catInternacao, val:sum(exp,'internClinCir'), color:'#2f6d4e'},
-      {label:t.catTriagem, val:sum(exp,'naoMed'), color:'#7a5ea8'},
-      {label:t.consultaOdontoL, val:sum(exp,'consultaOdonto'), color:'#d9c07e'},
-      {label:t.catMedicamento, val:sum(exp,'farm'), color:'#4f9e78'},
-      {label:t.catAlimentacao, val:sum(exp,'alim'), color:'#8bd450'},
+      {label:t.catEspecialidade, val:sum(exp,'consultas'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a'},
+      {label:t.catExames, val:sum(exp,'exames'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-2').trim() || '#b8934a'},
+      {label:t.procCirMedia, val:sum(exp,'cirMedia'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-4').trim() || '#a9564a'},
+      {label:t.procCirBaixa, val:sum(exp,'cirBaixa'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-7').trim() || '#e0917f'},
+      {label:t.procOdontoL, val:sum(exp,'procOdonto'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-3').trim() || '#0e8f6f'},
+      {label:t.catInternacao, val:sum(exp,'internClinCir'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-8').trim() || '#2f6d4e'},
+      {label:t.catTriagem, val:sum(exp,'naoMed'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-5').trim() || '#7a5ea8'},
+      {label:t.consultaOdontoL, val:sum(exp,'consultaOdonto'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-10').trim() || '#d9c07e'},
+      {label:t.catMedicamento, val:sum(exp,'farm'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-11').trim() || '#4f9e78'},
+      {label:t.catAlimentacao, val:sum(exp,'alim'), color:getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-9').trim() || '#8bd450'},
     ].sort((a,b)=>b.val-a.val);
     const ctxBD = document.getElementById('chartBreakdown').getContext('2d');
     chartBreakdown = buildTypedChart(ctxBD, CHART_TYPE_STATE.breakdown, BREAKDOWN.map(p=>p.label), BREAKDOWN.map(p=>p.val), BREAKDOWN.map(p=>p.color), {indexAxis:'y', maxBarThickness:22, layout:{padding:{right:74}}, valueLabel:CHART_TYPE_STATE.breakdown==='bar', maxRotation:30});
@@ -3492,19 +3764,20 @@ function buildAllCharts(){
   destroyIfExists(chartSpecialties);
   const specSorted = Object.entries(currentSpecialties()).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
   const ctx4 = document.getElementById('chartSpecialties').getContext('2d');
-  chartSpecialties = buildTypedChart(ctx4, CHART_TYPE_STATE.specialties, specSorted.map(e=>trSpec(e[0])), specSorted.map(e=>e[1]), '#0f2a4a', {indexAxis:'y', maxBarThickness:18, yFontSize:10, maxRotation:30});
+  chartSpecialties = buildTypedChart(ctx4, CHART_TYPE_STATE.specialties, specSorted.map(e=>trSpec(e[0])), specSorted.map(e=>e[1]), getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a', {indexAxis:'y', maxBarThickness:18, yFontSize:10, maxRotation:30});
   markLoaded('chartSpecialties');
 
   destroyIfExists(chartExamsBar);
   const ctx5 = document.getElementById('chartExamsBar').getContext('2d');
-  chartExamsBar = buildTypedChart(ctx5, CHART_TYPE_STATE.examsBar, examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), CAT_COLORS.concat(['#7a5ea8','#3f7fa6']), {maxBarThickness:34});
+  chartExamsBar = buildTypedChart(ctx5, CHART_TYPE_STATE.examsBar, examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']), {maxBarThickness:34});
   markLoaded('chartExamsBar');
 
   destroyIfExists(chartExamsDonut);
   const ctx6 = document.getElementById('chartExamsDonut').getContext('2d');
   const donutColors = getChartColors();
+  const panelColor = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff';
   chartExamsDonut = new Chart(ctx6,{type:'doughnut',
-    data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:CAT_COLORS.concat(['#7a5ea8','#3f7fa6']),borderWidth:2,borderColor:'#ffffff'}]},
+    data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']),borderWidth:2,borderColor:panelColor}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:donutColors.legendText,boxWidth:10,font:{size:9}}}}}
   });
   markLoaded('chartExamsDonut');
@@ -3543,7 +3816,7 @@ function renderRanking(){
   if(window.HAS_CHART && document.getElementById('chartTop10')){
     const top10 = rows.slice(0,10);
     const ctxT = document.getElementById('chartTop10').getContext('2d');
-    chartTop10 = buildTypedChart(ctxT, CHART_TYPE_STATE.top10, top10.map(r=>r[0]), top10.map(r=>r[1].geral), '#0f2a4a', {indexAxis:'y', maxBarThickness:22, layout:{padding:{right:60}}, valueLabel:CHART_TYPE_STATE.top10==='bar', maxRotation:30});
+    chartTop10 = buildTypedChart(ctxT, CHART_TYPE_STATE.top10, top10.map(r=>r[0]), top10.map(r=>r[1].geral), getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a', {indexAxis:'y', maxBarThickness:22, layout:{padding:{right:60}}, valueLabel:CHART_TYPE_STATE.top10==='bar', maxRotation:30});
     markLoaded('chartTop10');
   }
 }
@@ -3573,14 +3846,13 @@ function renderCirurgias(){
   destroyIfExists(chartCirTop10);
   if(window.HAS_CHART && document.getElementById('chartCirTop10')){
     const ctxCT = document.getElementById('chartCirTop10').getContext('2d');
-    chartCirTop10 = buildTypedChart(ctxCT, CHART_TYPE_STATE.cirTop10, rows.map(r=>r[0]), rows.map(r=>r[3]), '#a9564a', {indexAxis:'y', maxBarThickness:22, layout:{padding:{right:60}}, valueLabel:CHART_TYPE_STATE.cirTop10==='bar', maxRotation:30});
+    chartCirTop10 = buildTypedChart(ctxCT, CHART_TYPE_STATE.cirTop10, rows.map(r=>r[0]), rows.map(r=>r[3]), getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-4').trim() || '#a9564a', {indexAxis:'y', maxBarThickness:22, layout:{padding:{right:60}}, valueLabel:CHART_TYPE_STATE.cirTop10==='bar', maxRotation:30});
     markLoaded('chartCirTop10');
   }
 }
 
 /* ================= average exams: geral / por ano / por mês ================= */
 const EXAM_AVG_TYPES = ["Mamografia","Raios-X","Eletrocardiograma","Oftalmologia","Análises Clínicas","Ultrassom"];
-const EXAM_AVG_COLORS = ["#b8934a","#173a63","#0e8f6f","#7a5ea8","#a9564a","#3f7fa6"];
 
 function buildExamAvgChart(){
   if(!window.HAS_CHART || !document.getElementById('chartExamAvg')) return;
@@ -3590,10 +3862,17 @@ function buildExamAvgChart(){
   const labels = EXAM_AVG_TYPES.map(trExam);
   const avgTooltip = { callbacks:{ label:(item)=> `${item.dataset.label ? item.dataset.label+': ' : ''}${fmtAvg(item.parsed.y!==undefined?item.parsed.y:item.parsed)}` } };
   const avgYTicks = { callback:(v)=>fmtAvg(v) };
+  const examAvgColors = getExamAvgColors();
 
   if(EXAM_AVG_MODE === 'ano'){
     const years = YEAR === 'all' ? YEARS : [YEAR];
-    const palette = ['#0f2a4a','#b8934a','#0e8f6f','#a9564a','#7a5ea8'];
+    const palette = [
+      getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a',
+      getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-2').trim() || '#b8934a',
+      getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-3').trim() || '#0e8f6f',
+      getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-4').trim() || '#a9564a',
+      getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-5').trim() || '#7a5ea8'
+    ];
     const datasets = years.map((y,i)=>{
       const yExp = ALL_EXPEDITIONS.filter(d=>String(d.year)===String(y));
       const n = yExp.length || 1;
@@ -3614,7 +3893,7 @@ function buildExamAvgChart(){
     const datasets = EXAM_AVG_TYPES.map((k,i)=>({
       label: trExam(k),
       data: buckets.map(b=> b.exp.length ? Math.round((b.exp.reduce((a,e)=>a+((e.exam&&e.exam[k])||0),0)/b.exp.length)*10)/10 : 0),
-      borderColor: EXAM_AVG_COLORS[i], backgroundColor: EXAM_AVG_COLORS[i], tension:0.3, pointRadius:2
+      borderColor: examAvgColors[i], backgroundColor: examAvgColors[i], tension:0.3, pointRadius:2
     }));
     chartExamAvg = new Chart(ctx,{type:'line',
       data:{labels:months, datasets},
@@ -3626,7 +3905,7 @@ function buildExamAvgChart(){
     const n = exp.length || 1;
     const data = EXAM_AVG_TYPES.map(k=> Math.round((exp.reduce((a,e)=>a+((e.exam&&e.exam[k])||0),0)/n)*10)/10 );
     chartExamAvg = new Chart(ctx,{type:'bar',
-      data:{labels, datasets:[{data, backgroundColor:EXAM_AVG_COLORS, borderRadius:5, maxBarThickness:34}]},
+      data:{labels, datasets:[{data, backgroundColor:examAvgColors, borderRadius:5, maxBarThickness:34}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:avgTooltip},
         scales:{x:{ticks:{font:{size:9},color:colors.axisText},grid:{display:false}},y:{ticks:avgYTicks,grid:{color:colors.gridColor}}}}
     });
@@ -3991,9 +4270,8 @@ function renderInsightsAuto(){
 /* ================= relatório (report) ================= */
 function renderReport(){
   const t = I18N[CUR_LANG];
-  // Usa ALL_EXPEDITIONS para o relatório (dados completos dos 2 anos)
-  // independentemente do filtro de ano selecionado no seletor
-  const exp = ALL_EXPEDITIONS;
+  // Usa currentExpeditions() para respeitar o filtro de ano selecionado
+  const exp = currentExpeditions();
   const totalGeral = sum(exp,'geral'), totalSaude = sum(exp,'saude'), totalAlim = sum(exp,'alim'), totalPacientes = sum(exp,'pacientes');
   const municipios = new Set(exp.map(d=>d.mun));
   const avgPerExp = exp.length? totalGeral/exp.length : 0;
@@ -4061,7 +4339,14 @@ function renderReport(){
   document.getElementById('reportRankBody').innerHTML = rows.map(r=>{
     const comunStr = r[1].comunidades.size > 0 ? Array.from(r[1].comunidades).join(', ') : '—';
     const datasStr = r[1].datas.length > 0 ? r[1].datas.join(' | ') : '—';
-    return `<tr><td>${r[0]}</td><td style="font-size:0.75rem;color:var(--muted);">${comunStr}</td><td style="font-size:0.75rem;color:var(--muted);">${datasStr}</td><td>${r[1].exp}</td><td class="mono">${r[1].dias.toFixed(1)}</td><td class="mono">${fmt(r[1].geral)}</td></tr>`;
+
+    // Calculate diesel consumption for this municipality
+    const expMun = exp.filter(e => e.mun === r[0]);
+    const dieselMun = expMun.filter(e => e.diesel !== null && e.diesel !== undefined && !isNaN(e.diesel));
+    const totalDieselMun = dieselMun.reduce((a,e)=>a+(e.diesel||0),0);
+    const dieselMunStr = totalDieselMun > 0 ? Number(totalDieselMun).toLocaleString('pt-BR') + ' L' : (t.navDieselSemInfo || 'Sem informações');
+
+    return `<tr><td>${r[0]}</td><td style="font-size:0.75rem;color:var(--muted);">${comunStr}</td><td style="font-size:0.75rem;color:var(--muted);">${datasStr}</td><td>${r[1].exp}</td><td class="mono">${r[1].dias.toFixed(1)}</td><td class="mono">${fmt(r[1].geral)}</td><td class="mono">${dieselMunStr}</td></tr>`;
   }).join('');
 
   // specialties
@@ -4190,7 +4475,7 @@ async function exportPdfDocument(){
 
   addSection(2, 'reportS2', 'reportKpiBody', [t.reportColIndicador, t.reportColValor]);
   addSection(3, 'reportS3', 'reportBreakdownBody', [t.reportColCategoria, t.colGeral, t.reportColPct]);
-  addSection(4, 'reportS4', 'reportRankBody', [t.colMun, 'Comunidades', 'Datas', t.colExp, t.colDiasAtendimento, t.colGeral]);
+  addSection(4, 'reportS4', 'reportRankBody', [t.colMun, 'Comunidades', 'Datas', t.colExp, t.colDiasAtendimento, t.colGeral, t.navColDiesel || 'Consumo Diesel (L)']);
   addSection(5, 'reportS5', 'reportSpecBody', [t.reportColEspecialidade, t.reportColConsultas]);
   addSection(6, 'reportS6', 'reportExamBody', [t.reportColExame, t.colGeral]);
   if(document.getElementById('reportS7Section').style.display !== 'none'){
@@ -4374,7 +4659,7 @@ function openMunicipalModal(munName){
   overlay.id = 'munModalOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
-    <div class="modal-card-light" style="background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -4533,21 +4818,8 @@ readUrlState();
 document.getElementById('langSel').value = CUR_LANG;
 renderYearSelector();
 applyI18n();
-renderDashboard();
-renderVoyage();
-buildAllCharts();
-renderRanking();
-renderCirurgias();
-buildExamAvgChart();
-renderNavegacao();
-gerarComparativo(ALL_EXPEDITIONS);
 
-renderReport();
-chartsInitialized = true;
-
-document.getElementById('langSel').addEventListener('change',e=>{ CUR_LANG = e.target.value; applyI18n(); writeUrlState(); });
-
-// Theme toggle
+// Theme toggle setup (MUST run before building charts)
 const themeToggle = document.getElementById('themeToggle');
 const themeIconSun = document.getElementById('themeIconSun');
 const themeIconMoon = document.getElementById('themeIconMoon');
@@ -4565,10 +4837,12 @@ function applyTheme(theme){
     const root = document.documentElement;
     Chart.defaults.color = getComputedStyle(root).getPropertyValue('--muted-2').trim() || '#6b7688';
     Chart.defaults.borderColor = getComputedStyle(root).getPropertyValue('--chart-grid-color').trim() || 'rgba(15,42,74,0.06)';
+    Chart.defaults.font.color = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
   }
-  // Rebuild charts when theme changes (functions are in same scope)
-  buildAllCharts();
-  renderNavMap();
+  // Rebuild charts when theme changes
+  setTimeout(() => {
+    try { buildAllCharts(); renderNavMap(); buildExamAvgChart(); renderNavegacao(); } catch(e) { console.error('Theme chart rebuild error:', e); }
+  }, 0);
 }
 if(themeToggle){
   // Check saved theme or system preference
@@ -4584,6 +4858,28 @@ if(themeToggle){
     applyTheme(newTheme);
   });
 }
+
+// Listen for system theme changes
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  if(!localStorage.getItem('theme')){
+    applyTheme(e.matches ? 'dark' : 'light');
+  }
+});
+
+// NOW build charts with correct theme already applied
+renderDashboard();
+renderVoyage();
+buildAllCharts();
+renderRanking();
+renderCirurgias();
+buildExamAvgChart();
+renderNavegacao();
+gerarComparativo(currentExpeditions());
+
+renderReport();
+chartsInitialized = true;
+
+document.getElementById('langSel').addEventListener('change',e=>{ CUR_LANG = e.target.value; applyI18n(); writeUrlState(); });
 
 // Listen for system theme changes
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {

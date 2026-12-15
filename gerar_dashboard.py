@@ -25,6 +25,57 @@ TEMPLATE_PATH = os.path.join(SCRIPT_DIR, "template.html")
 
 import statistics
 
+# Coordenadas conhecidas de municípios do Amazonas (lat, lng)
+# Coordenadas aproximadas para o mapa
+KNOWN_MUN_COORDS = {
+    "Manaus": [-3.1187, -60.0212],
+    "Alvarães": [-3.2273, -64.8007],
+    "Alvaraes": [-3.2273, -64.8007],
+    "Anamã": [-3.5670, -61.3963],
+    "Anori": [-3.7460, -61.6575],
+    "Barreirinha": [-2.7989, -57.0679],
+    "Belém": [-1.4558, -48.5039],
+    "Beruri": [-3.8987, -61.3616],
+    "Boa Vista Do Ramos": [-2.9741, -57.5873],
+    "Boa Vista do Ramos": [-2.9741, -57.5873],
+    "Borba": [-4.3915, -59.5874],
+    "Caapiranga": [-3.3154, -61.2206],
+    "Careiro Castanho": [-3.8185, -60.3617],
+    "Careiro da Várzea": [-3.2075, -59.8253],
+    "Careiro da \nVárzea": [-3.2075, -59.8253],
+    "Codajás": [-3.8305, -62.0658],
+    "Itacoatiara": [-3.1386, -58.4449],
+    "Itapiranga": [-2.7411, -58.0161],
+    "Manacapuru": [-3.2997, -60.6206],
+    "Manaquiri": [-3.4408, -60.4612],
+    "Nhamundá": [-2.1875, -56.7136],
+    "Novo Airão": [-2.6203, -60.9367],
+    "Nova Airão": [-2.6203, -60.9367],
+    "Novo Aripuanã": [-5.1256, -60.3808],
+    "Novo Remanço": [-3.2183, -59.0258],
+    "Novo Remanso I": [-3.2183, -59.0258],
+    "Novo Remanso II": [-3.2183, -59.0258],
+    "Parintins": [-2.6283, -56.7358],
+    "Silves": [-2.8125, -58.2536],
+    "São Sebastião Do Uatumã": [-2.5592, -57.8731],
+    "São Sebastião\n Do Uatumã": [-2.5592, -57.8731],
+    "Tefé": [-3.3542, -64.7108],
+    "Tefé ": [-3.3542, -64.7108],
+    "Urucará": [-2.5364, -57.7597],
+    "Urucurituba": [-3.1284, -58.1496],
+    # Municípios adicionais (2026)
+    "Autazes": [-3.5897, -59.1531],
+    "Barcelos": [-0.9750, -62.9239],
+    "Maués": [-3.3836, -57.7186],
+    "Maues": [-3.3836, -57.7186],
+    "Nova Olinda Do Norte": [-3.8878, -59.0939],
+    "Nova olinda\n Do norte": [-3.8878, -59.0939],
+    # Municípios faltando da aba de navegação
+    "Caimbé": [-3.3550, -64.7200],  # Próximo a Tefé
+    "Iranduba": [-3.2833, -60.1833],  # Região metropolitana de Manaus
+    "Marajá": [-3.3700, -64.7500],  # Próximo a Tefé/Alvarães
+}
+
 
 def run_quality_checks(all_expeditions, data_by_year):
     warnings = []
@@ -102,11 +153,13 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
 
     for year in sorted(data_by_year.keys()):
         d = data_by_year[year]
-        all_expeditions.extend(d["expeditions"])
+        # Filtrar expedições vazias/inválidas (geral=0 e município inválido)
+        valid_exps = [e for e in d["expeditions"] if e["geral"] > 0 and e.get("mun") and e["mun"].strip().lower() not in ("nan", "")]
+        all_expeditions.extend(valid_exps)
         specialties_by_year[str(year)] = d["specialties"]
         exams_by_year[str(year)] = d["exams"]
-        total_geral = sum(e["geral"] for e in d["expeditions"])
-        print("   OK " + str(year) + ": " + str(len(d['expeditions'])) + " expedicoes . "
+        total_geral = sum(e["geral"] for e in valid_exps)
+        print("   OK " + str(year) + ": " + str(len(valid_exps)) + " expedicoes . "
               + str(len(d['specialties'])) + " especialidades . " + str(len(d['exams'])) + " tipos de exame . "
               + str(total_geral) + " atendimentos gerais".replace(",", "."))
 
@@ -138,10 +191,12 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
     navigation_data = {}
     for year in sorted(data_by_year.keys()):
         exps = data_by_year[year]["expeditions"]
-        total_pacientes = sum(e.get("pacientes", 0) for e in exps)
-        total_atendimentos = sum(e.get("geral", 0) for e in exps)
-        total_dias_atendimento = sum((e.get("diasAtendimento") or 0) for e in exps)
-        total_dias_expedicoes = len(exps) * 7  # 7 dias padrão por expedição
+        # Filtrar expedições válidas
+        valid_exps = [e for e in exps if e["geral"] > 0 and e.get("mun") and e["mun"].strip().lower() not in ("nan", "")]
+        total_pacientes = sum(e.get("pacientes", 0) for e in valid_exps)
+        total_atendimentos = sum(e.get("geral", 0) for e in valid_exps)
+        total_dias_atendimento = sum((e.get("diasAtendimento") or 0) for e in valid_exps)
+        total_dias_expedicoes = len(valid_exps) * 7  # 7 dias padrão por expedição
 
         patient_data_by_year[str(year)] = {
             "atendimentos": total_atendimentos,
@@ -150,11 +205,11 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
         days_data_by_year[str(year)] = {
             "diasAtendimento": round(total_dias_atendimento, 1),
             "diasExpedicoes": total_dias_expedicoes,
-            "expedicoes": len(exps)
+            "expedicoes": len(valid_exps)
         }
 
         # Gerar dados de navegação dinamicamente da planilha
-        for exp in exps:
+        for exp in valid_exps:
             key = f"{year}_{exp['n']}"
             # diasAtendimento pode ser None (não registrado) ou float/int (valor real)
             dias_val = exp.get("diasAtendimento")
@@ -166,17 +221,23 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
             # Buscar dados de navegação extraídos (ida/volta/extra minutos)
             nav_info = navigation_raw.get(key, {})
 
-            # Adicionar campo 'comunidade' na expedição (nome da comunidade da primeira aba da planilha)
+            # Adicionar campos de navegação na expedição
             exp["comunidade"] = nav_info.get("comunidade") or exp.get("mun", "")
+            exp["municipio_nav"] = nav_info.get("municipio", "")
+            exp["observacoes"] = nav_info.get("observacoes", "")
+            exp["diesel"] = nav_info.get("diesel", None)
 
             navigation_data[key] = {
+                "municipio": nav_info.get("municipio", ""),
                 "comunidade": exp["comunidade"],
                 "data": exp.get("data", ""),
                 "diasTotal": dias_total,
                 "idaMin": nav_info.get("idaMin", 0),
                 "voltaMin": nav_info.get("voltaMin", 0),
                 "extraMin": 0,
-                "nota": None
+                "nota": nav_info.get("observacoes", ""),
+                "observacoes": nav_info.get("observacoes", ""),
+                "diesel": nav_info.get("diesel", None),
             }
 
     html = template
@@ -190,7 +251,61 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
     html = html.replace("__PROXY_URL__", proxy_url)
     html = html.replace("__PROXY_SECRET__", proxy_secret)
 
-    # --- Substituir valores HARDCODED do template com os números reais ---
+    # --- Gerar MUN_COORDS dinamicamente a partir dos dados extraídos ---
+    # Coletar todos os municípios únicos (apenas municípios, não comunidades)
+    all_municipios = set()
+    for year in sorted(data_by_year.keys()):
+        for exp in data_by_year[year]["expeditions"]:
+            # Filtrar expedições inválidas
+            if exp["geral"] == 0 or not exp.get("mun") or exp["mun"].strip().lower() in ("nan", ""):
+                continue
+            # Município da aba de dados (ex: "Manacapuru", "Itapiranga")
+            if exp.get("mun"):
+                all_municipios.add(exp["mun"])
+            # Município da aba de navegação (campo "Cidade Destino")
+            key = f"{exp.get('year')}_{exp['n']}"
+            if key in navigation_data:
+                nav_municipio = navigation_data[key].get("municipio")
+                if nav_municipio:
+                    all_municipios.add(nav_municipio)
+
+    # Construir MUN_COORDS mesclando conhecidos com novos
+    MUN_COORDS = dict(KNOWN_MUN_COORDS)
+    for mun in sorted(all_municipios):
+        if mun not in MUN_COORDS:
+            # Município novo sem coordenada conhecida - usar (0, 0) como placeholder
+            # O mapa não quebrará, apenas não mostrará o marcador
+            MUN_COORDS[mun] = [0.0, 0.0]
+            print("   [AVISO] Municipio sem coordenada conhecida: {} (usando placeholder)".format(mun))
+
+    # Serializar MUN_COORDS para JavaScript - escapar newlines nas chaves
+    MUN_COORDS_ESCAPED = {}
+    for k, v in MUN_COORDS.items():
+        # Substituir newlines literais por \n escapado na chave
+        key_escaped = k.replace('\n', '\\n').replace('\r', '\\r')
+        MUN_COORDS_ESCAPED[key_escaped] = v
+
+    mun_coords_js = json.dumps(MUN_COORDS_ESCAPED, ensure_ascii=False)
+    # Substituir todo o bloco const MUN_COORDS = { ... };
+    # Encontrar a posição exata do bloco MUN_COORDS contando chaves
+    start_marker = 'const MUN_COORDS = {'
+    start_pos = html.find(start_marker)
+    if start_pos != -1:
+        # Encontrar o fechamento correto contando chaves
+        brace_count = 0
+        end_pos = start_pos
+        for i, ch in enumerate(html[start_pos:]):
+            if ch == '{':
+                brace_count += 1
+            elif ch == '}':
+                brace_count -= 1
+                if brace_count == 0:
+                    end_pos = start_pos + i + 1
+                    break
+        if end_pos > start_pos:
+            html = html[:start_pos] + 'const MUN_COORDS = ' + mun_coords_js + html[end_pos:]
+
+    # --- Substituir valores HARDCODED do template com os numeros reais ---
     # O template tem números de exemplo (ex: "231.560", "10.525", "22 expedições")
     # que ficam desatualizados quando a planilha muda. O JS do dashboard
     # atualiza esses elementos em tempo de execução, mas se o JS falhar
@@ -237,15 +352,15 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
     total_geral_all = sum(e["geral"] for e in all_expeditions)
     print()
     print("OK Painel gerado com sucesso: " + output_path)
-    print(f"   Total: {len(all_expeditions)} expedições · {total_geral_all:,} atendimentos gerais".replace(",", "."))
-    print(f"   Anos incluídos: {', '.join(str(y) for y in sorted(data_by_year.keys()))}")
-    print(f"   Gerado em: {generated_at}")
+    print("   Total: {} expedições · {} atendimentos gerais".format(len(all_expeditions), "{:,}".format(total_geral_all).replace(",", ".")))
+    print("   Anos incluídos: {}".format(", ".join(str(y) for y in sorted(data_by_year.keys()))))
+    print("   Gerado em: {}".format(generated_at))
     if proxy_url:
-        print(f"   Assistente de IA: conectado ao proxy ({proxy_url})")
+        print("   Assistente de IA: conectado ao proxy ({})".format(proxy_url))
     else:
-        print(f"   Assistente de IA: modo local (sem proxy configurado — use --proxy-url para ativar)")
+        print("   Assistente de IA: modo local (sem proxy configurado — use --proxy-url para ativar)")
     print()
-    print(f"➡  Agora é só publicar o {output_path} (ex: arrastar a pasta no https://app.netlify.com/drop)")
+    print("=>  Agora é só publicar o {} (ex: arrastar a pasta no https://app.netlify.com/drop)".format(output_path))
 
 
 if __name__ == "__main__":
