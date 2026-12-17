@@ -19,6 +19,7 @@ TOTAL_LABELS = {
 DAYS_LABEL = "Total de Dias em Atendimento"
 
 CANONICAL_MUN = {
+    # Originais (mantidos)
     "ANAMA": "Anamã", "ANAMÃ": "Anamã",
     "URUCARA": "Urucará", "URUCARÁ": "Urucará",
     "BERURI": "Beruri", "BERURI II": "Beruri",
@@ -29,6 +30,29 @@ CANONICAL_MUN = {
     "BELEM": "Belém", "BELÉM": "Belém",
     "CAREIRO DA VARZEA": "Careiro da Várzea", "CAREIRO DA VÁRZEA": "Careiro da Várzea",
     "NHAMUNDA": "Nhamundá", "NHAMUNDÁ": "Nhamundá",
+
+    # Novos - todos os municípios da planilha (2025 + 2026)
+    "MANAQUIRI": "Manaquiri",
+    "MANACAPURU": "Manacapuru",
+    "ANORI": "Anori",
+    "ITACOATIARA": "Itacoatiara",
+    "URUCURITUBA": "Urucurituba",
+    "PARINTINS": "Parintins",
+    "BARREIRINHA": "Barreirinha",
+    "BOA VISTA DO RAMOS": "Boa Vista do Ramos",
+    "CAREIRO CASTANHO": "Careiro Castanho",
+    "SILVES": "Silves",
+    "CAAPIRANGA": "Caapiranga",
+    "ITAPIRANGA": "Itapiranga",
+    "SÃO SEBASTIÃO DO UATUMÃ": "São Sebastião do Uatumã",
+    "NOVO ARIPUANÃ": "Novo Aripuanã",
+    "TEFÉ": "Tefé",
+    "ALVARÃES": "Alvarães",
+    "BORBA": "Borba",
+    "BARCELOS": "Barcelos",
+    "MAUES": "Maués", "MAUÉS": "Maués",
+    "NOVA OLINDA DO NORTE": "Nova Olinda do Norte",
+    "AUTAZES": "Autazes",
 }
 
 def canonicalize_mun(raw):
@@ -271,10 +295,10 @@ def time_to_minutes(time_str):
     return 0
 
 def extract_navigation_data(ods_path):
-    """Extrai dados de navegação da aba 'CHEGADA E SAIDA - EXPEDICAO'."""
+    """Extrai dados de navegação da aba 'CHEGADA_E_SAIDA_-_EXPEDICAO'."""
     navigation = {}
     try:
-        df = pd.read_excel(ods_path, engine="odf", sheet_name="CHEGADA E SAIDA - EXPEDICAO", header=None)
+        df = pd.read_excel(ods_path, engine="odf", sheet_name="CHEGADA_E_SAIDA_-_EXPEDICAO", header=None)
 
         # Pular header (linha 0)
         for idx in range(1, len(df)):

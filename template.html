@@ -1069,7 +1069,9 @@ const MUN_COORDS = {
   "Borba": [-4.3878, -59.5947],
   "Caapiranga": [-3.6667, -61.7667],
   "Careiro Castanho": [-3.8322, -60.1875],
-  "Careiro da Várzea": [-3.2075, -59.8253],
+  "Careiro da Várzea": [-3.221000, -59.826000],
+  "Careiro da \nVárzea": [-3.221000, -59.826000],
+  "Careiro da\nVárzea": [-3.221000, -59.826000],
   "Codajás": [-3.8367, -62.0603],
   "Itapiranga": [-2.7411, -58.0161],
   "Manacapuru": [-3.2997, -60.6206],
@@ -1082,7 +1084,10 @@ const MUN_COORDS = {
   "Novo Remanso II": [-3.2183, -59.0258],
   "Parintins": [-2.6283, -56.7358],
   "Silves": [-2.8125, -58.2536],
-  "São Sebastião Do Uatumã": [-2.5289, -57.7397],
+  "São Sebastião Do Uatumã": [-2.572000, -57.871000],
+  "São Sebastião\n Do Uatumã": [-2.572000, -57.871000],
+  "São Sebastião do Uatumã": [-2.572000, -57.871000],
+  "São Sebastião\nDo Uatumã": [-2.572000, -57.871000],
   "Tefé": [-3.3542, -64.7108],
   "Urucará": [-2.5364, -57.7597],
   "Urucurituba": [-2.6844, -57.6691],
@@ -1090,7 +1095,10 @@ const MUN_COORDS = {
   "Autazes": [-3.5897, -59.1531],
   "Barcelos": [0.9846, -62.9306],
   "Maues": [-3.3894, -61.3066],
-  "Nova Olinda Do Norte": [-3.8361, -59.0569]
+  "Nova Olinda Do Norte": [-3.756389, -59.056944],
+  "Nova olinda\n Do norte": [-3.756389, -59.056944],
+  "Nova Olinda do Norte": [-3.756389, -59.056944],
+  "Nova olinda\nDo norte": [-3.756389, -59.056944],
 };
 
 async function ensureChart(){
@@ -1130,6 +1138,10 @@ function gerarComparativo(exps) {
   const exp2025 = exps.filter(e => e.year === 2025);
   const exp2026 = exps.filter(e => e.year === 2026);
 
+  // Proteção contra divisão por zero quando um ano não tem dados
+  const n2025 = exp2025.length || 1;
+  const n2026 = exp2026.length || 1;
+
   // Helper para traduzir rótulo de MÉDIA
   const getMediaLabel = () => {
     const labels = {
@@ -1145,8 +1157,8 @@ function gerarComparativo(exps) {
   // KPIs
   const total2025 = exp2025.reduce((s, e) => s + e.geral, 0);
   const total2026 = exp2026.reduce((s, e) => s + e.geral, 0);
-  const media2025 = Math.round(total2025 / exp2025.length);
-  const media2026 = Math.round(total2026 / exp2026.length);
+  const media2025 = Math.round(total2025 / n2025);
+  const media2026 = Math.round(total2026 / n2026);
   const varMedia = (((media2026 - media2025) / media2025) * 100).toFixed(1);
   const pac2025 = exp2025.reduce((s, e) => s + e.pacientes, 0);
   const pac2026 = exp2026.reduce((s, e) => s + e.pacientes, 0);
@@ -1156,24 +1168,24 @@ function gerarComparativo(exps) {
   const varDias = dias2025 > 0 ? (((dias2026 - dias2025) / dias2025) * 100).toFixed(1) : (dias2026 > 0 ? 999 : 0);
 
   document.getElementById('kpi-total-2025').textContent = total2025.toLocaleString('pt-BR');
-  document.getElementById('kpi-exp-2025').textContent = exp2025.length + ' expedições';
+  document.getElementById('kpi-exp-2025').textContent = n2025 + ' expedições';
   document.getElementById('kpi-total-2026').textContent = total2026.toLocaleString('pt-BR');
-  document.getElementById('kpi-exp-2026').textContent = exp2026.length + ' expedições';
+  document.getElementById('kpi-exp-2026').textContent = n2026 + ' expedições';
   document.getElementById('kpi-media-2025').textContent = media2025.toLocaleString('pt-BR');
   document.getElementById('kpi-media-2026').textContent = media2026.toLocaleString('pt-BR');
   document.getElementById('kpi-media-var').textContent = (varMedia >= 0 ? '▲' : '▼') + ' ' + Math.abs(varMedia) + '%';
-  document.getElementById('kpi-media-var').style.color = varMedia >= 0 ? 'var(--teal)' : '#d32f2f';
+  document.getElementById('kpi-media-var').style.color = varMedia >= 0 ? 'var(--teal)' : 'var(--danger)';
   document.getElementById('kpi-pac-2025').textContent = pac2025.toLocaleString('pt-BR');
   document.getElementById('kpi-pac-2026').textContent = pac2026.toLocaleString('pt-BR');
   document.getElementById('kpi-pac-var').textContent = (varPac >= 0 ? '▲' : '▼') + ' ' + Math.abs(varPac) + '%';
-  document.getElementById('kpi-pac-var').style.color = varPac >= 0 ? 'var(--teal)' : '#d32f2f';
+  document.getElementById('kpi-pac-var').style.color = varPac >= 0 ? 'var(--teal)' : 'var(--danger)';
 
   // Dias em Atendimento KPI
   document.getElementById('kpi-dias-2025').textContent = dias2025.toFixed(1);
   document.getElementById('kpi-dias-2026').textContent = dias2026.toFixed(1);
   if (dias2025 > 0) {
     document.getElementById('kpi-dias-var').textContent = (varDias >= 0 ? '▲' : '▼') + ' ' + Math.abs(varDias) + '%';
-    document.getElementById('kpi-dias-var').style.color = varDias >= 0 ? 'var(--teal)' : '#d32f2f';
+    document.getElementById('kpi-dias-var').style.color = varDias >= 0 ? 'var(--teal)' : 'var(--danger)';
   } else if (dias2026 > 0) {
     document.getElementById('kpi-dias-var').textContent = '▲ +∞%';
     document.getElementById('kpi-dias-var').style.color = 'var(--teal)';
@@ -1201,10 +1213,10 @@ function gerarComparativo(exps) {
   allSpecs.forEach(s => {
     const v25 = spec2025[s] || 0;
     const v26 = spec2026[s] || 0;
-    const med25 = Math.round(v25 / exp2025.length);
-    const med26 = Math.round(v26 / exp2026.length);
+    const med25 = Math.round(v25 / n2025);
+    const med26 = Math.round(v26 / n2026);
     const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
-    htmlSpec += `<tr><td>${s}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
+    htmlSpec += `<tr><td>${s}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-especialidades').innerHTML = htmlSpec;
 
@@ -1226,10 +1238,10 @@ function gerarComparativo(exps) {
   allExams.forEach(ex => {
     const v25 = exam2025[ex] || 0;
     const v26 = exam2026[ex] || 0;
-    const med25 = Math.round(v25 / exp2025.length);
-    const med26 = Math.round(v26 / exp2026.length);
+    const med25 = Math.round(v25 / n2025);
+    const med26 = Math.round(v26 / n2026);
     const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
-    htmlExam += `<tr><td>${ex}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
+    htmlExam += `<tr><td>${ex}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-exames').innerHTML = htmlExam;
 
@@ -1245,54 +1257,54 @@ function gerarComparativo(exps) {
   Object.entries(tipos).forEach(([tipo, dados]) => {
     const v25 = dados[2025];
     const v26 = dados[2026];
-    const med25 = Math.round(v25 / exp2025.length);
-    const med26 = Math.round(v26 / exp2026.length);
+    const med25 = Math.round(v25 / n2025);
+    const med26 = Math.round(v26 / n2026);
     const var_ = med25 > 0 ? (((med26 - med25) / med25) * 100).toFixed(1) : '—';
-    htmlTipos += `<tr><td>${tipo}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
+    htmlTipos += `<tr><td>${tipo}</td><td style="text-align: right;">${v25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med25.toLocaleString('pt-BR')}</td><td style="text-align: right;">${v26.toLocaleString('pt-BR')}</td><td style="text-align: right;">${med26.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${var_ >= 0 || var_ === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${var_ === '—' ? '—' : (var_ >= 0 ? '▲' : '▼') + ' ' + Math.abs(var_) + '%'}</td></tr>`;
   });
   document.getElementById('table-atendimentos').innerHTML = htmlTipos;
 
   // CIRURGIAS MÉDIAS
   const cirMed2025 = exp2025.reduce((s, e) => s + (e.cirMedia || 0), 0);
   const cirMed2026 = exp2026.reduce((s, e) => s + (e.cirMedia || 0), 0);
-  const medCirMed2025 = Math.round(cirMed2025 / exp2025.length);
-  const medCirMed2026 = Math.round(cirMed2026 / exp2026.length);
+  const medCirMed2025 = Math.round(cirMed2025 / n2025);
+  const medCirMed2026 = Math.round(cirMed2026 / n2026);
   const varCirMed = medCirMed2025 > 0 ? (((medCirMed2026 - medCirMed2025) / medCirMed2025) * 100).toFixed(1) : '—';
-  const htmlCirMed = `<tr><td>Cirurgias de Média Complexidade</td><td style="text-align: right;">${cirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirMed >= 0 || varCirMed === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varCirMed === '—' ? '—' : (varCirMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirMed) + '%'}</td></tr>`;
+  const htmlCirMed = `<tr><td>Cirurgias de Média Complexidade</td><td style="text-align: right;">${cirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirMed2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirMed >= 0 || varCirMed === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${varCirMed === '—' ? '—' : (varCirMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirMed) + '%'}</td></tr>`;
   document.getElementById('table-cirmedia').innerHTML = htmlCirMed;
 
   // CIRURGIAS PEQUENAS
   const cirBax2025 = exp2025.reduce((s, e) => s + (e.cirBaixa || 0), 0);
   const cirBax2026 = exp2026.reduce((s, e) => s + (e.cirBaixa || 0), 0);
-  const medCirBax2025 = Math.round(cirBax2025 / exp2025.length);
-  const medCirBax2026 = Math.round(cirBax2026 / exp2026.length);
+  const medCirBax2025 = Math.round(cirBax2025 / n2025);
+  const medCirBax2026 = Math.round(cirBax2026 / n2026);
   const varCirBax = medCirBax2025 > 0 ? (((medCirBax2026 - medCirBax2025) / medCirBax2025) * 100).toFixed(1) : '—';
-  const htmlCirBax = `<tr><td>Cirurgias de Baixa Complexidade</td><td style="text-align: right;">${cirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirBax >= 0 || varCirBax === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varCirBax === '—' ? '—' : (varCirBax >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirBax) + '%'}</td></tr>`;
+  const htmlCirBax = `<tr><td>Cirurgias de Baixa Complexidade</td><td style="text-align: right;">${cirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${cirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medCirBax2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varCirBax >= 0 || varCirBax === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${varCirBax === '—' ? '—' : (varCirBax >= 0 ? '▲' : '▼') + ' ' + Math.abs(varCirBax) + '%'}</td></tr>`;
   document.getElementById('table-cirbaixa').innerHTML = htmlCirBax;
 
   // FARMÁCIA
   const farm2025 = exp2025.reduce((s, e) => s + (e.farm || 0), 0);
   const farm2026 = exp2026.reduce((s, e) => s + (e.farm || 0), 0);
-  const medFarm2025 = Math.round(farm2025 / exp2025.length);
-  const medFarm2026 = Math.round(farm2026 / exp2026.length);
+  const medFarm2025 = Math.round(farm2025 / n2025);
+  const medFarm2026 = Math.round(farm2026 / n2026);
   const varFarm = medFarm2025 > 0 ? (((medFarm2026 - medFarm2025) / medFarm2025) * 100).toFixed(1) : '—';
-  const htmlFarm = `<tr><td>Medicamentos/Farmácia</td><td style="text-align: right;">${farm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${farm2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varFarm >= 0 || varFarm === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varFarm === '—' ? '—' : (varFarm >= 0 ? '▲' : '▼') + ' ' + Math.abs(varFarm) + '%'}</td></tr>`;
+  const htmlFarm = `<tr><td>Medicamentos/Farmácia</td><td style="text-align: right;">${farm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${farm2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medFarm2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varFarm >= 0 || varFarm === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${varFarm === '—' ? '—' : (varFarm >= 0 ? '▲' : '▼') + ' ' + Math.abs(varFarm) + '%'}</td></tr>`;
   document.getElementById('table-farmacia').innerHTML = htmlFarm;
 
   // ALIMENTAÇÃO
   const alim2025 = exp2025.reduce((s, e) => s + (e.alim || 0), 0);
   const alim2026 = exp2026.reduce((s, e) => s + (e.alim || 0), 0);
-  const medAlim2025 = Math.round(alim2025 / exp2025.length);
-  const medAlim2026 = Math.round(alim2026 / exp2026.length);
+  const medAlim2025 = Math.round(alim2025 / n2025);
+  const medAlim2026 = Math.round(alim2026 / n2026);
   const varAlim = medAlim2025 > 0 ? (((medAlim2026 - medAlim2025) / medAlim2025) * 100).toFixed(1) : '—';
-  const htmlAlim = `<tr><td>Alimentação</td><td style="text-align: right;">${alim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${alim2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varAlim >= 0 || varAlim === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varAlim === '—' ? '—' : (varAlim >= 0 ? '▲' : '▼') + ' ' + Math.abs(varAlim) + '%'}</td></tr>`;
+  const htmlAlim = `<tr><td>Alimentação</td><td style="text-align: right;">${alim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${alim2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medAlim2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varAlim >= 0 || varAlim === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${varAlim === '—' ? '—' : (varAlim >= 0 ? '▲' : '▼') + ' ' + Math.abs(varAlim) + '%'}</td></tr>`;
   document.getElementById('table-alimentacao').innerHTML = htmlAlim;
 
   // PACIENTES ÚNICOS
-  const medPac2025 = Math.round(pac2025 / exp2025.length);
-  const medPac2026 = Math.round(pac2026 / exp2026.length);
+  const medPac2025 = Math.round(pac2025 / n2025);
+  const medPac2026 = Math.round(pac2026 / n2026);
   const varPacMed = medPac2025 > 0 ? (((medPac2026 - medPac2025) / medPac2025) * 100).toFixed(1) : '—';
-  const htmlPac = `<tr><td>Pacientes Únicos</td><td style="text-align: right;">${pac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${pac2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varPacMed >= 0 || varPacMed === '—' ? 'var(--teal)' : '#d32f2f'}; font-weight: 500;">${varPacMed === '—' ? '—' : (varPacMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varPacMed) + '%'}</td></tr>`;
+  const htmlPac = `<tr><td>Pacientes Únicos</td><td style="text-align: right;">${pac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2025.toLocaleString('pt-BR')}</td><td style="text-align: right;">${pac2026.toLocaleString('pt-BR')}</td><td style="text-align: right;">${medPac2026.toLocaleString('pt-BR')}</td><td style="text-align: right; color: ${varPacMed >= 0 || varPacMed === '—' ? 'var(--teal)' : 'var(--danger)'}; font-weight: 500;">${varPacMed === '—' ? '—' : (varPacMed >= 0 ? '▲' : '▼') + ' ' + Math.abs(varPacMed) + '%'}</td></tr>`;
   document.getElementById('table-pacientes').innerHTML = htmlPac;
 }
 
@@ -2587,7 +2599,7 @@ function applyI18n(){
   if(upd) upd.textContent = t.updatedPrefix + GENERATED_AT;
   const footerEl = document.querySelector('[data-i18n="footerText"]');
   if(footerEl && t.footerText) footerEl.textContent = t.footerText.replace('{date}', GENERATED_AT);
-  if(chartsInitialized){ renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(currentExpeditions()); }
+  if(chartsInitialized){ renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(ALL_EXPEDITIONS); }
 }
 
 /* ================= mobile nav toggle ================= */
@@ -2657,6 +2669,7 @@ document.querySelectorAll('.nav-item').forEach(item=>{
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('visible'));
     document.getElementById('view-'+item.dataset.view).classList.add('visible');
     if(item.dataset.view==='navegacao') renderNavMap();
+    if(item.dataset.view==='comparativo') gerarComparativo(ALL_EXPEDITIONS);
   });
 });
 
@@ -2827,7 +2840,7 @@ function renderYearSelector(){
   el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
     YEAR = b.dataset.year;
     renderYearSelector();
-    renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(currentExpeditions());
+    renderDashboard(); renderVoyage(); buildAllCharts(); renderRanking(); renderCirurgias(); buildExamAvgChart(); renderReport(); renderNavegacao(); gerarComparativo(ALL_EXPEDITIONS);
     writeUrlState();
   }));
 }
@@ -3764,12 +3777,12 @@ function buildAllCharts(){
   destroyIfExists(chartSpecialties);
   const specSorted = Object.entries(currentSpecialties()).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
   const ctx4 = document.getElementById('chartSpecialties').getContext('2d');
-  chartSpecialties = buildTypedChart(ctx4, CHART_TYPE_STATE.specialties, specSorted.map(e=>trSpec(e[0])), specSorted.map(e=>e[1]), getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a', {indexAxis:'y', maxBarThickness:18, yFontSize:10, maxRotation:30});
+  chartSpecialties = buildTypedChart(ctx4, CHART_TYPE_STATE.specialties, specSorted.map(e=>trSpec(e[0])), specSorted.map(e=>e[1]), getComputedStyle(document.documentElement).getPropertyValue('--chart-pie-1').trim() || '#0f2a4a', {indexAxis:'y', maxBarThickness:18, yFontSize:10, maxRotation:30, valueLabel: true});
   markLoaded('chartSpecialties');
 
   destroyIfExists(chartExamsBar);
   const ctx5 = document.getElementById('chartExamsBar').getContext('2d');
-  chartExamsBar = buildTypedChart(ctx5, CHART_TYPE_STATE.examsBar, examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']), {maxBarThickness:34});
+  chartExamsBar = buildTypedChart(ctx5, CHART_TYPE_STATE.examsBar, examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']), {maxBarThickness:34, valueLabel: true});
   markLoaded('chartExamsBar');
 
   destroyIfExists(chartExamsDonut);
@@ -4841,7 +4854,17 @@ function applyTheme(theme){
   }
   // Rebuild charts when theme changes
   setTimeout(() => {
-    try { buildAllCharts(); renderNavMap(); buildExamAvgChart(); renderNavegacao(); } catch(e) { console.error('Theme chart rebuild error:', e); }
+    try {
+      buildAllCharts();
+      renderNavMap();
+      buildExamAvgChart();
+      renderNavegacao();
+      renderRanking();
+      renderCirurgias();
+      // Re-render current view's report if on report view
+      const visibleView = document.querySelector('.view.visible');
+      if(visibleView && visibleView.id === 'view-report') renderReport();
+    } catch(e) { console.error('Theme chart rebuild error:', e); }
   }, 0);
 }
 if(themeToggle){
@@ -4874,7 +4897,7 @@ renderRanking();
 renderCirurgias();
 buildExamAvgChart();
 renderNavegacao();
-gerarComparativo(currentExpeditions());
+gerarComparativo(ALL_EXPEDITIONS);
 
 renderReport();
 chartsInitialized = true;
