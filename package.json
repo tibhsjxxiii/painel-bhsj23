@@ -1,0 +1,26 @@
+{
+  "name": "painel-bhsj23",
+  "version": "1.0.0",
+  "description": "| Arquivo | Papel | |---|---| | `template.html` | Modelo do painel (código-fonte, não abra diretamente) | | `parser.py` | Lê a planilha `.ods` e extrai os dados | | `gerar_dashboard.py` | Script principal — roda o parser, verifica qualidade dos dados, gera o `dashboard.html` final | | `worker.js` | Proxy opcional para a IA responder qualquer pergunta (Cloudflare Workers) | | `dashboard.html` | **O arquivo pronto para publicar** — gerado automaticamente, não edite à mão |",
+  "main": "build.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tibhsjxxiii/painel-bhsj23.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tibhsjxxiii/painel-bhsj23/issues"
+  },
+  "homepage": "https://github.com/tibhsjxxiii/painel-bhsj23#readme",
+  "dependencies": {
+    "clean-css": "^5.3.3",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.51.4"
+  }
+}
