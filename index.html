@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 17/12/2026 11:58</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 14:59</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -568,7 +568,9 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           <div class="panel">
             <div class="panel-title"><span data-i18n="examMiniTitle">Exames por Tipo</span><button class="info-icon" data-info="infoExam">i</button></div>
             <div class="panel-sub" data-i18n="examNote">Distribuição dos exames realizados, considerando o período selecionado.</div>
-            <div class="chart-wrap" id="chartExamsMiniWrap"><canvas id="chartExamsMini"></canvas></div>
+            <div class="chart-wrap" id="
+
+chartExamsMiniWrap"><canvas id="chartExamsMini"></canvas></div>
           </div>
         </div>
       </div>
@@ -1028,14 +1030,14 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 17/12/2026 11:58</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 14:59</div>
             <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 17/12/2026 11:58</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 14:59</div>
       <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
     </footer>
   </main>
@@ -1057,7 +1059,37 @@ async function ensureMapLibre(){
 // Coordenadas aproximadas (lat, lng) dos municípios/comunidades já visitados. Mantida à mão —
 // se um novo município aparecer na planilha e não tiver coordenada aqui, ele simplesmente não
 // aparece no mapa (sem quebrar nada). Manaus é a base do barco.
-const MUN_COORDS = {"Manaus": [-3.1187, -60.0212], "Alvarães": [-3.2273, -64.8007], "Alvaraes": [-3.2273, -64.8007], "Anamã": [-3.567, -61.3963], "Anori": [-3.746, -61.6575], "Barreirinha": [-2.7989, -57.0679], "Belém": [-1.4558, -48.5039], "Beruri": [-3.8987, -61.3616], "Boa Vista Do Ramos": [-2.9741, -57.5873], "Boa Vista do Ramos": [-2.9741, -57.5873], "Borba": [-4.3915, -59.5874], "Caapiranga": [-3.3154, -61.2206], "Careiro Castanho": [-3.8185, -60.3617], "Careiro da Várzea": [-3.221, -59.826], "Careiro da \\nVárzea": [-3.221, -59.826], "Careiro da\\nVárzea": [-3.221, -59.826], "Codajás": [-3.8305, -62.0658], "Itacoatiara": [-3.1386, -58.4449], "Itapiranga": [-2.7411, -58.0161], "Manacapuru": [-3.2997, -60.6206], "Manaquiri": [-3.4408, -60.4612], "Nhamundá": [-2.1875, -56.7136], "Novo Airão": [-2.6203, -60.9367], "Nova Airão": [-2.6203, -60.9367], "Novo Aripuanã": [-5.1256, -60.3808], "Novo Remanço": [-3.2183, -59.0258], "Novo Remanso I": [-3.2183, -59.0258], "Novo Remanso II": [-3.2183, -59.0258], "Parintins": [-2.6283, -56.7358], "Silves": [-2.8125, -58.2536], "São Sebastião Do Uatumã": [-2.572, -57.871], "São Sebastião\\n Do Uatumã": [-2.572, -57.871], "São Sebastião do Uatumã": [-2.572, -57.871], "São Sebastião\\nDo Uatumã": [-2.572, -57.871], "Tefé": [-3.3542, -64.7108], "Tefé ": [-3.3542, -64.7108], "Urucará": [-2.5364, -57.7597], "Urucurituba": [-3.1284, -58.1496], "Autazes": [-3.5897, -59.1531], "Barcelos": [-0.975, -62.9239], "Maués": [-3.3836, -57.7186], "Maues": [-3.3836, -57.7186], "Nova Olinda Do Norte": [-3.756389, -59.056944], "Nova olinda\\n Do norte": [-3.756389, -59.056944], "Nova Olinda do Norte": [-3.756389, -59.056944], "Nova olinda\\nDo norte": [-3.756389, -59.056944], "Caimbé": [-3.355, -64.72], "Iranduba": [-3.2833, -60.1833], "Marajá": [-3.37, -64.75]};
+
+const valueLabelPlugin = {
+  id: 'valueLabel',
+  afterDatasetsDraw(chart){
+    const {ctx} = chart;
+    const root = document.documentElement;
+    const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
+    chart.data.datasets.forEach((ds, dsIndex)=>{
+      const meta = chart.getDatasetMeta(dsIndex);
+      meta.data.forEach((bar, i)=>{
+        const val = ds.data[i];
+        if(val===undefined || val===null) return;
+        ctx.save();
+        ctx.fillStyle = textColor;
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        if(chart.options.indexAxis==='y'){
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(fmt(val), bar.x + 6, bar.y);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(fmt(val), bar.x, bar.y - 4);
+        }
+        ctx.restore();
+      });
+    });
+  }
+};
+
+const MUN_COORDS = {"Manaus": [-3.1187, -60.0212], "Alvarães": [-3.2273, -64.8007], "Alvaraes": [-3.2273, -64.8007], "Anamã": [-3.1187, -60.0212], "Anori": [-3.1187, -60.0212], "Barreirinha": [-2.7989, -57.0679], "Belém": [-1.4558, -48.5039], "Beruri": [-3.8987, -61.3616], "Boa Vista Do Ramos": [-2.7989, -57.0679], "Boa Vista do Ramos": [-2.7989, -57.0679], "Borba": [-4.3915, -59.5874], "Caapiranga": [-3.3154, -61.2206], "Careiro Castanho": [-3.8185, -60.3617], "Careiro da Várzea": [-3.221, -59.826], "Codajás": [-3.8305, -62.0658], "Itacoatiara": [-3.1386, -58.4449], "Itapiranga": [-2.7411, -58.0161], "Manacapuru": [-3.2997, -60.6206], "Manaquiri": [-3.4408, -60.4612], "Nhamundá": [-2.1875, -56.7136], "Novo Airão": [-2.6203, -60.9367], "Novo Aripuanã": [-5.1256, -60.3808], "Novo Remanço": [-3.2183, -59.0258], "Novo Remanso I": [-3.2183, -59.0258], "Novo Remanso II": [-3.2183, -59.0258], "Parintins": [-2.6283, -56.7358], "Silves": [-2.8125, -58.2536], "São Sebastião Do Uatumã": [-2.5592, -57.871], "São Sebastião Do Uatumã ": [-2.572, -57.871], "Tefé": [-3.3542, -64.7108], "Tefé ": [-3.3542, -64.7108], "Urucará": [-2.5364, -57.7597], "Urucurituba": [-3.1284, -58.1496], "Autazes": [-3.5897, -59.1531], "Barcelos": [-0.975, -62.9239], "Maués": [-3.3836, -57.7186], "Maues": [-3.3836, -57.7186], "Nova Olinda Do Norte": [-3.8878, -59.0939], "Nova olinda\\n Do norte": [-3.8878, -59.0939], "Caimbé": [-3.355, -64.72], "Iranduba": [-3.2833, -60.1833], "Marajá": [-3.37, -64.75], "Careiro da\\nVárzea": [0.0, 0.0], "Nova Airão": [0.0, 0.0], "Nova Olinda do Norte": [0.0, 0.0], "Nova olinda\\nDo norte": [0.0, 0.0], "São Sebastião\\nDo Uatumã": [0.0, 0.0], "São Sebastião do Uatumã": [0.0, 0.0]};
 
 async function ensureChart(){
   if(window.Chart) return true;
@@ -1310,7 +1342,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "17/12/2026 11:58";
+const GENERATED_AT = "18/12/2026 14:59";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3434,10 +3466,20 @@ function getChartColors(){
     legendText: getComputedStyle(root).getPropertyValue('--chart-legend-text').trim() || '#14202e'
   };
 }
+;
+if(window.HAS_CHART){
+  const root = document.documentElement;
+  Chart.defaults.color = getComputedStyle(root).getPropertyValue('--muted-2').trim() || '#6b7688';
+  Chart.defaults.font.family = "'Inter',sans-serif";
+  Chart.defaults.borderColor = getComputedStyle(root).getPropertyValue('--chart-grid-color').trim() || 'rgba(15,42,74,0.06)';
+}
+function destroyIfExists(c){ if(c) c.destroy(); }
+function markLoaded(canvasId){ const el=document.getElementById(canvasId); const wrap = el && el.closest('.chart-wrap'); if(wrap) wrap.classList.add('loaded'); }
+
 function buildTypedChart(ctx, type, labels, data, color, opts={}){
   const colors = getChartColors();
   if(type==='pie'){
-    const piePalette = getPiePalette();
+    const piePalette = getExamAvgColors();
     return new Chart(ctx,{type:'doughnut',
       data:{labels, datasets:[{data, backgroundColor:labels.map((_,i)=>piePalette[i%piePalette.length]), borderWidth:2, borderColor:getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff'}]},
       options:{responsive:true,maintainAspectRatio:false, plugins:{legend:{position:'right',labels:{color:colors.legendText,boxWidth:10,font:{size:9}}}}}
@@ -3457,194 +3499,10 @@ function buildTypedChart(ctx, type, labels, data, color, opts={}){
       plugins:{legend:{display:false}},
       scales:isHorizontal
         ? {x:{grid:{color:colors.gridColor},ticks:{display:!!opts.showXTicks}},y:{grid:{display:false},ticks:{font:{size:opts.yFontSize||11},color:colors.axisText}}}
-        : {x:{ticks:{font:{size:9},color:colors.axisText,maxRotation:opts.maxRotation!==undefined?opts.maxRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}},
+        : {x:{ticks:{font:{size:9},color:colors.axisText,maxRotation:opts.maxRotation!==undefined?opts.maxRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}},
     plugins: opts.valueLabel ? [valueLabelPlugin] : []
   });
 }
-
-/* ================= janela rápida: última expedição ================= */
-function parseExpDurationDays(dataStr){
-  if(!dataStr) return null;
-  const matches = [...String(dataStr).matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/g)];
-  if(matches.length < 2) return null;
-  const toDate = m => { let y = parseInt(m[3],10); if(y<100) y+=2000; return new Date(y, parseInt(m[2],10)-1, parseInt(m[1],10)); };
-  const d1 = toDate(matches[0]), d2 = toDate(matches[matches.length-1]);
-  if(isNaN(d1) || isNaN(d2)) return null;
-  const days = Math.round((d2-d1)/86400000);
-  return (days>=0 && days<=60) ? days+1 : null;
-}
-
-function openLastExpeditionModal(){
-  if(!ALL_EXPEDITIONS.length) return;
-  const exp = ALL_EXPEDITIONS[ALL_EXPEDITIONS.length-1];
-  const t = I18N[CUR_LANG];
-  const dias = parseExpDurationDays(exp.data);
-  const cirurgias = (exp.cirBaixa||0) + (exp.cirMedia||0);
-  const rows = [
-    [ `<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>`, t.lastExpAtendTotais, exp.geral ],
-    [ `<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>`, t.lastExpConsultas, exp.consultas ],
-    [ `<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>`, catLabels()[CAT_KEYS.indexOf('oft')], exp.oft ],
-    [ `<path d="M9 2v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-5-11V2"/><path d="M9 2h6"/>`, t.lastExpExames, exp.exames ],
-    [ `<path d="M12 5c-2 0-3 1.5-3 3.5C9 11 12 13 12 13s3-2 3-4.5C15 6.5 14 5 12 5z"/><path d="M8 13v2a4 4 0 004 4 4 4 0 004-4v-2"/>`, t.lastExpOdonto, exp.procOdonto ],
-    [ `<path d="M12 5c-2 0-3 1.5-3 3.5C9 11 12 13 12 13s3-2 3-4.5C15 6.5 14 5 12 5z"/><path d="M8 13v2a4 4 0 004 4 4 4 0 004-4v-2"/>`, t.consultaOdontoL, exp.consultaOdonto ],
-    [ `<path d="M4 20L14.5 9.5"/><path d="M13 5l6 6-2 2-6-6z"/><circle cx="6.5" cy="17.5" r="2.2"/>`, t.lastExpCirurgias, cirurgias ],
-    [ `<path d="M4 21v-6a4 4 0 014-4h8a4 4 0 014 4v6"/><path d="M4 21h16"/><path d="M9 11V7a3 3 0 016 0v4"/>`, t.catInternacao, exp.internClinCir ],
-    [ `<path d="M6 2h12l-1 5H7L6 2z"/><path d="M7 7l-2 13a2 2 0 002 2h10a2 2 0 002-2L17 7"/>`, t.catAlimentacao, exp.alim ],
-    [ `<path d="M10.5 20.5L3.5 13.5a5 5 0 017-7l7 7a5 5 0 01-7 7z"/><path d="M8.5 8.5l7 7"/>`, t.catMedicamento, exp.farm ],
-  ];
-  const resultRows = rows.map(([icon,label,val])=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" style="flex-shrink:0;">${icon}</svg>
-      <span style="flex:1;color:var(--text);font-size:0.85rem;">${label}</span>
-      <span class="mono" style="font-weight:700;color:var(--navy);font-size:0.95rem;">${fmt(val||0)}</span>
-    </div>`).join('');
-  const overlay = document.createElement('div');
-  overlay.id = 'lastExpModalOverlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
-  overlay.innerHTML = `
-    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M3 16L4.5 12H19.5L21 16C21 16 18 18 12 18C6 18 3 16 3 16Z"/><path d="M6 12V6H15L18 12"/><path d="M12 6V3"/></svg>
-          <div class="serif" style="font-size:1.15rem;font-weight:700;color:var(--navy);letter-spacing:0.02em;">${t.lastExpTitle}</div>
-        </div>
-        <button id="lastExpModalClose" style="background:var(--panel-2);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--muted);">✕</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
-        <div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.colMun}</div><div style="font-weight:700;color:var(--navy);font-size:1.02rem;">${exp.mun}</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpPeriodo}</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${exp.data||'—'}</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpStatus}</div><span style="display:inline-block;background:var(--teal-dim);color:var(--teal);border:1px solid rgba(14,143,111,0.22);border-radius:100px;padding:3px 12px;font-size:0.76rem;font-weight:600;margin-top:2px;">${t.lastExpStatusConcluida}</span></div>
-          ${dias ? `<div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpDias}</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${dias}</div></div>` : ''}
-          ${exp.diasAtendimento ? `<div><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;" data-i18n="diasAtendLabel">Dias de Atendimento</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${fmt(exp.diasAtendimento)}</div></div>` : ''}
-        </div>
-        <div>
-          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;margin-bottom:6px;">${t.lastExpResultados}</div>
-          ${resultRows}
-        </div>
-      </div>
-      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;">
-        <button id="lastExpModalExportPdf" class="report-btn" style="display:flex;align-items:center;gap:7px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
-          <span data-i18n="lastExpExportPdf">Exportar esta Expedição em PDF</span>
-        </button>
-      </div>
-    </div>`;
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-  document.getElementById('lastExpModalClose').addEventListener('click', ()=>overlay.remove());
-  document.getElementById('lastExpModalExportPdf').addEventListener('click', ()=>exportExpeditionPdf(exp));
-}
-document.getElementById('btnLastExp').addEventListener('click', openLastExpeditionModal);
-
-// Toggle Modo Executivo (Executive Mode)
-
-function openExpeditionReportModal(expIndex){
-  if(expIndex < 0 || expIndex >= ALL_EXPEDITIONS.length) return;
-
-  // Fechar o seletor
-  const selector = document.getElementById('expSelectorOverlay');
-  if(selector) selector.remove();
-
-  const exp = ALL_EXPEDITIONS[expIndex];
-  const t = I18N[CUR_LANG];
-  const dias = parseExpDurationDays(exp.data);
-  const cirurgias = (exp.cirBaixa||0) + (exp.cirMedia||0);
-
-  const rows = [
-    [ `<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>`, t.lastExpAtendTotais, exp.geral ],
-    [ `<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>`, t.lastExpConsultas, exp.consultas ],
-    [ `<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>`, catLabels()[CAT_KEYS.indexOf('oft')], exp.oft ],
-    [ `<path d="M9 2v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-5-11V2"/><path d="M9 2h6"/>`, t.lastExpExames, exp.exames ],
-    [ `<path d="M12 5c-2 0-3 1.5-3 3.5C9 11 12 13 12 13s3-2 3-4.5C15 6.5 14 5 12 5z"/><path d="M8 13v2a4 4 0 004 4 4 4 0 004-4v-2"/>`, t.lastExpOdonto, exp.procOdonto ],
-    [ `<path d="M12 5c-2 0-3 1.5-3 3.5C9 11 12 13 12 13s3-2 3-4.5C15 6.5 14 5 12 5z"/><path d="M8 13v2a4 4 0 004 4 4 4 0 004-4v-2"/>`, t.consultaOdontoL, exp.consultaOdonto ],
-    [ `<path d="M4 20L14.5 9.5"/><path d="M13 5l6 6-2 2-6-6z"/><circle cx="6.5" cy="17.5" r="2.2"/>`, t.lastExpCirurgias, cirurgias ],
-    [ `<path d="M4 21v-6a4 4 0 014-4h8a4 4 0 014 4v6"/><path d="M4 21h16"/><path d="M9 11V7a3 3 0 016 0v4"/>`, t.catInternacao, exp.internClinCir ],
-    [ `<path d="M6 2h12l-1 5H7L6 2z"/><path d="M7 7l-2 13a2 2 0 002 2h10a2 2 0 002-2L17 7"/>`, t.catAlimentacao, exp.alim ],
-    [ `<path d="M10.5 20.5L3.5 13.5a5 5 0 017-7l7 7a5 5 0 01-7 7z"/><path d="M8.5 8.5l7 7"/>`, t.catMedicamento, exp.farm ],
-  ];
-
-  const resultRows = rows.map(([icon,label,val])=>`
-    <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" style="flex-shrink:0;">${icon}</svg>
-      <span style="flex:1;color:var(--text);font-size:0.85rem;">${label}</span>
-      <span class="mono" style="font-weight:700;color:var(--navy);font-size:0.95rem;">${fmt(val||0)}</span>
-    </div>`).join('');
-
-  const overlay = document.createElement('div');
-  overlay.id = 'expReportModalOverlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
-  overlay.innerHTML = `
-    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:640px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8"><path d="M3 16L4.5 12H19.5L21 16C21 16 18 18 12 18C6 18 3 16 3 16Z"/><path d="M6 12V6H15L18 12"/><path d="M12 6V3"/></svg>
-          <div class="serif" style="font-size:1.15rem;font-weight:700;color:var(--navy);letter-spacing:0.02em;">Expedição ${typeof exp.n === 'number' ? `#${exp.n}` : exp.n}</div>
-        </div>
-        <button id="expReportModalClose" style="background:var(--panel-2);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--muted);">✕</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
-        <div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.colMun}</div><div style="font-weight:700;color:var(--navy);font-size:1.02rem;">${exp.mun}</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpPeriodo}</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${exp.data||'—'}</div></div>
-          <div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpStatus}</div><span style="display:inline-block;background:var(--teal-dim);color:var(--teal);border:1px solid rgba(14,143,111,0.22);border-radius:100px;padding:3px 12px;font-size:0.76rem;font-weight:600;margin-top:2px;">${t.lastExpStatusConcluida}</span></div>
-          ${dias ? `<div style="margin-bottom:12px;"><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;">${t.lastExpDias}</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${dias}</div></div>` : ''}
-          ${exp.diasAtendimento ? `<div><div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;" data-i18n="diasAtendLabel">Dias de Atendimento</div><div style="font-weight:600;color:var(--text);font-size:0.9rem;">${fmt(exp.diasAtendimento)}</div></div>` : ''}
-        </div>
-        <div>
-          <div style="font-size:0.68rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;margin-bottom:6px;">${t.lastExpResultados}</div>
-          ${resultRows}
-        </div>
-      </div>
-      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;">
-        <button id="expReportModalExportPdf" class="report-btn" style="display:flex;align-items:center;gap:7px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
-          <span data-i18n="lastExpExportPdf">Exportar esta Expedição em PDF</span>
-        </button>
-      </div>
-    </div>`;
-  document.body.appendChild(overlay);
-  overlay.addEventListener('click', e=>{ if(e.target===overlay) overlay.remove(); });
-  document.getElementById('expReportModalClose').addEventListener('click', ()=>overlay.remove());
-  document.getElementById('expReportModalExportPdf').addEventListener('click', ()=>exportExpeditionPdf(exp));
-}
-
-const valueLabelPlugin = {
-  id: 'valueLabel',
-  afterDatasetsDraw(chart){
-    const {ctx} = chart;
-    const root = document.documentElement;
-    const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
-    chart.data.datasets.forEach((ds, dsIndex)=>{
-      const meta = chart.getDatasetMeta(dsIndex);
-      meta.data.forEach((bar, i)=>{
-        const val = ds.data[i];
-        if(val===undefined || val===null) return;
-        ctx.save();
-        ctx.fillStyle = textColor;
-        ctx.font = "700 11px 'JetBrains Mono', monospace";
-        if(chart.options.indexAxis==='y'){
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(fmt(val), bar.x + 6, bar.y);
-        } else {
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(fmt(val), bar.x, bar.y - 4);
-        }
-        ctx.restore();
-      });
-    });
-  }
-};
-if(window.HAS_CHART){
-  const root = document.documentElement;
-  Chart.defaults.color = getComputedStyle(root).getPropertyValue('--muted-2').trim() || '#6b7688';
-  Chart.defaults.font.family = "'Inter',sans-serif";
-  Chart.defaults.borderColor = getComputedStyle(root).getPropertyValue('--chart-grid-color').trim() || 'rgba(15,42,74,0.06)';
-}
-function destroyIfExists(c){ if(c) c.destroy(); }
-function markLoaded(canvasId){ const el=document.getElementById(canvasId); const wrap = el && el.closest('.chart-wrap'); if(wrap) wrap.classList.add('loaded'); }
 
 function buildAllCharts(){
   if(!window.HAS_CHART) return;
@@ -3699,8 +3557,8 @@ function buildAllCharts(){
     const ctxEM = document.getElementById('chartExamsMini').getContext('2d');
     chartExamsMini = new Chart(ctxEM,{type:'bar',
       data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']),borderRadius:5,maxBarThickness:26}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-        scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:30,minRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},plugins:[valueLabelPlugin]},
+        scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:0,minRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
     });
     markLoaded('chartExamsMini');
   }
