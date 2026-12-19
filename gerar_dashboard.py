@@ -70,6 +70,49 @@ KNOWN_MUN_COORDS = {
     "Caimbé": [-3.3550, -64.7200],
     "Iranduba": [-3.2833, -60.1833],
     "Marajá": [-3.3700, -64.7500],
+    # Variações com quebras de linha / espaços / maiúsculas (municípios que aparecem nos dados)
+    "Careiro da\nVárzea": [-3.221000, -59.826000],
+    "Careiro da Várzea": [-3.221000, -59.826000],
+    "Nova Airão": [-2.6203, -60.9367],
+    "Nova Olinda do Norte": [-3.8878, -59.0939],
+    "Nova olinda\nDo norte": [-3.8878, -59.0939],
+    "São Sebastião\nDo Uatumã": [-2.5592, -57.871000],
+    "São Sebastião do Uatumã": [-2.5592, -57.871000],
+    "Nova Remanso": [-2.6283, -56.7358],  # Parintins region
+    # Comunidades (usar coordenadas aproximadas do município)
+    "Cidade": [0.0, 0.0],
+    "Cinturão Verde/ Tilheiro": [-3.8185, -60.3617],  # Careiro Castanho
+    "Comunidade Bom Jesus": [-2.6203, -60.9367],  # Novo Airão
+    "Comunidade Cametá do Ramos": [-2.7989, -57.0679],  # Barreirinha
+    "Comunidade Castanhal": [-2.5364, -57.7597],  # Urucará
+    "Comunidade Castanho": [-3.8987, -61.3616],  # Beruri
+    "Comunidade Distrito\nTerra Preta": [-2.7989, -57.0679],  # Barreirinha
+    "Comunidade Itapeaçu": [-3.1284, -58.1496],  # Urucurituba
+    "Comunidade Itália": [-3.8987, -61.3616],  # Beruri
+    "Comunidade Jacaré": [-3.2997, -60.6206],  # Manacapuru
+    "Comunidade Janaucá": [-3.4408, -60.4612],  # Manaquiri
+    "Comunidade Juruá": [-2.1875, -56.7136],  # Nhamundá
+    "Comunidade Liberdade": [-3.746, -61.6575],  # Anori
+    "Comunidade Miracauera": [-3.221, -59.826],  # Careiro da Várzea
+    "Comunidade Nossa Senhora\nDo Carmo": [-2.7411, -58.0161],  # Itapiranga
+    "Comunidade Santana\nDo massauari": [-2.7989, -57.0679],  # Boa Vista do Ramos
+    "Comunidade Santana/ Cidade": [-2.5592, -57.871],  # São Sebastião do Uatumã
+    "Comunidade São Jorge": [-3.3154, -61.2206],  # Caapiranga
+    "Comunidade São João da Ilha": [-2.8125, -58.2536],  # Silves
+    "Comunidade São Miguel\nDo Curuça": [-2.8125, -58.2536],  # Silves
+    "Comunidade São Sebastião do\nTabocal": [-3.1284, -58.1496],  # Urucurituba
+    "Comunidade Vencendor": [-5.1256, -60.3808],  # Novo Aripuanã
+    "Comunidade Vila Rica\nDo Caviana": [-3.2997, -60.6206],  # Manacapuru
+    "Comunidade Vila do Caiçara": [-4.3915, -59.5874],  # Borba
+    "Comunidade Xiborena": [0.0, 0.0],
+    "Icoaraci – COP30": [-1.4558, -48.5039],  # Belém
+    "Murituba / Urucurizinho": [-3.8305, -62.0658],  # Codajás
+    "Nova Airão": [-2.6203, -60.9367],
+    "Nova Olinda do Norte": [-3.8878, -59.0939],
+    "Nova olinda\nDo norte": [-3.8878, -59.0939],
+    "Novo Remanso": [-2.6283, -56.7358],  # Parintins
+    "São Sebastião do Uatumã": [-2.5592, -57.871],
+    "marajai": [-3.3700, -64.7500],
 }
 
 
@@ -142,10 +185,19 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
     specialties_by_year = {}
     exams_by_year = {}
 
+    navigation_raw = extract_navigation_data(ods_path)
+
     for year in sorted(data_by_year.keys()):
         d = data_by_year[year]
         exps = d["expeditions"]
         valid_exps = [e for e in exps if e["geral"] > 0 and e.get("mun") and e["mun"].strip().lower() not in ("nan", "")]
+        for exp in valid_exps:
+            key = f"{year}_{exp['n']}"
+            nav_info = navigation_raw.get(key, {})
+            exp["diesel"] = nav_info.get("diesel", None)
+            exp["comunidade"] = nav_info.get("comunidade") or exp.get("mun", "")
+            exp["municipio_nav"] = nav_info.get("municipio", "")
+            exp["observacoes"] = nav_info.get("observacoes", "")
         all_expeditions.extend(valid_exps)
         specialties_by_year[str(year)] = d["specialties"]
         exams_by_year[str(year)] = d["exams"]
@@ -174,11 +226,10 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
     patient_data_by_year = {}
     days_data_by_year = {}
 
-    navigation_raw = extract_navigation_data(ods_path)
-
     navigation_data = {}
     for year in sorted(data_by_year.keys()):
-        exps = data_by_year[year]["expeditions"]
+        d = data_by_year[year]
+        exps = d["expeditions"]
         valid_exps = [e for e in exps if e["geral"] > 0 and e.get("mun") and e.get("mun").strip().lower() not in ("nan", "")]
         total_pacientes = sum(e.get("pacientes", 0) for e in valid_exps)
         total_atendimentos = sum(e.get("geral", 0) for e in valid_exps)
@@ -202,14 +253,9 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
 
             nav_info = navigation_raw.get(key, {})
 
-            exp["comunidade"] = nav_info.get("comunidade") or exp.get("mun", "")
-            exp["municipio_nav"] = nav_info.get("municipio", "")
-            exp["observacoes"] = nav_info.get("observacoes", "")
-            exp["diesel"] = nav_info.get("diesel", None)
-
             navigation_data[key] = {
                 "municipio": nav_info.get("municipio", ""),
-                "comunidade": exp["comunidade"],
+                "comunidade": exp.get("comunidade", ""),
                 "data": exp.get("data", ""),
                 "diasTotal": dias_total,
                 "idaMin": nav_info.get("idaMin", 0),
