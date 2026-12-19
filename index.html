@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 01:23</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 02:04</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -1068,13 +1068,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:23</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:04</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:23</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:04</div>
     </footer>
   </main>
 </div>
@@ -1399,7 +1399,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 01:23";
+const GENERATED_AT = "19/12/2026 02:04";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3252,7 +3252,7 @@ function renderNavegacao(){
           {label:t.navColIda, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.idaMin)*10)/10), backgroundColor:goldColor, borderRadius:4, maxBarThickness:16},
           {label:t.navColVolta, data:withValidNav.map(({nav})=>Math.round(navMinToHours(nav.voltaMin)*10)/10), backgroundColor:tealColor, borderRadius:4, maxBarThickness:16}
         ]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}}},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}}, valueLabelPlugin: {}},
         scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:60,minRotation:60},grid:{display:false}},y:{title:{display:true,text:'h',font:{size:9},color:colors.axisText},grid:{color:colors.gridColor}}}}
     });
     markLoaded('chartNav');
@@ -3478,6 +3478,7 @@ function buildChartAreaSaude(exp){
       layout: { padding: { top: 32, bottom: 8 } },
       plugins: {
         legend: { display: false },
+        valueLabelPlugin: {},
         tooltip: {
           callbacks: {
             title: (items) => {
@@ -3857,7 +3858,7 @@ function buildAllCharts(){
       options:{responsive:true,maintainAspectRatio:false,
         plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}},tooltip:{callbacks:{
           title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : ''
-        }}},
+        }}, valueLabelPlugin: {}},
         scales:{x:{ticks:{font:{size:8},color:colors.axisText},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
     });
     markLoaded('chartCirEvol');
@@ -3867,11 +3868,7 @@ function buildAllCharts(){
   const examSorted = Object.entries(currentExams()).sort((a,b)=>b[1]-a[1]);
   if(document.getElementById('chartExamsMini')){
     const ctxEM = document.getElementById('chartExamsMini').getContext('2d');
-    chartExamsMini = new Chart(ctxEM,{type:'bar',
-      data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']),borderRadius:5,maxBarThickness:26}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},plugins:[valueLabelPlugin]},
-        scales:{x:{ticks:{font:{size:8},color:colors.axisText,maxRotation:0,minRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
-    });
+    chartExamsMini = buildTypedChart(ctxEM, 'bar', examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']), {maxBarThickness:26, valueLabel: true});
     markLoaded('chartExamsMini');
   }
 
@@ -3917,10 +3914,7 @@ function buildAllCharts(){
   const ctx6 = document.getElementById('chartExamsDonut').getContext('2d');
   const donutColors = getChartColors();
   const panelColor = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#ffffff';
-  chartExamsDonut = new Chart(ctx6,{type:'doughnut',
-    data:{labels:examSorted.map(e=>trExam(e[0])),datasets:[{data:examSorted.map(e=>e[1]),backgroundColor:getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']),borderWidth:2,borderColor:panelColor}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:donutColors.legendText,boxWidth:10,font:{size:9}}}}}
-  });
+  chartExamsDonut = buildTypedChart(ctx6, 'pie', examSorted.map(e=>trExam(e[0])), examSorted.map(e=>e[1]), getCatColors().concat([getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-5').trim() || '#7a5ea8', getComputedStyle(document.documentElement).getPropertyValue('--chart-cat-7').trim() || '#3f7fa6']), {valueLabel: true});
   markLoaded('chartExamsDonut');
 }
 
@@ -4021,7 +4015,7 @@ function buildExamAvgChart(){
     });
     chartExamAvg = new Chart(ctx,{type:'bar',
       data:{labels, datasets},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}},tooltip:avgTooltip},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},color:colors.legendText}},tooltip:avgTooltip, valueLabelPlugin: {}},
         scales:{x:{ticks:{font:{size:9},color:colors.axisText,maxRotation:20},grid:{display:false}},y:{ticks:avgYTicks,grid:{color:colors.gridColor}}}}
     });
   } else if(EXAM_AVG_MODE === 'mes'){
@@ -4038,7 +4032,7 @@ function buildExamAvgChart(){
     }));
     chartExamAvg = new Chart(ctx,{type:'line',
       data:{labels:months, datasets},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:9},color:colors.legendText}},tooltip:avgTooltip},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:9},color:colors.legendText}},tooltip:avgTooltip, valueLabelPlugin: {}},
         scales:{x:{ticks:{font:{size:9},color:colors.axisText},grid:{display:false}},y:{ticks:avgYTicks,grid:{color:colors.gridColor}}}}
     });
   } else {
@@ -4047,7 +4041,7 @@ function buildExamAvgChart(){
     const data = EXAM_AVG_TYPES.map(k=> Math.round((exp.reduce((a,e)=>a+((e.exam&&e.exam[k])||0),0)/n)*10)/10 );
     chartExamAvg = new Chart(ctx,{type:'bar',
       data:{labels, datasets:[{data, backgroundColor:examAvgColors, borderRadius:5, maxBarThickness:34}]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:avgTooltip},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:avgTooltip, valueLabelPlugin: {}},
         scales:{x:{ticks:{font:{size:9},color:colors.axisText},grid:{display:false}},y:{ticks:avgYTicks,grid:{color:colors.gridColor}}}}
     });
   }
