@@ -325,8 +325,9 @@ const valueLabelPlugin = {
     const {ctx} = chart;
     const root = document.documentElement;
     const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
-    const isDoughnut = chart.chartType === 'doughnut' || chart.chartType === 'pie';
-    const isLine = chart.chartType === 'line';
+    const chartType = chart.config?.type || chart.type;
+    const isDoughnut = chartType === 'doughnut' || chartType === 'pie';
+    const isLine = chartType === 'line';
     chart.data.datasets.forEach((ds, dsIndex)=>{
       const meta = chart.getDatasetMeta(dsIndex);
       meta.data.forEach((el, i)=>{
