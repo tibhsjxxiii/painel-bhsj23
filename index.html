@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 15:35</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 15:58</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -557,7 +557,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
 
           <!-- Média Atendimentos em Saúde / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--gold);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média de Atendimentos por Expedição</div>
+          <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média Saúde / Expedição</div>
             <div class="v mono" id="bigMediaSaudeExp" style="font-size:1.4rem;color:var(--gold);font-weight:700;">—</div>
             <div id="mediaSaudeExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
@@ -1061,13 +1061,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:35</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:58</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:35</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:58</div>
     </footer>
   </main>
 </div>
@@ -1398,7 +1398,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 15:35";
+const GENERATED_AT = "19/12/2026 15:58";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1609,8 +1609,8 @@ const I18N = {
   mediaDiaSemDados:"Sem dias registrados",
   mediaConsultasExpL:"Média Consultas Médicas / Exp.",
   mediaExamesExpL:"Média Exames / Exp.",
-  mediaSaudeExpL:"Média de Atendimentos por Expedição",
-  mediaAtendDiaL:"Média de Atendimentos por Expedição",
+  mediaSaudeExpL:"Média Saúde / Expedição",
+  mediaAtendDiaL:"Média Geral / Expedição",
   mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
   mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
   infoNavHoras:"Total de horas navegando no período (ida + volta + tempo extra), baseado nos registros da planilha.",
