@@ -531,12 +531,6 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
             <div class="v mono" id="bigDiasExp" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
           </div>
 
-          <!-- Horas Navegando (substitui Viagens da Expedição) -->
-          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;" data-i18n="navBigHoras">Horas Navegando</div>
-            <div class="v mono" id="bigNavHorasMain" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
-          </div>
-
           <!-- Pacientes Únicos Atendidos (NOVO) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
@@ -698,7 +692,6 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
     <div class="view" id="view-navegacao">
       <div class="stack">
         <div class="bignum-row">
-          <div class="bignum"><div class="v mono" id="bigNavHoras">—</div><div class="l" data-i18n="navBigHoras">Horas Navegando</div></div>
           <div class="bignum"><div class="v mono" id="bigNavKm">—</div><div class="l" data-i18n="navBigKm">Distância Navegada</div><button class="info-icon" data-info="infoNavKm" style="margin-left:6px;vertical-align:top;">?</button></div>
           <div class="bignum"><div class="v mono" id="bigNavDias">—</div><div class="l" data-i18n="navBigDias">Média de Dias por Expedição</div></div>
           <div class="bignum"><div class="v mono" id="bigNavDieselTotal">—</div><div class="l" data-i18n="navDieselTotal">Total de Diesel</div></div>
@@ -3532,8 +3525,9 @@ function renderDashboardNavHoras(exp){
     return a;
   },0);
   const totalHoras = totalMin / 60;
-  const el = document.getElementById('bigNavHorasMain');
-  if(el) el.textContent = totalHoras > 0 ? totalHoras.toFixed(1) : '—';
+  // bigNavHoras was removed - total hours now shown in diesel detail modal
+  // const el = document.getElementById('bigNavHoras');
+  // if(el) el.textContent = totalHoras > 0 ? totalHoras.toFixed(1) : '—';
 }
 
 // --- Detalhamento de Diesel por Expedição ---
