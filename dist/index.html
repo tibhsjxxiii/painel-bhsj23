@@ -38,7 +38,7 @@
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 00:12</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 00:33</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -642,13 +642,13 @@
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:12</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:33</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:12</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:33</div>
     </footer>
   </main>
 </div>
@@ -972,7 +972,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 00:12";
+const GENERATED_AT = "19/12/2026 00:33";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3095,7 +3095,7 @@ function openDieselDetalhe(exp){
   const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
 
   const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
-  const media = expComDiesel.length > 0 ? total / expComDiesel.length : 0;
+  const media = exp.length > 0 ? total / exp.length : 0;
 
   const overlay = document.createElement('div');
   overlay.id = 'dieselDetalheOverlay';
@@ -3116,16 +3116,20 @@ function openDieselDetalhe(exp){
           <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total (L)</div>
         </div>
         <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--teal);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--teal);">${expComDiesel.length > 0 ? fmt(Math.round(media)) : '—'}</div>
+          <div class="serif mono" style="font-size:1.6rem;color:var(--teal);">${exp.length > 0 ? fmt(Math.round(media)) : '—'}</div>
           <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Média/Exp. (L)</div>
         </div>
         <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--navy);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--navy);">${expComDiesel.length}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Com Registro</div>
+          <div class="serif mono" style="font-size:1.6rem;color:var(--navy);">${exp.length}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total Expedições</div>
         </div>
         <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--danger);text-align:center;">
           <div class="serif mono" style="font-size:1.6rem;color:var(--danger);">${expSemDiesel.length}</div>
           <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Sem Registro</div>
+        </div>
+        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--gold);text-align:center;">
+          <div class="serif mono" style="font-size:1.6rem;color:var(--gold);">${expComDiesel.length}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Com Registro</div>
         </div>
       </div>
 
