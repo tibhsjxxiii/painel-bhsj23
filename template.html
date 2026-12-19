@@ -1584,6 +1584,11 @@ const I18N = {
   dieselPorExp:"Consumo por Expedición",dieselSemRegistro:"Expediciones sin registro de diesel",
   dieselResumoL:"Resumen de Diesel",navResumoL:"Resumen de Navegación",navDetalheL:"Detalle de Navegación",
   dieselResumoPeriodo:"2025 ignorado en el cálculo de media — sin datos de diesel",
+  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
+  mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
+  pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
+  mediaConsultasExpL:"Média Consultas Médicas / Exp.",mediaExamesExpL:"Média Exames / Exp.",",
   mediaBase:"Base: {n} expedições",
   mediaDiaBase:"{dias} dias · {n} expedições",
   mediaDiaSemDados:"Sem dias registrados",
@@ -2312,6 +2317,19 @@ const I18N = {
   navDieselMissoes:"Expediciones con Datos:",
   navDieselAviso:"Datos de consumo de diésel disponibles solo para 2026. Datos de 2025 no registrados.",
   navDieselSemInfo:"Sin datos",
+  dieselPorExp:"Consumo por Expedición",dieselSemRegistro:"Expediciones sin registro de diesel",
+  dieselResumoL:"Resumen de Diesel",navResumoL:"Resumen de Navegación",navDetalheL:"Detalle de Navegación",
+  dieselResumoPeriodo:"2025 ignorado en el cálculo de media — sin datos de diesel",
+  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
+  mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
+  pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
+  mediaConsultasExpL:"Média Consultas Médicas / Exp.",mediaExamesExpL:"Média Exames / Exp.",",
+  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
+  mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
+  pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
+  mediaConsultasExpL:"Média Consultas Médicas / Exp.",mediaExamesExpL:"Média Exames / Exp.",",
   graphsTitle:"Gráficos Interactivos",
   chartCompTitle:"Comparación 2025 vs 2026",
   chartPieTitle:"Distribución 2026",
@@ -3439,17 +3457,6 @@ function renderDashboard(){
 
   // Comunidades que são iguais a municípios devem ser contadas apenas como municípios
   // (não como comunidades separadas)
-  const comunidadesFiltradas = new Set();
-  comunidadesSet.forEach(c => {
-    if (!municipiosSet.has(c)) {
-      comunidadesSet.add(c); // mantém apenas comunidades que NÃO são municípios
-      comunidadesSet.add(c); // isso é redundante, apenas para clareza
-    } else {
-      comunidadesSet.delete(c); // remove comunidades que são municípios
-    }
-  });
-
-  // Recalcular comunidades filtradas
   const comunidadesFiltradasSet = new Set();
   comunidadesSet.forEach(c => {
     if (!municipiosSet.has(c)) {
@@ -5140,6 +5147,7 @@ function applyTheme(theme){
   setTimeout(() => {
     try {
       buildAllCharts();
+      buildChartAreaSaude(currentExpeditions());
       renderNavMap();
       buildExamAvgChart();
       renderNavegacao();

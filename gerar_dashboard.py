@@ -195,7 +195,7 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
             key = f"{year}_{exp['n']}"
             nav_info = navigation_raw.get(key, {})
             exp["diesel"] = nav_info.get("diesel", None)
-            exp["comunidade"] = nav_info.get("comunidade") or exp.get("mun", "")
+            exp["comunidade"] = nav_info.get("comunidade") if nav_info.get("comunidade") else ""
             exp["municipio_nav"] = nav_info.get("municipio", "")
             exp["observacoes"] = nav_info.get("observacoes", "")
         all_expeditions.extend(valid_exps)
