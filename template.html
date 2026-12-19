@@ -3816,7 +3816,7 @@ function buildTypedChart(ctx, type, labels, data, color, opts={}){
   return new Chart(ctx,{type:'bar',
     data:{labels, datasets:[{data, backgroundColor:color, borderRadius:5, maxBarThickness:opts.maxBarThickness||24}]},
     options:{indexAxis:opts.indexAxis||'x', responsive:true, maintainAspectRatio:false, layout:opts.layout||{},
-      plugins:{legend:{display:false}},
+      plugins:{legend:{display:false}, valueLabelPlugin: {}},
       scales:isHorizontal
         ? {x:{grid:{color:colors.gridColor},ticks:{display:!!opts.showXTicks}},y:{grid:{display:false},ticks:{font:{size:opts.yFontSize||11},color:colors.axisText}}}
         : {x:{ticks:{font:{size:9},color:colors.axisText,maxRotation:opts.maxRotation!==undefined?opts.maxRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}

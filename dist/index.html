@@ -38,7 +38,7 @@
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 01:02</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 01:11</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -642,13 +642,13 @@
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:02</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:11</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:02</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:11</div>
     </footer>
   </main>
 </div>
@@ -972,7 +972,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 01:02";
+const GENERATED_AT = "19/12/2026 01:11";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3398,7 +3398,7 @@ function buildTypedChart(ctx, type, labels, data, color, opts={}){
   return new Chart(ctx,{type:'bar',
     data:{labels, datasets:[{data, backgroundColor:color, borderRadius:5, maxBarThickness:opts.maxBarThickness||24}]},
     options:{indexAxis:opts.indexAxis||'x', responsive:true, maintainAspectRatio:false, layout:opts.layout||{},
-      plugins:{legend:{display:false}},
+      plugins:{legend:{display:false}, valueLabelPlugin: {}},
       scales:isHorizontal
         ? {x:{grid:{color:colors.gridColor},ticks:{display:!!opts.showXTicks}},y:{grid:{display:false},ticks:{font:{size:opts.yFontSize||11},color:colors.axisText}}}
         : {x:{ticks:{font:{size:9},color:colors.axisText,maxRotation:opts.maxRotation!==undefined?opts.maxRotation:0},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
