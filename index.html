@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 22:59</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 23:11</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -1072,15 +1072,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:59</div>
-            <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 23:11</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:59</div>
-      <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 23:11</div>
     </footer>
   </main>
 </div>
@@ -1150,6 +1148,7 @@ const valueLabelPlugin = {
   }
 };
 
+if(window.Chart) Chart.register(valueLabelPlugin);
 const MUN_COORDS = {"Manaus": [-3.1187, -60.0212], "Alvarães": [-3.2273, -64.8007], "Alvaraes": [-3.2273, -64.8007], "Anamã": [-3.1187, -60.0212], "Anori": [-3.1187, -60.0212], "Barreirinha": [-2.7989, -57.0679], "Belém": [-1.4558, -48.5039], "Beruri": [-3.8987, -61.3616], "Boa Vista Do Ramos": [-2.7989, -57.0679], "Boa Vista do Ramos": [-2.7989, -57.0679], "Borba": [-4.3915, -59.5874], "Caapiranga": [-3.3154, -61.2206], "Careiro Castanho": [-3.8185, -60.3617], "Careiro da Várzea": [-3.221, -59.826], "Codajás": [-3.8305, -62.0658], "Itacoatiara": [-3.1386, -58.4449], "Itapiranga": [-2.7411, -58.0161], "Manacapuru": [-3.2997, -60.6206], "Manaquiri": [-3.4408, -60.4612], "Nhamundá": [-2.1875, -56.7136], "Novo Airão": [-2.6203, -60.9367], "Novo Aripuanã": [-5.1256, -60.3808], "Novo Remanço": [-3.2183, -59.0258], "Novo Remanso I": [-3.2183, -59.0258], "Novo Remanso II": [-3.2183, -59.0258], "Parintins": [-2.6283, -56.7358], "Silves": [-2.8125, -58.2536], "São Sebastião Do Uatumã": [-2.5592, -57.871], "São Sebastião Do Uatumã ": [-2.572, -57.871], "Tefé": [-3.3542, -64.7108], "Tefé ": [-3.3542, -64.7108], "Urucará": [-2.5364, -57.7597], "Urucurituba": [-3.1284, -58.1496], "Autazes": [-3.5897, -59.1531], "Barcelos": [-0.975, -62.9239], "Maués": [-3.3836, -57.7186], "Maues": [-3.3836, -57.7186], "Nova Olinda Do Norte": [-3.8878, -59.0939], "Nova olinda\\n Do norte": [-3.8878, -59.0939], "Caimbé": [-3.355, -64.72], "Iranduba": [-3.2833, -60.1833], "Marajá": [-3.37, -64.75], "Careiro da\\nVárzea": [0.0, 0.0], "Nova Airão": [0.0, 0.0], "Nova Olinda do Norte": [0.0, 0.0], "Nova olinda\\nDo norte": [0.0, 0.0], "São Sebastião\\nDo Uatumã": [0.0, 0.0], "São Sebastião do Uatumã": [0.0, 0.0]};
 
 async function ensureChart(){
@@ -1403,7 +1402,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "18/12/2026 22:59";
+const GENERATED_AT = "18/12/2026 23:11";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1507,6 +1506,23 @@ function parseExpMonth(dataStr){
   const month = parseInt(m[2],10);
   return (month>=1 && month<=12) ? month : null;
 }
+function parseExpDurationDays(dataStr){
+  if(!dataStr) return 0;
+  try {
+    // Formato: "16 à 23/01/2025" ou "05 à 15/06/2025"
+    const parts = dataStr.split(" à ");
+    if(parts.length !== 2) return 0;
+    const inicio = parts[0].trim();
+    const fim = parts[1].trim();
+    const [diaFim, mesFim, anoFim] = fim.split("/").map(x => parseInt(x,10));
+    const [diaIni] = inicio.split("/").map(x => parseInt(x,10));
+    const dtIni = new Date(anoFim, mesFim-1, diaIni);
+    const dtFim = new Date(anoFim, mesFim-1, diaFim);
+    return Math.round((dtFim - dtIni) / (1000*60*60*24)) + 1;
+  } catch(e) {
+    return 0;
+  }
+}
 const SPEC_I18N = {
   en:{"Oftalmologia (Consulta)":"Ophthalmology (Consultation)","Clínico Geral":"General Practice","Consultas Cirúrgicas":"Surgical Consultations","Consulta Anestésica":"Anesthesia Consultation","Pediatria":"Pediatrics","Ginecologia":"Gynecology","Dermatologia":"Dermatology","Cardiologia":"Cardiology","Otorrinolaringologia":"Otolaryngology (ENT)","Ortopedia":"Orthopedics","Endocrinologia":"Endocrinology","Infectologia":"Infectious Disease","Geriatria":"Geriatrics","Neurologia":"Neurology","Reumatologia":"Rheumatology","Urologista":"Urology","Medicina Geral Comunidade":"Community General Medicine","Psiquiatria":"Psychiatry","Gastrologia":"Gastroenterology","Mastologia":"Mastology","Proctologista":"Proctology","Pneumologia":"Pulmonology","Oftalmologia (Consulta)":"Ophthalmology (Consultation)"},
   de:{"Oftalmologia (Consulta)":"Augenheilkunde (Konsultation)","Clínico Geral":"Allgemeinmedizin","Consultas Cirúrgicas":"Chirurgische Beratungen","Consulta Anestésica":"Anästhesieberatung","Pediatria":"Pädiatrie","Ginecologia":"Gynäkologie","Dermatologia":"Dermatologie","Cardiologia":"Kardiologie","Otorrinolaringologia":"Hals-Nasen-Ohren","Ortopedia":"Orthopädie","Endocrinologia":"Endokrinologie","Infectologia":"Infektiologie","Geriatria":"Geriatrie","Neurologia":"Neurologie","Reumatologia":"Rheumatologie","Urologista":"Urologie","Medicina Geral Comunidade":"Allgemeinmedizin (Gemeinde)","Psiquiatria":"Psychiatrie","Gastrologia":"Gastroenterologie","Mastologia":"Mastologie","Proctologista":"Proktologie","Pneumologia":"Pneumologie","Oftalmologia (Consulta)":"Augenheilkunde (Konsultation)"},
@@ -1573,7 +1589,6 @@ const I18N = {
   btnExportCsvExam:"Baixar Exames (CSV)",
   btnExportJson:"Baixar Tudo (JSON)",
   footerText:"Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: {date}",
-  footerLgpd:"Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.",
   reportIntro:(n,g,s,m)=>`No período selecionado, o Barco Hospital São João XXIII realizou ${n} expedições, atendendo ${m} municípios ribeirinhos, com um total de ${fmt(g)} atendimentos gerais, dos quais ${fmt(s)} foram atendimentos em saúde.`,
   gauge1Title:"Cobertura de Saúde",gauge1Sub:"% do atendimento geral que é saúde",
   gauge2Title:"Participação da Odontologia",gauge2Sub:"% do atendimento em saúde",
@@ -1588,7 +1603,7 @@ const I18N = {
   mediaConsultasExpL:"Média Consultas Médicas / Exp.",
   mediaExamesExpL:"Média Exames / Exp.",
   mediaSaudeExpL:"Média Saúde / Exp.",
-  mediaAtendDiaL:"Média Atendimentos / Dia",
+  mediaAtendDiaL:"Média Atendimentos / Exp",
   infoNavHoras:"Total de horas navegando no período (ida + volta + tempo extra), baseado nos registros da planilha.",
   infoExpedicoes:"Número total de expedições no período selecionado.",
   infoPacientesUnicos:"Identificação individual necessária para eliminar duplicidades entre expedições. Sem CPF/nome único, não é possível calcular pacientes únicos reais.",
@@ -1811,7 +1826,6 @@ const I18N = {
   btnExportCsvExam:"Download Exams (CSV)",
   btnExportJson:"Download All (JSON)",
   footerText:"Source: official expedition spreadsheet · Row-by-row programmatic extraction · Last updated: {date}",
-  footerLgpd:"This dashboard contains only aggregated attendance data (counts), with no personally identifiable patient information.",
   reportIntro:(n,g,s,m)=>`In the selected period, Barco Hospital São João XXIII carried out ${n} expeditions, serving ${m} riverside municipalities, with a total of ${fmt(g)} overall attendances, of which ${fmt(s)} were health attendances.`,
   gauge1Title:"Health Coverage",gauge1Sub:"% of total attendance that is health-related",
   gauge2Title:"Dental Share",gauge2Sub:"% of health attendance",
@@ -1826,7 +1840,7 @@ const I18N = {
   mediaConsultasExpL:"Avg Consultations / Exp.",
   mediaExamesExpL:"Avg Exams / Exp.",
   mediaSaudeExpL:"Avg Health / Exp.",
-  mediaAtendDiaL:"Avg Attendances / Day",
+  mediaAtendDiaL:"Avg Attendances / Exp",
   abrangenciaTitle:"Expedition Coverage",abrangenciaSub:"Municipalities and communities served in the selected period",
   abrangenciaMunL:"Municipalities",abrangenciaComL:"Communities",
   abrangenciaVerBtn:"View complete list",abrangenciaOcultarBtn:"Hide",
@@ -2025,7 +2039,6 @@ const I18N = {
   btnExportCsvExam:"Untersuchungen herunterladen (CSV)",
   btnExportJson:"Alles herunterladen (JSON)",
   footerText:"Quelle: offizielle Expeditionstabelle · Zeilenweise programmatische Extraktion · Letzte Aktualisierung: {date}",
-  footerLgpd:"Dieses Dashboard enthält nur aggregierte Behandlungsdaten (Zählungen), ohne personenbezogene Patientendaten.",
   reportIntro:(n,g,s,m)=>`Im gewählten Zeitraum führte das Barco Hospital São João XXIII ${n} Expeditionen durch und versorgte ${m} Flussgemeinden mit insgesamt ${fmt(g)} Gesamtbehandlungen, davon ${fmt(s)} Gesundheitsbehandlungen.`,
   gauge1Title:"Gesundheitsabdeckung",gauge1Sub:"% der Gesamtbehandlungen, die Gesundheit betreffen",
   gauge2Title:"Zahnmedizin-Anteil",gauge2Sub:"% der Gesundheitsbehandlungen",
@@ -2220,7 +2233,6 @@ const I18N = {
   btnExportCsvExam:"Descargar Exámenes (CSV)",
   btnExportJson:"Descargar Todo (JSON)",
   footerText:"Fuente: planilla oficial de expediciones · Extracción programática, fila por fila · Última actualización: {date}",
-  footerLgpd:"Este panel contiene solo datos agregados de atención (recuentos), sin ninguna información personal identificable de pacientes.",
   reportIntro:(n,g,s,m)=>`En el período seleccionado, el Barco Hospital São João XXIII realizó ${n} expediciones, atendiendo ${m} municipios ribereños, con un total de ${fmt(g)} atenciones generales, de las cuales ${fmt(s)} fueron atenciones en salud.`,
   gauge1Title:"Cobertura de Salud",gauge1Sub:"% de la atención general que es salud",
   gauge2Title:"Participación de Odontología",gauge2Sub:"% de la atención en salud",
@@ -2414,7 +2426,6 @@ const I18N = {
   btnExportCsvExam:"Загрузить обследования (CSV)",
   btnExportJson:"Загрузить все (JSON)",
   footerText:"Источник: официальная таблица экспедиций · Программное считывание, строка за строкой · Последнее обновление: {date}",
-  footerLgpd:"Эта панель содержит только агрегированные данные об обслуживании (подсчеты), без какой-либо личной информации о пациентах.",
   reportIntro:(n,g,s,m)=>`В выбранном периоде Больница-Корабль Святого Иоанна XXIII провела ${n} экспедиций, обслужив ${m} прибрежных городов с общим количеством ${fmt(g)} услуг, из которых ${fmt(s)} были медицинскими услугами.`,
   gauge1Title:"Охват медицинских услуг",gauge1Sub:"% всех услуг, которые являются медицинскими",
   gauge2Title:"Доля стоматологии",gauge2Sub:"% медицинских услуг",
@@ -2518,7 +2529,6 @@ const I18N = {
   btnExportCsvExam:"Скачать обследования (CSV)",
   btnExportJson:"Скачать всё (JSON)",
   footerText:"Источник: официальная таблица экспедиций · Построчное программное извлечение · Последнее обновление: {date}",
-  footerLgpd:"Эта панель содержит только агрегированные данные приёма (количества), без какой-либо личной информации о пациентах.",
   reportIntro:(n,g,s,m)=>`За выбранный период госпитальное судно Сан-Жуан XXIII совершило ${n} экспедиций, обслужив ${m} прибрежных муниципалитетов, с общим числом ${fmt(g)} обращений, из которых ${fmt(s)} — обращения по здоровью.`,
   gauge1Title:"Охват медицинской помощью",gauge1Sub:"% от общего приёма, относящийся к здоровью",
   gauge2Title:"Доля стоматологии",gauge2Sub:"% от приёма по здоровью",
@@ -2922,12 +2932,10 @@ async function exportViewPdf(viewName){
   // Footer
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]')?.textContent || '';
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]')?.textContent || '';
   for(let i=1;i<=doc.internal.getNumberOfPages();i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText.replace('{date}', GENERATED_AT), 105, 287, {align:'center'});
-    doc.text(I18N[CUR_LANG].footerLgpd, 105, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, 195, 291, {align:'right'});
   }
 
@@ -3354,14 +3362,12 @@ function renderDashboard(){
   const bigPacientesUnicos = document.getElementById('bigPacientesUnicos');
   const pacientesUnicosHint = document.getElementById('pacientesUnicosHint');
   const totalPacientesPlanilha = sum(exp, 'pacientes');
-  // Nota: pacientes na planilha = soma por expedição (pode ter duplicidade entre expedições)
-  // Sem identificação individual (CPF/nome), não podemos calcular únicos reais
+  // Pacientes únicos = soma de "Total de Pacientes Atendidos" da planilha
   if (bigPacientesUnicos) {
-    // Verificar se há identificação individual suficiente (não temos, então mostrar aviso)
-    bigPacientesUnicos.textContent = I18N[CUR_LANG].pacientesUnicosNA || 'N/D';
+    bigPacientesUnicos.textContent = totalPacientesPlanilha > 0 ? fmt(totalPacientesPlanilha) : '—';
   }
   if (pacientesUnicosHint) {
-    pacientesUnicosHint.textContent = I18N[CUR_LANG].pacientesUnicosHint || 'Identificação individual necessária';
+    pacientesUnicosHint.textContent = I18N[CUR_LANG].pacientesUnicosHint || 'Total de pacientes atendidos (planilha)';
   }
 
   renderYoyBadge('bigGeralDelta', 'geral');
@@ -4616,12 +4622,10 @@ async function exportPdfDocument(){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 
@@ -4736,12 +4740,10 @@ async function exportExpeditionPdf(exp){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 
@@ -4927,12 +4929,10 @@ async function exportMunicipalPdf(munName, expeditions){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 

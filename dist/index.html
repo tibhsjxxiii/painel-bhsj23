@@ -38,7 +38,7 @@
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 22:13</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 23:11</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -71,14 +71,14 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;">
           <!-- Atendimento Geral -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="bigGeralL">Atendimento Geral</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="bigGeralL">Atendimento Geral</div>
             <div class="v mono" id="bigGeral" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
             <div class="delta" id="bigGeralDelta" style="font-size:0.7rem;margin-top:2px;"></div>
           </div>
 
           <!-- Em Saúde -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="bigSaudeL">Em Saúde</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="bigSaudeL">Em Saúde</div>
             <div class="v mono" id="bigSaude" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
             <div class="delta" id="bigSaudeDelta" style="font-size:0.7rem;margin-top:2px;"></div>
           </div>
@@ -95,30 +95,31 @@
 
           <!-- Expedições -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="colExp">Expedições</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="colExp">Expedições</div>
             <div class="v mono" id="bigCountExp" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
-          </div>
-
-          <!-- Viagens da Expedição (Compacto) -->
-          <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
-              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
-            </div>
-            <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
+            <button class="info-icon" data-info="infoExpedicoes" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
 
           <!-- Tempo de Operação (Dias em Expedições) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasExpTitle">Tempo de Operação</div>
             <div class="v mono" id="bigDiasExp" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
+            <button class="info-icon" data-info="infoDiasExp" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
+          </div>
+
+          <!-- Horas Navegando (substitui Viagens da Expedição) -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="navBigHoras">Horas Navegando</div>
+            <div class="v mono" id="bigNavHorasMain" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
+            <button class="info-icon" data-info="infoNavHoras" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
 
           <!-- Pacientes Únicos Atendidos (NOVO) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
             <div class="v mono" id="bigPacientesUnicos" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
             <div id="pacientesUnicosHint" style="font-size:0.6rem;color:var(--muted);margin-top:2px;"></div>
+            <button class="info-icon" data-info="infoPacientesUnicos" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
         </div>
 
@@ -126,28 +127,28 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px;">
           <!-- Média Consultas Médicas / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--navy);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaConsultasExpL">Média Consultas Médicas / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaConsultasExpL">Média Consultas Médicas / Exp.</div>
             <div class="v mono" id="bigMediaConsultasExp" style="font-size:1.4rem;color:var(--navy);font-weight:700;">—</div>
             <div id="mediaConsultasExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Exames / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaExamesExpL">Média Exames / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaExamesExpL">Média Exames / Exp.</div>
             <div class="v mono" id="bigMediaExamesExp" style="font-size:1.4rem;color:var(--teal);font-weight:700;">—</div>
             <div id="mediaExamesExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Atendimentos em Saúde / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--gold);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
             <div class="v mono" id="bigMediaSaudeExp" style="font-size:1.4rem;color:var(--gold);font-weight:700;">—</div>
             <div id="mediaSaudeExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Atendimentos / Dia (NOVO) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--danger);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaAtendDiaL">Média Atendimentos / Dia</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaAtendDiaL">Média Atendimentos / Exp</div>
             <div class="v mono" id="bigMediaAtendDia" style="font-size:1.4rem;color:var(--danger);font-weight:700;">—</div>
             <div id="mediaAtendDiaBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
@@ -645,15 +646,13 @@
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:13</div>
-            <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 23:11</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:13</div>
-      <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 23:11</div>
     </footer>
   </main>
 </div>
@@ -723,6 +722,7 @@ const valueLabelPlugin = {
   }
 };
 
+if(window.Chart) Chart.register(valueLabelPlugin);
 const MUN_COORDS = {"Manaus": [-3.1187, -60.0212], "Alvarães": [-3.2273, -64.8007], "Alvaraes": [-3.2273, -64.8007], "Anamã": [-3.1187, -60.0212], "Anori": [-3.1187, -60.0212], "Barreirinha": [-2.7989, -57.0679], "Belém": [-1.4558, -48.5039], "Beruri": [-3.8987, -61.3616], "Boa Vista Do Ramos": [-2.7989, -57.0679], "Boa Vista do Ramos": [-2.7989, -57.0679], "Borba": [-4.3915, -59.5874], "Caapiranga": [-3.3154, -61.2206], "Careiro Castanho": [-3.8185, -60.3617], "Careiro da Várzea": [-3.221, -59.826], "Codajás": [-3.8305, -62.0658], "Itacoatiara": [-3.1386, -58.4449], "Itapiranga": [-2.7411, -58.0161], "Manacapuru": [-3.2997, -60.6206], "Manaquiri": [-3.4408, -60.4612], "Nhamundá": [-2.1875, -56.7136], "Novo Airão": [-2.6203, -60.9367], "Novo Aripuanã": [-5.1256, -60.3808], "Novo Remanço": [-3.2183, -59.0258], "Novo Remanso I": [-3.2183, -59.0258], "Novo Remanso II": [-3.2183, -59.0258], "Parintins": [-2.6283, -56.7358], "Silves": [-2.8125, -58.2536], "São Sebastião Do Uatumã": [-2.5592, -57.871], "São Sebastião Do Uatumã ": [-2.572, -57.871], "Tefé": [-3.3542, -64.7108], "Tefé ": [-3.3542, -64.7108], "Urucará": [-2.5364, -57.7597], "Urucurituba": [-3.1284, -58.1496], "Autazes": [-3.5897, -59.1531], "Barcelos": [-0.975, -62.9239], "Maués": [-3.3836, -57.7186], "Maues": [-3.3836, -57.7186], "Nova Olinda Do Norte": [-3.8878, -59.0939], "Nova olinda\\n Do norte": [-3.8878, -59.0939], "Caimbé": [-3.355, -64.72], "Iranduba": [-3.2833, -60.1833], "Marajá": [-3.37, -64.75], "Careiro da\\nVárzea": [0.0, 0.0], "Nova Airão": [0.0, 0.0], "Nova Olinda do Norte": [0.0, 0.0], "Nova olinda\\nDo norte": [0.0, 0.0], "São Sebastião\\nDo Uatumã": [0.0, 0.0], "São Sebastião do Uatumã": [0.0, 0.0]};
 
 async function ensureChart(){
@@ -976,7 +976,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "18/12/2026 22:13";
+const GENERATED_AT = "18/12/2026 23:11";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1080,6 +1080,23 @@ function parseExpMonth(dataStr){
   const month = parseInt(m[2],10);
   return (month>=1 && month<=12) ? month : null;
 }
+function parseExpDurationDays(dataStr){
+  if(!dataStr) return 0;
+  try {
+    // Formato: "16 à 23/01/2025" ou "05 à 15/06/2025"
+    const parts = dataStr.split(" à ");
+    if(parts.length !== 2) return 0;
+    const inicio = parts[0].trim();
+    const fim = parts[1].trim();
+    const [diaFim, mesFim, anoFim] = fim.split("/").map(x => parseInt(x,10));
+    const [diaIni] = inicio.split("/").map(x => parseInt(x,10));
+    const dtIni = new Date(anoFim, mesFim-1, diaIni);
+    const dtFim = new Date(anoFim, mesFim-1, diaFim);
+    return Math.round((dtFim - dtIni) / (1000*60*60*24)) + 1;
+  } catch(e) {
+    return 0;
+  }
+}
 const SPEC_I18N = {
   en:{"Oftalmologia (Consulta)":"Ophthalmology (Consultation)","Clínico Geral":"General Practice","Consultas Cirúrgicas":"Surgical Consultations","Consulta Anestésica":"Anesthesia Consultation","Pediatria":"Pediatrics","Ginecologia":"Gynecology","Dermatologia":"Dermatology","Cardiologia":"Cardiology","Otorrinolaringologia":"Otolaryngology (ENT)","Ortopedia":"Orthopedics","Endocrinologia":"Endocrinology","Infectologia":"Infectious Disease","Geriatria":"Geriatrics","Neurologia":"Neurology","Reumatologia":"Rheumatology","Urologista":"Urology","Medicina Geral Comunidade":"Community General Medicine","Psiquiatria":"Psychiatry","Gastrologia":"Gastroenterology","Mastologia":"Mastology","Proctologista":"Proctology","Pneumologia":"Pulmonology","Oftalmologia (Consulta)":"Ophthalmology (Consultation)"},
   de:{"Oftalmologia (Consulta)":"Augenheilkunde (Konsultation)","Clínico Geral":"Allgemeinmedizin","Consultas Cirúrgicas":"Chirurgische Beratungen","Consulta Anestésica":"Anästhesieberatung","Pediatria":"Pädiatrie","Ginecologia":"Gynäkologie","Dermatologia":"Dermatologie","Cardiologia":"Kardiologie","Otorrinolaringologia":"Hals-Nasen-Ohren","Ortopedia":"Orthopädie","Endocrinologia":"Endokrinologie","Infectologia":"Infektiologie","Geriatria":"Geriatrie","Neurologia":"Neurologie","Reumatologia":"Rheumatologie","Urologista":"Urologie","Medicina Geral Comunidade":"Allgemeinmedizin (Gemeinde)","Psiquiatria":"Psychiatrie","Gastrologia":"Gastroenterologie","Mastologia":"Mastologie","Proctologista":"Proktologie","Pneumologia":"Pneumologie","Oftalmologia (Consulta)":"Augenheilkunde (Konsultation)"},
@@ -1146,7 +1163,6 @@ const I18N = {
   btnExportCsvExam:"Baixar Exames (CSV)",
   btnExportJson:"Baixar Tudo (JSON)",
   footerText:"Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: {date}",
-  footerLgpd:"Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.",
   reportIntro:(n,g,s,m)=>`No período selecionado, o Barco Hospital São João XXIII realizou ${n} expedições, atendendo ${m} municípios ribeirinhos, com um total de ${fmt(g)} atendimentos gerais, dos quais ${fmt(s)} foram atendimentos em saúde.`,
   gauge1Title:"Cobertura de Saúde",gauge1Sub:"% do atendimento geral que é saúde",
   gauge2Title:"Participação da Odontologia",gauge2Sub:"% do atendimento em saúde",
@@ -1161,7 +1177,14 @@ const I18N = {
   mediaConsultasExpL:"Média Consultas Médicas / Exp.",
   mediaExamesExpL:"Média Exames / Exp.",
   mediaSaudeExpL:"Média Saúde / Exp.",
-  mediaAtendDiaL:"Média Atendimentos / Dia",
+  mediaAtendDiaL:"Média Atendimentos / Exp",
+  infoNavHoras:"Total de horas navegando no período (ida + volta + tempo extra), baseado nos registros da planilha.",
+  infoExpedicoes:"Número total de expedições no período selecionado.",
+  infoPacientesUnicos:"Identificação individual necessária para eliminar duplicidades entre expedições. Sem CPF/nome único, não é possível calcular pacientes únicos reais.",
+  infoMediaConsultas:"Média de consultas médicas por expedição (total ÷ número de expedições).",
+  infoMediaExames:"Média de exames por expedição (total ÷ número de expedições).",
+  infoMediaSaude:"Média de atendimentos em saúde por expedição (total ÷ número de expedições).",
+  infoMediaAtendDia:"Média geral de atendimentos por expedição no período selecionado.",
   abrangenciaTitle:"Abrangência das Expedições",abrangenciaSub:"Municípios e comunidades atendidos no período selecionado",
   abrangenciaMunL:"Municípios",abrangenciaComL:"Comunidades",
   abrangenciaVerBtn:"Ver lista completa",abrangenciaOcultarBtn:"Ocultar",
@@ -1377,7 +1400,6 @@ const I18N = {
   btnExportCsvExam:"Download Exams (CSV)",
   btnExportJson:"Download All (JSON)",
   footerText:"Source: official expedition spreadsheet · Row-by-row programmatic extraction · Last updated: {date}",
-  footerLgpd:"This dashboard contains only aggregated attendance data (counts), with no personally identifiable patient information.",
   reportIntro:(n,g,s,m)=>`In the selected period, Barco Hospital São João XXIII carried out ${n} expeditions, serving ${m} riverside municipalities, with a total of ${fmt(g)} overall attendances, of which ${fmt(s)} were health attendances.`,
   gauge1Title:"Health Coverage",gauge1Sub:"% of total attendance that is health-related",
   gauge2Title:"Dental Share",gauge2Sub:"% of health attendance",
@@ -1392,7 +1414,7 @@ const I18N = {
   mediaConsultasExpL:"Avg Consultations / Exp.",
   mediaExamesExpL:"Avg Exams / Exp.",
   mediaSaudeExpL:"Avg Health / Exp.",
-  mediaAtendDiaL:"Avg Attendances / Day",
+  mediaAtendDiaL:"Avg Attendances / Exp",
   abrangenciaTitle:"Expedition Coverage",abrangenciaSub:"Municipalities and communities served in the selected period",
   abrangenciaMunL:"Municipalities",abrangenciaComL:"Communities",
   abrangenciaVerBtn:"View complete list",abrangenciaOcultarBtn:"Hide",
@@ -1591,7 +1613,6 @@ const I18N = {
   btnExportCsvExam:"Untersuchungen herunterladen (CSV)",
   btnExportJson:"Alles herunterladen (JSON)",
   footerText:"Quelle: offizielle Expeditionstabelle · Zeilenweise programmatische Extraktion · Letzte Aktualisierung: {date}",
-  footerLgpd:"Dieses Dashboard enthält nur aggregierte Behandlungsdaten (Zählungen), ohne personenbezogene Patientendaten.",
   reportIntro:(n,g,s,m)=>`Im gewählten Zeitraum führte das Barco Hospital São João XXIII ${n} Expeditionen durch und versorgte ${m} Flussgemeinden mit insgesamt ${fmt(g)} Gesamtbehandlungen, davon ${fmt(s)} Gesundheitsbehandlungen.`,
   gauge1Title:"Gesundheitsabdeckung",gauge1Sub:"% der Gesamtbehandlungen, die Gesundheit betreffen",
   gauge2Title:"Zahnmedizin-Anteil",gauge2Sub:"% der Gesundheitsbehandlungen",
@@ -1786,7 +1807,6 @@ const I18N = {
   btnExportCsvExam:"Descargar Exámenes (CSV)",
   btnExportJson:"Descargar Todo (JSON)",
   footerText:"Fuente: planilla oficial de expediciones · Extracción programática, fila por fila · Última actualización: {date}",
-  footerLgpd:"Este panel contiene solo datos agregados de atención (recuentos), sin ninguna información personal identificable de pacientes.",
   reportIntro:(n,g,s,m)=>`En el período seleccionado, el Barco Hospital São João XXIII realizó ${n} expediciones, atendiendo ${m} municipios ribereños, con un total de ${fmt(g)} atenciones generales, de las cuales ${fmt(s)} fueron atenciones en salud.`,
   gauge1Title:"Cobertura de Salud",gauge1Sub:"% de la atención general que es salud",
   gauge2Title:"Participación de Odontología",gauge2Sub:"% de la atención en salud",
@@ -1980,7 +2000,6 @@ const I18N = {
   btnExportCsvExam:"Загрузить обследования (CSV)",
   btnExportJson:"Загрузить все (JSON)",
   footerText:"Источник: официальная таблица экспедиций · Программное считывание, строка за строкой · Последнее обновление: {date}",
-  footerLgpd:"Эта панель содержит только агрегированные данные об обслуживании (подсчеты), без какой-либо личной информации о пациентах.",
   reportIntro:(n,g,s,m)=>`В выбранном периоде Больница-Корабль Святого Иоанна XXIII провела ${n} экспедиций, обслужив ${m} прибрежных городов с общим количеством ${fmt(g)} услуг, из которых ${fmt(s)} были медицинскими услугами.`,
   gauge1Title:"Охват медицинских услуг",gauge1Sub:"% всех услуг, которые являются медицинскими",
   gauge2Title:"Доля стоматологии",gauge2Sub:"% медицинских услуг",
@@ -2084,7 +2103,6 @@ const I18N = {
   btnExportCsvExam:"Скачать обследования (CSV)",
   btnExportJson:"Скачать всё (JSON)",
   footerText:"Источник: официальная таблица экспедиций · Построчное программное извлечение · Последнее обновление: {date}",
-  footerLgpd:"Эта панель содержит только агрегированные данные приёма (количества), без какой-либо личной информации о пациентах.",
   reportIntro:(n,g,s,m)=>`За выбранный период госпитальное судно Сан-Жуан XXIII совершило ${n} экспедиций, обслужив ${m} прибрежных муниципалитетов, с общим числом ${fmt(g)} обращений, из которых ${fmt(s)} — обращения по здоровью.`,
   gauge1Title:"Охват медицинской помощью",gauge1Sub:"% от общего приёма, относящийся к здоровью",
   gauge2Title:"Доля стоматологии",gauge2Sub:"% от приёма по здоровью",
@@ -2334,6 +2352,14 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 });
 
 /* ================= View-specific PDF Report Button ================= */
+document.getElementById('btnLastExp').addEventListener('click', ()=>{
+  const exp = currentExpeditions();
+  if(exp.length){
+    const last = exp[exp.length-1];
+    openExpeditionModal(last);
+  }
+});
+
 document.getElementById('btnViewReport').addEventListener('click', async function(){
   const viewId = document.querySelector('.view.visible')?.id || '';
   const viewName = viewId.replace('view-', '');
@@ -2480,12 +2506,10 @@ async function exportViewPdf(viewName){
   // Footer
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]')?.textContent || '';
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]')?.textContent || '';
   for(let i=1;i<=doc.internal.getNumberOfPages();i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText.replace('{date}', GENERATED_AT), 105, 287, {align:'center'});
-    doc.text(I18N[CUR_LANG].footerLgpd, 105, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, 195, 291, {align:'right'});
   }
 
@@ -2599,49 +2623,8 @@ function estimateKmForExpeditions(exps){
 }
 
 function renderTripInfo(){
-  const t = I18N[CUR_LANG];
-  const exp = currentExpeditions();
-
-  // Filtrar expedições com dados de navegação VÁLIDOS
-  const withNav = exp.map(e=>({e, nav:getNavData(e)||{comunidade:'nada consta',data:'',diasTotal:'nada consta',idaMin:0,voltaMin:0,extraMin:0}}));
-
-  // Calcular totais apenas com dados válidos
-  const withValidNav = withNav.filter(x=>x.nav && x.nav.idaMin && x.nav.voltaMin);
-  if(!withValidNav.length){
-    document.getElementById('tripInfoCompact').innerHTML = `<div style="color:var(--muted);">—</div>`;
-    return;
-  }
-
-  // Calcular totais
-  const totalIdaMin = withValidNav.reduce((a,x)=>a+(x.nav.idaMin||0),0);
-  const totalVoltaMin = withValidNav.reduce((a,x)=>a+(x.nav.voltaMin||0),0);
-  const totalMin = totalIdaMin + totalVoltaMin;
-  const avgDias = withNav.length > 0 ? withNav.reduce((a,x)=>a+(parseFloat(x.nav.diasTotal)||0),0)/withNav.length : 0;
-
-  // Calcular km navegados (velocidade média calibrada 14.15 km/h)
-  const totalHoras = totalMin / 60;
-  const totalKm = (totalHoras * AVG_SPEED_KMH).toFixed(0);
-
-  // Formatar valores
-  const horasTotal = totalHoras.toFixed(1);
-  const avgDiasStr = avgDias.toFixed(1);
-
-  // Renderizar painel compacto
-  document.getElementById('tripInfoCompact').innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigHoras}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--navy);">${horasTotal}h</div>
-      </div>
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigKm || 'Distância Navegada'}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--teal);">${Number(totalKm).toLocaleString('pt-BR')} km</div>
-      </div>
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigDias}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--navy);">${avgDiasStr}</div>
-      </div>
-    </div>`;
+  // tripInfoCompact foi removido (substituído por Horas Navegando no dashboard)
+  return;
 }
 
 let mapInstance = null;
@@ -2953,14 +2936,12 @@ function renderDashboard(){
   const bigPacientesUnicos = document.getElementById('bigPacientesUnicos');
   const pacientesUnicosHint = document.getElementById('pacientesUnicosHint');
   const totalPacientesPlanilha = sum(exp, 'pacientes');
-  // Nota: pacientes na planilha = soma por expedição (pode ter duplicidade entre expedições)
-  // Sem identificação individual (CPF/nome), não podemos calcular únicos reais
+  // Pacientes únicos = soma de "Total de Pacientes Atendidos" da planilha
   if (bigPacientesUnicos) {
-    // Verificar se há identificação individual suficiente (não temos, então mostrar aviso)
-    bigPacientesUnicos.textContent = I18N[CUR_LANG].pacientesUnicosNA || 'N/D';
+    bigPacientesUnicos.textContent = totalPacientesPlanilha > 0 ? fmt(totalPacientesPlanilha) : '—';
   }
   if (pacientesUnicosHint) {
-    pacientesUnicosHint.textContent = I18N[CUR_LANG].pacientesUnicosHint || 'Identificação individual necessária';
+    pacientesUnicosHint.textContent = I18N[CUR_LANG].pacientesUnicosHint || 'Total de pacientes atendidos (planilha)';
   }
 
   renderYoyBadge('bigGeralDelta', 'geral');
@@ -2983,25 +2964,18 @@ function renderDashboard(){
   if (mediaExamesExpBase) mediaExamesExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
   if (mediaSaudeExpBase) mediaSaudeExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
 
-  // Média Atendimentos / Dia (somente expedições com dias registrados > 0)
-  const expComDias = exp.filter(e => e.diasAtendimento && e.diasAtendimento > 0);
-  const totalDiasValidos = expComDias.reduce((a, b) => a + (b.diasAtendimento || 0), 0);
-  const mediaAtendDia = totalDiasValidos > 0 ? totalSaude / totalDiasValidos : 0;
-  const nExpComDias = expComDias.length;
+  // Média Atendimentos / Dia = média geral de atendimentos por expedição
+  const mediaAtendDia = nExp > 0 ? totalGeral / nExp : 0;
 
   const bigMediaAtendDia = document.getElementById('bigMediaAtendDia');
   const mediaAtendDiaBase = document.getElementById('mediaAtendDiaBase');
   if (bigMediaAtendDia) {
-    bigMediaAtendDia.textContent = totalDiasValidos > 0 ? fmtAvg(mediaAtendDia) : '—';
+    bigMediaAtendDia.textContent = fmtAvg(mediaAtendDia);
   }
   if (mediaAtendDiaBase) {
-    if (totalDiasValidos > 0) {
-      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
-        ? I18N[CUR_LANG].mediaDiaBase.replace('{dias}', totalDiasValidos.toFixed(1)).replace('{n}', nExpComDias)
-        : `${totalDiasValidos.toFixed(1)} dias · ${nExpComDias} expedições`;
-    } else {
-      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaSemDados || 'Sem dias registrados';
-    }
+    mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
+      ? I18N[CUR_LANG].mediaDiaBase.replace('{n}', nExp)
+      : `Média geral: ${fmtAvg(mediaAtendDia)} atendimentos por expedição (${nExp} expedições)`;
   }
 
   // --- Abrangência ---
@@ -3049,7 +3023,7 @@ function renderDashboard(){
     dieselCard.onclick = () => openDieselDetalhe(exp);
   }
 
-  renderTripInfo();
+  renderDashboardNavHoras(exp);
   buildChartAreaSaude(exp);
 }
 
@@ -3078,6 +3052,7 @@ function buildChartAreaSaude(exp){
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: { padding: { top: 32, bottom: 8 } },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -3103,6 +3078,18 @@ function buildChartAreaSaude(exp){
     }
   });
   markLoaded('chartAreaSaude');
+}
+
+// --- Horas navegando para dashboard principal ---
+function renderDashboardNavHoras(exp){
+  const totalMin = exp.reduce((a,e)=>{
+    const nav = getNavData(e);
+    if(nav) return a + (nav.idaMin||0) + (nav.voltaMin||0) + (nav.extraMin||0);
+    return a;
+  },0);
+  const totalHoras = totalMin / 60;
+  const el = document.getElementById('bigNavHorasMain');
+  if(el) el.textContent = totalHoras > 0 ? totalHoras.toFixed(1) : '—';
 }
 
 // --- Detalhamento de Diesel por Expedição ---
@@ -4209,12 +4196,10 @@ async function exportPdfDocument(){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 
@@ -4329,12 +4314,10 @@ async function exportExpeditionPdf(exp){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 
@@ -4520,12 +4503,10 @@ async function exportMunicipalPdf(munName, expeditions){
 
   const pageCount = doc.internal.getNumberOfPages();
   const footerText = document.querySelector('[data-i18n="footerText"]').textContent;
-  const lgpdText = document.querySelector('[data-i18n="footerLgpd"]').textContent;
   for(let i=1;i<=pageCount;i++){
     doc.setPage(i);
     doc.setFont('helvetica','normal'); doc.setFontSize(6.5); doc.setTextColor(150,150,150);
     doc.text(footerText, pageW/2, 287, {align:'center'});
-    doc.text(lgpdText, pageW/2, 291, {align:'center'});
     doc.text(`${i} / ${pageCount}`, pageW-ml, 291, {align:'right'});
   }
 

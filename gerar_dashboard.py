@@ -323,7 +323,7 @@ const valueLabelPlugin = {
 
 '''
     if start_pos != -1:
-        html = html[:start_pos] + valueLabelPlugin_js + html[start_pos:]
+        html = html[:start_pos] + valueLabelPlugin_js + 'if(window.Chart) Chart.register(valueLabelPlugin);\n' + html[start_pos:]
 
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
