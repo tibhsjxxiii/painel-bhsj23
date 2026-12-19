@@ -3473,16 +3473,16 @@ function renderDashboard(){
 }
 
 // --- Novo gráfico: Evolução dos Atendimentos em Saúde ---
-let chartAreaSaude;
+let chartAreaSaudeInstance = null;
 function buildChartAreaSaude(exp){
   if(!window.HAS_CHART || !document.getElementById('chartAreaSaude')) return;
-  destroyIfExists(chartAreaSaude);
+  destroyIfExists(chartAreaSaudeInstance);
   const ctx = document.getElementById('chartAreaSaude').getContext('2d');
   const colors = getChartColors();
   const tealColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#1a5d50';
   const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
   const labels = exp.map(e => `${e.year}·${e.n} — ${e.mun}`);
-  chartAreaSaude = new Chart(ctx, {
+  chartAreaSaudeInstance = new Chart(ctx, {
     type: 'bar',
     data: {
       labels: labels,
@@ -3743,7 +3743,7 @@ function openExpeditionModal(exp){
   });
 }
 
-let chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav, chartAreaSaude;
+let chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav;
 let EXAM_AVG_MODE = 'geral';
 
 /* ================= tipo de gráfico selecionável (barra / linha / pizza) ================= */
