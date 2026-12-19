@@ -3168,9 +3168,9 @@ function renderNavegacao(){
   document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
   document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
 
-  // Calcular totais de diesel
-  const dieselValidos = withValidNav.filter(x => x.nav.diesel !== null && x.nav.diesel !== undefined && !isNaN(x.nav.diesel));
-  const totalDiesel = dieselValidos.reduce((a,x)=>a+(x.nav.diesel||0),0);
+  // Calcular totais de diesel — usar mesma base do dashboard executivo (todas as expedições com diesel)
+  const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel));
+  const totalDiesel = dieselValidos.reduce((a,x)=>a+(x.diesel||0),0);
   const avgDiesel = dieselValidos.length ? (totalDiesel/dieselValidos.length).toFixed(0) : 0;
   const totalDieselFmt = Number(totalDiesel).toLocaleString('pt-BR');
   const avgDieselFmt = Number(avgDiesel).toLocaleString('pt-BR');
@@ -3328,7 +3328,7 @@ function renderDashboard(){
   const totalConsultas = sum(exp, 'consultas');
   const totalExames = sum(exp, 'exames');
   const totalDiesel = exp.reduce((a, b) => a + (b.diesel || 0), 0);
-  const dieselComDados = exp.filter(e => e.diesel != null && e.diesel > 0).length;
+  const dieselComDados = exp.filter(e => e.diesel != null && e.diesel > 0 && e.diesel !== undefined).length;
 
   // --- Primeira linha ---
   document.getElementById('bigGeral').textContent = fmt(totalGeral);
