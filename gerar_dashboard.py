@@ -267,7 +267,71 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
             }
 
     html = template
-    html = html.replace("__ALL_EXPEDITIONS__", json.dumps(all_expeditions, ensure_ascii=False))
+
+    # INJETAR valueLabelPlugin IMEDIATAMENTE APÓS ALL_EXPEDITIONS,
+    # ANTES de qualquer gráfico ser criado, para garantir que Chart.register()
+    # seja executado antes de qualquer new Chart()
+    valueLabelPlugin_js = '''
+const valueLabelPlugin = {
+  id: 'valueLabelPlugin',
+  afterDatasetsDraw(chart){
+    const {ctx} = chart;
+    const root = document.documentElement;
+    const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
+    const chartType = chart.config?.type || chart.type;
+    const isDoughnut = chartType === 'doughnut' || chartType === 'pie';
+    const isLine = chartType === 'line';
+    chart.data.datasets.forEach((ds, dsIndex)=>{
+      const meta = chart.getDatasetMeta(dsIndex);
+      meta.data.forEach((el, i)=>{
+        const val = ds.data[i];
+        if(val===undefined || val===null) return;
+        ctx.save();
+        ctx.fillStyle = textColor;
+        ctx.font = "700 11px 'JetBrains Mono', monospace";
+        if(isDoughnut){
+          const ca = chart.chartArea;
+          const centerX = (ca.left + ca.right) / 2;
+          const centerY = (ca.top + ca.bottom) / 2;
+          const metaData = meta.data[i];
+          const startAngle = metaData.startAngle !== undefined ? metaData.startAngle : 0;
+          const endAngle = metaData.endAngle !== undefined ? metaData.endAngle : 0;
+          const angle = (startAngle + endAngle) / 2;
+          const outerRadius = chart.outerRadius || 0;
+          const radius = outerRadius * 0.82;
+          const x = centerX + Math.cos(angle - Math.PI / 2) * radius;
+          const y = centerY + Math.sin(angle - Math.PI / 2) * radius;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(fmt(val), x, y);
+        } else if(isLine){
+          const pt = meta.data[i];
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(fmt(val), pt.x, pt.y - 6);
+        } else {
+          if(chart.options.indexAxis==='y'){
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmt(val), el.x + 6, el.y);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(fmt(val), el.x, el.y - 4);
+          }
+        }
+        ctx.restore();
+      });
+    });
+  }
+};
+
+if(window.Chart) Chart.register(valueLabelPlugin);
+
+'''
+    # Substituir __ALL_EXPEDITIONS__ uma única vez, incluindo o plugin imediatamente após
+    html = html.replace("__ALL_EXPEDITIONS__", json.dumps(all_expeditions, ensure_ascii=False) + valueLabelPlugin_js)
+
     html = html.replace("__SPECIALTIES_BY_YEAR__", json.dumps(specialties_by_year, ensure_ascii=False))
     html = html.replace("__EXAMS_BY_YEAR__", json.dumps(exams_by_year, ensure_ascii=False))
     html = html.replace("__PATIENT_DATA_BY_YEAR__", json.dumps(patient_data_by_year, ensure_ascii=False))
@@ -317,60 +381,6 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
                     break
         if end_pos > start_pos:
             html = html[:start_pos] + 'const MUN_COORDS = ' + mun_coords_js + html[end_pos:]
-
-    valueLabelPlugin_js = '''
-const valueLabelPlugin = {
-  id: 'valueLabelPlugin',
-  afterDatasetsDraw(chart){
-    const {ctx} = chart;
-    const root = document.documentElement;
-    const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
-    const chartType = chart.config?.type || chart.type;
-    const isDoughnut = chartType === 'doughnut' || chartType === 'pie';
-    const isLine = chartType === 'line';
-    chart.data.datasets.forEach((ds, dsIndex)=>{
-      const meta = chart.getDatasetMeta(dsIndex);
-      meta.data.forEach((el, i)=>{
-        const val = ds.data[i];
-        if(val===undefined || val===null) return;
-        ctx.save();
-        ctx.fillStyle = textColor;
-        ctx.font = "700 11px 'JetBrains Mono', monospace";
-        if(isDoughnut){
-          const center = chart.getCenter();
-          const position = meta.data[i].startAngle ? chart.getDatasetMeta(dsIndex).data[i] : null;
-          const angle = meta.data[i].startAngle !== undefined ? (meta.data[i].startAngle + meta.data[i].endAngle) / 2 : 0;
-          const radius = chart.outerRadius * 0.82;
-          const x = center.x + Math.cos(angle - Math.PI / 2) * radius;
-          const y = center.y + Math.sin(angle - Math.PI / 2) * radius;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(fmt(val), x, y);
-        } else if(isLine){
-          const pt = meta.data[i];
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'bottom';
-          ctx.fillText(fmt(val), pt.x, pt.y - 6);
-        } else {
-          if(chart.options.indexAxis==='y'){
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(fmt(val), el.x + 6, el.y);
-          } else {
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'bottom';
-            ctx.fillText(fmt(val), el.x, el.y - 4);
-          }
-        }
-        ctx.restore();
-      });
-    });
-  }
-};
-
-'''
-    if start_pos != -1:
-        html = html[:start_pos] + valueLabelPlugin_js + 'if(window.Chart) Chart.register(valueLabelPlugin);\n' + html[start_pos:]
 
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(html)
