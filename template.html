@@ -2966,7 +2966,7 @@ function gaugeChart(ctxId, pct, color){
   const ctx = document.getElementById(ctxId).getContext('2d');
   return new Chart(ctx,{type:'doughnut',
     data:{datasets:[{data:[pct,100-pct],backgroundColor:[color,'#eceff3'],borderWidth:0}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'75%',rotation:270,circumference:180,plugins:{legend:{display:false},tooltip:{enabled:false}}}
+    options:{responsive:true,maintainAspectRatio:false,cutout:'75%',rotation:270,circumference:180,plugins:{legend:{display:false},tooltip:{enabled:false}, valueLabelPlugin:{}}}
   });
 }
 
@@ -3539,44 +3539,25 @@ function renderDashboardNavHoras(exp){
 // --- Detalhamento de Diesel por Expedição ---
 function openDieselDetalhe(exp){
   const t = I18N[CUR_LANG];
-  const expComDiesel = exp.filter(e => e.diesel != null && e.diesel > 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
-  const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
-
-  const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
-  // Média calculada apenas sobre expedições QUE TÊM registro de diesel
-  // (não incluir anos sem dados, como 2025, que distorceriam a média)
-  const media = expComDiesel.length > 0 ? total / expComDiesel.length : 0;
-
-  const overlay = document.createElement('div');
-  overlay.id = 'dieselDetalheOverlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
-
   // Filtrar expedições por ano para cálculos corretos
   const exp2025 = exp.filter(e => e.year === 2025);
   const exp2026plus = exp.filter(e => e.year >= 2026);
   const expComDiesel = exp.filter(e => e.diesel != null && e.diesel > 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
   const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
 
-  // Cálculos para o filtro atual
-  const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
-
   // Para média: considerar apenas expedições com diesel válido (> 0)
   const expComDieselValido = exp.filter(e => e.diesel != null && e.diesel > 0);
+
+  // Cálculos para o filtro atual
+  const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
   const media = expComDieselValido.length > 0 ? total / expComDieselValido.length : 0;
 
   // Contar expedições 2025 sem diesel (não têm dados)
   const exp2025SemDiesel = exp2025.filter(e => e.diesel == null || e.diesel === 0);
   const exp2026ComDiesel = exp2026plus.filter(e => e.diesel != null && e.diesel > 0);
   const exp2026SemDiesel = exp2026plus.filter(e => e.diesel == null || e.diesel === 0);
-
-  // Calcular média considerando apenas anos com dados (2026+)
-  const total2026plus = exp2026plus.reduce((a,b) => a + (b.diesel || 0), 0);
   const exp2026ComDieselValido = exp2026plus.filter(e => e.diesel != null && e.diesel > 0);
   const media2026plus = expComDieselValido.length > 0 ? total / expComDieselValido.length : 0;
-
-  const overlay = document.createElement('div');
-  overlay.id = 'dieselDetalheOverlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
 
   // Determinar texto do período
   let periodoTexto = '';

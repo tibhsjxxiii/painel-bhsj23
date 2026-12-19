@@ -320,7 +320,7 @@ def build_dashboard(ods_path, output_path, proxy_url="", proxy_secret=""):
 
     valueLabelPlugin_js = '''
 const valueLabelPlugin = {
-  id: 'valueLabel',
+  id: 'valueLabelPlugin',
   afterDatasetsDraw(chart){
     const {ctx} = chart;
     const root = document.documentElement;
