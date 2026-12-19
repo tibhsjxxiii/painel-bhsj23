@@ -3398,7 +3398,6 @@ function renderDashboard(){
   const mediaSaudePorExp = nExp > 0 ? totalSaude / nExp : 0;
 
   const bigMediaSaudeExp = document.getElementById('bigMediaSaudeExp');
-  const mediaSaudeExpBase = document.getElementById('mediaSaudeExpBase');
   if (bigMediaSaudeExp) {
     bigMediaSaudeExp.textContent = fmtAvg(mediaSaudePorExp);
   }
