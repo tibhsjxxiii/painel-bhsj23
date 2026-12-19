@@ -3155,12 +3155,18 @@ function renderNavegacao(){
   // Para gráficos e totais, usar apenas dados válidos
   const withValidNav = withNav.filter(x=>x.nav && x.nav.idaMin && x.nav.voltaMin);
   if(!withValidNav.length){
-    document.getElementById('bigNavHoras').textContent = '—';
-    document.getElementById('bigNavKm').textContent = '—';
-    document.getElementById('bigNavDias').textContent = '—';
-    document.getElementById('navTableBody').innerHTML = '';
-    document.getElementById('navHighlightPanel').style.display = 'none';
-    document.getElementById('navDieselPanel').style.display = 'none';
+    const bigNavHoras = document.getElementById('bigNavHoras');
+    const bigNavKm = document.getElementById('bigNavKm');
+    const bigNavDias = document.getElementById('bigNavDias');
+    if(bigNavHoras) bigNavHoras.textContent = '—';
+    if(bigNavKm) bigNavKm.textContent = '—';
+    if(bigNavDias) bigNavDias.textContent = '—';
+    const navTableBody = document.getElementById('navTableBody');
+    if(navTableBody) navTableBody.innerHTML = '';
+    const navHighlightPanel = document.getElementById('navHighlightPanel');
+    if(navHighlightPanel) navHighlightPanel.style.display = 'none';
+    const navDieselPanel = document.getElementById('navDieselPanel');
+    if(navDieselPanel) navDieselPanel.style.display = 'none';
     destroyIfExists(chartNav);
     return;
   }
@@ -3169,9 +3175,17 @@ function renderNavegacao(){
   const totalHoras = totalMin / 60;
   const totalKm = (totalHoras * AVG_SPEED_KMH).toFixed(0);
   const avgDias = withValidNav.reduce((a,x)=>a+(parseFloat(x.nav.diasTotal)||0),0)/withValidNav.length;
-  document.getElementById('bigNavHoras').textContent = fmtAvg(navMinToHours(totalMin))+'h';
-  document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
-  document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
+
+  const bigNavHoras = document.getElementById('bigNavHoras');
+  const bigNavKm = document.getElementById('bigNavKm');
+  const bigNavDias = document.getElementById('bigNavDias');
+  const bigNavDieselTotal = document.getElementById('bigNavDieselTotal');
+  const bigNavDieselMedia = document.getElementById('bigNavDieselMedia');
+  const bigNavDieselMissoes = document.getElementById('bigNavDieselMissoes');
+
+  if(bigNavHoras) bigNavHoras.textContent = fmtAvg(navMinToHours(totalMin))+'h';
+  if(bigNavDias) bigNavDias.textContent = fmtAvg(avgDias);
+  if(bigNavKm) bigNavKm.textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
 
   // Calcular totais de diesel — usar mesma base do dashboard executivo (apenas expedições com diesel > 0)
   const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel) && e.diesel > 0);
@@ -3182,12 +3196,12 @@ function renderNavegacao(){
   const dieselMissoes = dieselValidos.length;
   const temDiesel = dieselValidos.length > 0;
 
-  document.getElementById('bigNavHoras').textContent = fmtAvg(navMinToHours(totalMin))+'h';
-  document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
-  document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
-  document.getElementById('bigNavDieselTotal').textContent = Number(totalDiesel).toLocaleString('pt-BR')+' L';
-  document.getElementById('bigNavDieselMedia').textContent = Number(avgDiesel).toLocaleString('pt-BR')+' L';
-  document.getElementById('bigNavDieselMissoes').textContent = dieselValidos.length + ' de ' + withValidNav.length;
+  if(bigNavHoras) bigNavHoras.textContent = fmtAvg(navMinToHours(totalMin))+'h';
+  if(bigNavDias) bigNavDias.textContent = fmtAvg(avgDias);
+  if(bigNavKm) bigNavKm.textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
+  if(bigNavDieselTotal) bigNavDieselTotal.textContent = Number(totalDiesel).toLocaleString('pt-BR')+' L';
+  if(bigNavDieselMedia) bigNavDieselMedia.textContent = Number(avgDiesel).toLocaleString('pt-BR')+' L';
+  if(bigNavDieselMissoes) bigNavDieselMissoes.textContent = dieselValidos.length + ' de ' + withValidNav.length;
 
   // table
   document.getElementById('navTableBody').innerHTML = withNav.map(({e,nav})=>{
@@ -3415,14 +3429,36 @@ function renderDashboard(){
   }
 
   // --- Abrangência ---
+  // Coletar municípios e comunidades separados
   const municipiosSet = new Set();
   const comunidadesSet = new Set();
   exp.forEach(e => {
     if (e.mun) municipiosSet.add(e.mun);
     if (e.comunidade) comunidadesSet.add(e.comunidade);
   });
+
+  // Comunidades que são iguais a municípios devem ser contadas apenas como municípios
+  // (não como comunidades separadas)
+  const comunidadesFiltradas = new Set();
+  comunidadesSet.forEach(c => {
+    if (!municipiosSet.has(c)) {
+      comunidadesSet.add(c); // mantém apenas comunidades que NÃO são municípios
+      comunidadesSet.add(c); // isso é redundante, apenas para clareza
+    } else {
+      comunidadesSet.delete(c); // remove comunidades que são municípios
+    }
+  });
+
+  // Recalcular comunidades filtradas
+  const comunidadesFiltradasSet = new Set();
+  comunidadesSet.forEach(c => {
+    if (!municipiosSet.has(c)) {
+      comunidadesFiltradasSet.add(c);
+    }
+  });
+
   document.getElementById('abrangenciaMunicipios').textContent = municipiosSet.size.toString();
-  document.getElementById('abrangenciaComunidades').textContent = comunidadesSet.size.toString();
+  document.getElementById('abrangenciaComunidades').textContent = comunidadesFiltradasSet.size.toString();
 
   // Botão ver abrangência
   const btnVer = document.getElementById('btnVerAbrangencia');
@@ -3491,7 +3527,7 @@ function buildChartAreaSaude(exp){
       layout: { padding: { top: 32, bottom: 8 } },
       plugins: {
         legend: { display: false },
-        valueLabelPlugin: {},
+        valueLabelPlugin: false,
         tooltip: {
           callbacks: {
             title: (items) => {
