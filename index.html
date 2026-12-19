@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 22:34</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 22:59</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -497,14 +497,14 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;">
           <!-- Atendimento Geral -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="bigGeralL">Atendimento Geral</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="bigGeralL">Atendimento Geral</div>
             <div class="v mono" id="bigGeral" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
             <div class="delta" id="bigGeralDelta" style="font-size:0.7rem;margin-top:2px;"></div>
           </div>
 
           <!-- Em Saúde -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="bigSaudeL">Em Saúde</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="bigSaudeL">Em Saúde</div>
             <div class="v mono" id="bigSaude" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
             <div class="delta" id="bigSaudeDelta" style="font-size:0.7rem;margin-top:2px;"></div>
           </div>
@@ -521,30 +521,31 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
 
           <!-- Expedições -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="colExp">Expedições</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="colExp">Expedições</div>
             <div class="v mono" id="bigCountExp" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
-          </div>
-
-          <!-- Viagens da Expedição (Compacto) -->
-          <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
-              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
-            </div>
-            <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
+            <button class="info-icon" data-info="infoExpedicoes" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
 
           <!-- Tempo de Operação (Dias em Expedições) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasExpTitle">Tempo de Operação</div>
             <div class="v mono" id="bigDiasExp" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
+            <button class="info-icon" data-info="infoDiasExp" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
+          </div>
+
+          <!-- Horas Navegando (substitui Viagens da Expedição) -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="navBigHoras">Horas Navegando</div>
+            <div class="v mono" id="bigNavHorasMain" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
+            <button class="info-icon" data-info="infoNavHoras" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
 
           <!-- Pacientes Únicos Atendidos (NOVO) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;justify-content:center;gap:4px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
             <div class="v mono" id="bigPacientesUnicos" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
             <div id="pacientesUnicosHint" style="font-size:0.6rem;color:var(--muted);margin-top:2px;"></div>
+            <button class="info-icon" data-info="infoPacientesUnicos" style="vertical-align:middle;float:right;margin-top:-26px;margin-right:-8px;">?</button>
           </div>
         </div>
 
@@ -552,28 +553,28 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px;">
           <!-- Média Consultas Médicas / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--navy);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaConsultasExpL">Média Consultas Médicas / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaConsultasExpL">Média Consultas Médicas / Exp.</div>
             <div class="v mono" id="bigMediaConsultasExp" style="font-size:1.4rem;color:var(--navy);font-weight:700;">—</div>
             <div id="mediaConsultasExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Exames / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--teal);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaExamesExpL">Média Exames / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaExamesExpL">Média Exames / Exp.</div>
             <div class="v mono" id="bigMediaExamesExp" style="font-size:1.4rem;color:var(--teal);font-weight:700;">—</div>
             <div id="mediaExamesExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Atendimentos em Saúde / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--gold);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
             <div class="v mono" id="bigMediaSaudeExp" style="font-size:1.4rem;color:var(--gold);font-weight:700;">—</div>
             <div id="mediaSaudeExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Média Atendimentos / Dia (NOVO) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--danger);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaAtendDiaL">Média Atendimentos / Dia</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaAtendDiaL">Média Atendimentos / Exp</div>
             <div class="v mono" id="bigMediaAtendDia" style="font-size:1.4rem;color:var(--danger);font-weight:700;">—</div>
             <div id="mediaAtendDiaBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
@@ -1071,14 +1072,14 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:34</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:59</div>
             <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:34</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 22:59</div>
       <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
     </footer>
   </main>
@@ -1402,7 +1403,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "18/12/2026 22:34";
+const GENERATED_AT = "18/12/2026 22:59";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1588,6 +1589,13 @@ const I18N = {
   mediaExamesExpL:"Média Exames / Exp.",
   mediaSaudeExpL:"Média Saúde / Exp.",
   mediaAtendDiaL:"Média Atendimentos / Dia",
+  infoNavHoras:"Total de horas navegando no período (ida + volta + tempo extra), baseado nos registros da planilha.",
+  infoExpedicoes:"Número total de expedições no período selecionado.",
+  infoPacientesUnicos:"Identificação individual necessária para eliminar duplicidades entre expedições. Sem CPF/nome único, não é possível calcular pacientes únicos reais.",
+  infoMediaConsultas:"Média de consultas médicas por expedição (total ÷ número de expedições).",
+  infoMediaExames:"Média de exames por expedição (total ÷ número de expedições).",
+  infoMediaSaude:"Média de atendimentos em saúde por expedição (total ÷ número de expedições).",
+  infoMediaAtendDia:"Média geral de atendimentos por expedição no período selecionado.",
   abrangenciaTitle:"Abrangência das Expedições",abrangenciaSub:"Municípios e comunidades atendidos no período selecionado",
   abrangenciaMunL:"Municípios",abrangenciaComL:"Comunidades",
   abrangenciaVerBtn:"Ver lista completa",abrangenciaOcultarBtn:"Ocultar",
@@ -2760,6 +2768,14 @@ document.querySelectorAll('.nav-item').forEach(item=>{
 });
 
 /* ================= View-specific PDF Report Button ================= */
+document.getElementById('btnLastExp').addEventListener('click', ()=>{
+  const exp = currentExpeditions();
+  if(exp.length){
+    const last = exp[exp.length-1];
+    openExpeditionModal(last);
+  }
+});
+
 document.getElementById('btnViewReport').addEventListener('click', async function(){
   const viewId = document.querySelector('.view.visible')?.id || '';
   const viewName = viewId.replace('view-', '');
@@ -3025,49 +3041,8 @@ function estimateKmForExpeditions(exps){
 }
 
 function renderTripInfo(){
-  const t = I18N[CUR_LANG];
-  const exp = currentExpeditions();
-
-  // Filtrar expedições com dados de navegação VÁLIDOS
-  const withNav = exp.map(e=>({e, nav:getNavData(e)||{comunidade:'nada consta',data:'',diasTotal:'nada consta',idaMin:0,voltaMin:0,extraMin:0}}));
-
-  // Calcular totais apenas com dados válidos
-  const withValidNav = withNav.filter(x=>x.nav && x.nav.idaMin && x.nav.voltaMin);
-  if(!withValidNav.length){
-    document.getElementById('tripInfoCompact').innerHTML = `<div style="color:var(--muted);">—</div>`;
-    return;
-  }
-
-  // Calcular totais
-  const totalIdaMin = withValidNav.reduce((a,x)=>a+(x.nav.idaMin||0),0);
-  const totalVoltaMin = withValidNav.reduce((a,x)=>a+(x.nav.voltaMin||0),0);
-  const totalMin = totalIdaMin + totalVoltaMin;
-  const avgDias = withNav.length > 0 ? withNav.reduce((a,x)=>a+(parseFloat(x.nav.diasTotal)||0),0)/withNav.length : 0;
-
-  // Calcular km navegados (velocidade média calibrada 14.15 km/h)
-  const totalHoras = totalMin / 60;
-  const totalKm = (totalHoras * AVG_SPEED_KMH).toFixed(0);
-
-  // Formatar valores
-  const horasTotal = totalHoras.toFixed(1);
-  const avgDiasStr = avgDias.toFixed(1);
-
-  // Renderizar painel compacto
-  document.getElementById('tripInfoCompact').innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigHoras}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--navy);">${horasTotal}h</div>
-      </div>
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigKm || 'Distância Navegada'}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--teal);">${Number(totalKm).toLocaleString('pt-BR')} km</div>
-      </div>
-      <div>
-        <div style="font-size:0.55rem;color:var(--muted);text-transform:uppercase;font-weight:600;">${t.navBigDias}</div>
-        <div class="mono" style="font-size:0.95rem;font-weight:700;color:var(--navy);">${avgDiasStr}</div>
-      </div>
-    </div>`;
+  // tripInfoCompact foi removido (substituído por Horas Navegando no dashboard)
+  return;
 }
 
 let mapInstance = null;
@@ -3409,25 +3384,18 @@ function renderDashboard(){
   if (mediaExamesExpBase) mediaExamesExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
   if (mediaSaudeExpBase) mediaSaudeExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
 
-  // Média Atendimentos / Dia (somente expedições com dias registrados > 0)
-  const expComDias = exp.filter(e => e.diasAtendimento && e.diasAtendimento > 0);
-  const totalDiasValidos = expComDias.reduce((a, b) => a + (b.diasAtendimento || 0), 0);
-  const mediaAtendDia = totalDiasValidos > 0 ? totalSaude / totalDiasValidos : 0;
-  const nExpComDias = expComDias.length;
+  // Média Atendimentos / Dia = média geral de atendimentos por expedição
+  const mediaAtendDia = nExp > 0 ? totalGeral / nExp : 0;
 
   const bigMediaAtendDia = document.getElementById('bigMediaAtendDia');
   const mediaAtendDiaBase = document.getElementById('mediaAtendDiaBase');
   if (bigMediaAtendDia) {
-    bigMediaAtendDia.textContent = totalDiasValidos > 0 ? fmtAvg(mediaAtendDia) : '—';
+    bigMediaAtendDia.textContent = fmtAvg(mediaAtendDia);
   }
   if (mediaAtendDiaBase) {
-    if (totalDiasValidos > 0) {
-      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
-        ? I18N[CUR_LANG].mediaDiaBase.replace('{dias}', totalDiasValidos.toFixed(1)).replace('{n}', nExpComDias)
-        : `${totalDiasValidos.toFixed(1)} dias · ${nExpComDias} expedições`;
-    } else {
-      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaSemDados || 'Sem dias registrados';
-    }
+    mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
+      ? I18N[CUR_LANG].mediaDiaBase.replace('{n}', nExp)
+      : `Média geral: ${fmtAvg(mediaAtendDia)} atendimentos por expedição (${nExp} expedições)`;
   }
 
   // --- Abrangência ---
@@ -3475,7 +3443,7 @@ function renderDashboard(){
     dieselCard.onclick = () => openDieselDetalhe(exp);
   }
 
-  renderTripInfo();
+  renderDashboardNavHoras(exp);
   buildChartAreaSaude(exp);
 }
 
@@ -3504,6 +3472,7 @@ function buildChartAreaSaude(exp){
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: { padding: { top: 32, bottom: 8 } },
       plugins: {
         legend: { display: false },
         tooltip: {
@@ -3529,6 +3498,18 @@ function buildChartAreaSaude(exp){
     }
   });
   markLoaded('chartAreaSaude');
+}
+
+// --- Horas navegando para dashboard principal ---
+function renderDashboardNavHoras(exp){
+  const totalMin = exp.reduce((a,e)=>{
+    const nav = getNavData(e);
+    if(nav) return a + (nav.idaMin||0) + (nav.voltaMin||0) + (nav.extraMin||0);
+    return a;
+  },0);
+  const totalHoras = totalMin / 60;
+  const el = document.getElementById('bigNavHorasMain');
+  if(el) el.textContent = totalHoras > 0 ? totalHoras.toFixed(1) : '—';
 }
 
 // --- Detalhamento de Diesel por Expedição ---
