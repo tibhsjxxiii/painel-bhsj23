@@ -3535,7 +3535,7 @@ function buildAllCharts(){
       plugins:{legend:{display:false},tooltip:{callbacks:{
         title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : '',
         label:(item)=> fmt(item.raw)
-      }}},
+      }}, valueLabel:{}},
       scales:{x:{ticks:{font:{size:8},color:colors.axisText},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
   });
   markLoaded('chartArea');

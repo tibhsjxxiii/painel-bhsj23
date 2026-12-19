@@ -279,22 +279,41 @@ const valueLabelPlugin = {
     const {ctx} = chart;
     const root = document.documentElement;
     const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
+    const isDoughnut = chart.chartType === 'doughnut' || chart.chartType === 'pie';
+    const isLine = chart.chartType === 'line';
     chart.data.datasets.forEach((ds, dsIndex)=>{
       const meta = chart.getDatasetMeta(dsIndex);
-      meta.data.forEach((bar, i)=>{
+      meta.data.forEach((el, i)=>{
         const val = ds.data[i];
         if(val===undefined || val===null) return;
         ctx.save();
         ctx.fillStyle = textColor;
         ctx.font = "700 11px 'JetBrains Mono', monospace";
-        if(chart.options.indexAxis==='y'){
-          ctx.textAlign = 'left';
+        if(isDoughnut){
+          const center = chart.getCenter();
+          const position = meta.data[i].startAngle ? chart.getDatasetMeta(dsIndex).data[i] : null;
+          const angle = meta.data[i].startAngle !== undefined ? (meta.data[i].startAngle + meta.data[i].endAngle) / 2 : 0;
+          const radius = chart.outerRadius * 0.82;
+          const x = center.x + Math.cos(angle - Math.PI / 2) * radius;
+          const y = center.y + Math.sin(angle - Math.PI / 2) * radius;
+          ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(fmt(val), bar.x + 6, bar.y);
-        } else {
+          ctx.fillText(fmt(val), x, y);
+        } else if(isLine){
+          const pt = meta.data[i];
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(fmt(val), bar.x, bar.y - 4);
+          ctx.fillText(fmt(val), pt.x, pt.y - 6);
+        } else {
+          if(chart.options.indexAxis==='y'){
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmt(val), el.x + 6, el.y);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(fmt(val), el.x, el.y - 4);
+          }
         }
         ctx.restore();
       });

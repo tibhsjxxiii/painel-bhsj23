@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 20:42</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 21:00</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -1030,14 +1030,14 @@ chartExamsMiniWrap"><canvas id="chartExamsMini"></canvas></div>
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 20:42</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:00</div>
             <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 20:42</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:00</div>
       <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
     </footer>
   </main>
@@ -1066,22 +1066,41 @@ const valueLabelPlugin = {
     const {ctx} = chart;
     const root = document.documentElement;
     const textColor = getComputedStyle(root).getPropertyValue('--chart-axis-text').trim() || '#14202e';
+    const isDoughnut = chart.chartType === 'doughnut' || chart.chartType === 'pie';
+    const isLine = chart.chartType === 'line';
     chart.data.datasets.forEach((ds, dsIndex)=>{
       const meta = chart.getDatasetMeta(dsIndex);
-      meta.data.forEach((bar, i)=>{
+      meta.data.forEach((el, i)=>{
         const val = ds.data[i];
         if(val===undefined || val===null) return;
         ctx.save();
         ctx.fillStyle = textColor;
         ctx.font = "700 11px 'JetBrains Mono', monospace";
-        if(chart.options.indexAxis==='y'){
-          ctx.textAlign = 'left';
+        if(isDoughnut){
+          const center = chart.getCenter();
+          const position = meta.data[i].startAngle ? chart.getDatasetMeta(dsIndex).data[i] : null;
+          const angle = meta.data[i].startAngle !== undefined ? (meta.data[i].startAngle + meta.data[i].endAngle) / 2 : 0;
+          const radius = chart.outerRadius * 0.82;
+          const x = center.x + Math.cos(angle - Math.PI / 2) * radius;
+          const y = center.y + Math.sin(angle - Math.PI / 2) * radius;
+          ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(fmt(val), bar.x + 6, bar.y);
-        } else {
+          ctx.fillText(fmt(val), x, y);
+        } else if(isLine){
+          const pt = meta.data[i];
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(fmt(val), bar.x, bar.y - 4);
+          ctx.fillText(fmt(val), pt.x, pt.y - 6);
+        } else {
+          if(chart.options.indexAxis==='y'){
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(fmt(val), el.x + 6, el.y);
+          } else {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(fmt(val), el.x, el.y - 4);
+          }
         }
         ctx.restore();
       });
@@ -1342,7 +1361,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "18/12/2026 20:42";
+const GENERATED_AT = "18/12/2026 21:00";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3523,7 +3542,7 @@ function buildAllCharts(){
       plugins:{legend:{display:false},tooltip:{callbacks:{
         title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : '',
         label:(item)=> fmt(item.raw)
-      }}},
+      }}, valueLabel:{}},
       scales:{x:{ticks:{font:{size:8},color:colors.axisText},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
   });
   markLoaded('chartArea');
