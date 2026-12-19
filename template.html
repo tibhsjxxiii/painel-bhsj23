@@ -3164,8 +3164,8 @@ function renderNavegacao(){
   document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
   document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
 
-  // Calcular totais de diesel — usar mesma base do dashboard executivo (todas as expedições com diesel)
-  const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel));
+  // Calcular totais de diesel — usar mesma base do dashboard executivo (apenas expedições com diesel > 0)
+  const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel) && e.diesel > 0);
   const totalDiesel = dieselValidos.reduce((a,x)=>a+(x.diesel||0),0);
   const avgDiesel = dieselValidos.length ? (totalDiesel/dieselValidos.length).toFixed(0) : 0;
   const totalDieselFmt = Number(totalDiesel).toLocaleString('pt-BR');
@@ -3513,7 +3513,9 @@ function openDieselDetalhe(exp){
   const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
 
   const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
-  const media = exp.length > 0 ? total / exp.length : 0;
+  // Média calculada apenas sobre expedições QUE TÊM registro de diesel
+  // (não incluir anos sem dados, como 2025, que distorceriam a média)
+  const media = expComDiesel.length > 0 ? total / expComDiesel.length : 0;
 
   const overlay = document.createElement('div');
   overlay.id = 'dieselDetalheOverlay';

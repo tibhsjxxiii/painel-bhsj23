@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 00:47</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 01:02</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -1068,13 +1068,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:47</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:02</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 00:47</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 01:02</div>
     </footer>
   </main>
 </div>
@@ -1398,7 +1398,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 00:47";
+const GENERATED_AT = "19/12/2026 01:02";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3172,8 +3172,8 @@ function renderNavegacao(){
   document.getElementById('bigNavDias').textContent = fmtAvg(avgDias);
   document.getElementById('bigNavKm').textContent = Number(totalKm).toLocaleString('pt-BR')+' km';
 
-  // Calcular totais de diesel — usar mesma base do dashboard executivo (todas as expedições com diesel)
-  const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel));
+  // Calcular totais de diesel — usar mesma base do dashboard executivo (apenas expedições com diesel > 0)
+  const dieselValidos = exp.filter(e => e.diesel != null && e.diesel !== undefined && !isNaN(e.diesel) && e.diesel > 0);
   const totalDiesel = dieselValidos.reduce((a,x)=>a+(x.diesel||0),0);
   const avgDiesel = dieselValidos.length ? (totalDiesel/dieselValidos.length).toFixed(0) : 0;
   const totalDieselFmt = Number(totalDiesel).toLocaleString('pt-BR');
@@ -3521,7 +3521,9 @@ function openDieselDetalhe(exp){
   const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
 
   const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
-  const media = exp.length > 0 ? total / exp.length : 0;
+  // Média calculada apenas sobre expedições QUE TÊM registro de diesel
+  // (não incluir anos sem dados, como 2025, que distorceriam a média)
+  const media = expComDiesel.length > 0 ? total / expComDiesel.length : 0;
 
   const overlay = document.createElement('div');
   overlay.id = 'dieselDetalheOverlay';
