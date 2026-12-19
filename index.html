@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 02:04</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 02:44</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -563,14 +563,14 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
 
           <!-- Média Atendimentos em Saúde / Expedição -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--gold);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaSaudeExpL">Média de Atendimentos por Expedição</div>
             <div class="v mono" id="bigMediaSaudeExp" style="font-size:1.4rem;color:var(--gold);font-weight:700;">—</div>
             <div id="mediaSaudeExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
-          <!-- Média Atendimentos / Dia (NOVO) -->
+          <!-- Média de Atendimentos por Expedição (Total Geral) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--danger);">
-            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaAtendDiaL">Média Atendimentos / Exp</div>
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;display:flex;justify-content:center;gap:4px;" data-i18n="mediaAtendDiaL">Média de Atendimentos por Expedição</div>
             <div class="v mono" id="bigMediaAtendDia" style="font-size:1.4rem;color:var(--danger);font-weight:700;">—</div>
             <div id="mediaAtendDiaBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
@@ -1068,13 +1068,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:04</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:44</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:04</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 02:44</div>
     </footer>
   </main>
 </div>
@@ -1399,7 +1399,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 02:04";
+const GENERATED_AT = "19/12/2026 02:44";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1592,15 +1592,23 @@ const I18N = {
   yoyVs:"vs.",
   bigGeralL:"Atendimento Geral",bigSaudeL:"Em Saúde",
   dieselTotalL:"Total de Diesel",dieselMediaHint:"Média: {media} L/expedição ({n} expedições)",dieselSemDados:"Dados não disponíveis",
+  dieselPorExp:"Consumo de Diesel por Expedição",dieselSemRegistro:"Expedições sem registro de diesel",
+  dieselResumoL:"Resumo de Diesel",navResumoL:"Resumo de Navegação",navDetalheL:"Detalhamento de Navegação",
+  dieselResumoPeriodo:"2025 ignorado no cálculo de média — sem dados de diesel",
   pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificação individual necessária",
   miniExpL:"Expedições",miniMunL:"Municípios",miniAvgL:"Média/Expedição",miniAlimL:"Refeições",
+  dieselPorExp:"Consumo por Expedición",dieselSemRegistro:"Expediciones sin registro de diesel",
+  dieselResumoL:"Resumen de Diesel",navResumoL:"Resumen de Navegación",navDetalheL:"Detalle de Navegación",
+  dieselResumoPeriodo:"2025 ignorado en el cálculo de media — sin datos de diesel",
   mediaBase:"Base: {n} expedições",
   mediaDiaBase:"{dias} dias · {n} expedições",
   mediaDiaSemDados:"Sem dias registrados",
   mediaConsultasExpL:"Média Consultas Médicas / Exp.",
   mediaExamesExpL:"Média Exames / Exp.",
-  mediaSaudeExpL:"Média Saúde / Exp.",
-  mediaAtendDiaL:"Média Atendimentos / Exp",
+  mediaSaudeExpL:"Média de Atendimentos por Expedição",
+  mediaAtendDiaL:"Média de Atendimentos por Expedição",
+  mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
+  mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
   infoNavHoras:"Total de horas navegando no período (ida + volta + tempo extra), baseado nos registros da planilha.",
   infoExpedicoes:"Número total de expedições no período selecionado.",
   infoPacientesUnicos:"Identificação individual necessária para eliminar duplicidades entre expedições. Sem CPF/nome único, não é possível calcular pacientes únicos reais.",
@@ -1829,6 +1837,9 @@ const I18N = {
   yoyVs:"vs.",
   bigGeralL:"Total Attendance",bigSaudeL:"Health",
   dieselTotalL:"Total Diesel",dieselMediaHint:"Avg: {media} L/expedition ({n} expeditions)",dieselSemDados:"Data not available",
+  dieselPorExp:"Consumption per Expedition",dieselSemRegistro:"Expeditions without diesel record",
+  dieselResumoL:"Diesel Summary",navResumoL:"Navigation Summary",navDetalheL:"Navigation Detail",
+  dieselResumoPeriodo:"2025 ignored in average calculation — no diesel data",
   pacientesUnicosL:"Unique Patients",pacientesUnicosNA:"N/A",pacientesUnicosHint:"Individual identification required",
   miniExpL:"Expeditions",miniMunL:"Municipalities",miniAvgL:"Avg/Expedition",miniAlimL:"Meals",
   mediaBase:"Base: {n} expeditions",
@@ -1836,8 +1847,10 @@ const I18N = {
   mediaDiaSemDados:"No days recorded",
   mediaConsultasExpL:"Avg Consultations / Exp.",
   mediaExamesExpL:"Avg Exams / Exp.",
-  mediaSaudeExpL:"Avg Health / Exp.",
-  mediaAtendDiaL:"Avg Attendances / Exp",
+  mediaSaudeExpL:"Avg Health Attendances / Expedition",
+  mediaAtendDiaL:"Avg Attendances / Expedition",
+  mediaSaudeExpBase:"Avg health attendances per expedition ({n} expeditions)",
+  mediaAtendDiaBase:"Avg total attendances per expedition ({n} expeditions)",
   abrangenciaTitle:"Expedition Coverage",abrangenciaSub:"Municipalities and communities served in the selected period",
   abrangenciaMunL:"Municipalities",abrangenciaComL:"Communities",
   abrangenciaVerBtn:"View complete list",abrangenciaOcultarBtn:"Hide",
@@ -2042,6 +2055,9 @@ const I18N = {
   yoyVs:"vs.",
   bigGeralL:"Gesamtbehandlungen",bigSaudeL:"Gesundheit",
   miniExpL:"Expeditionen",miniMunL:"Gemeinden",miniAvgL:"Ø/Expedition",miniAlimL:"Mahlzeiten",
+  dieselPorExp:"Verbrauch pro Expedition",dieselSemRegistro:"Expeditionen ohne Dieselangabe",
+  dieselResumoL:"Diesel-Zusammenfassung",navResumoL:"Navigationszusammenfassung",navDetalheL:"Navigationsdetail",
+  dieselResumoPeriodo:"2025 in der Mittelwertberechnung ignoriert - keine Dieseldaten",
   stackTitle:"Behandlungen pro Expedition · nach Kategorie",stackSub:"Zusammensetzung jeder Expedition, gestapelt nach Behandlungsart",
   top5Title:"Top 5 Medizinische Fachrichtungen",top5Sub:"Höchstes Konsultationsvolumen im Zeitraum",
   donutTitle:"Verteilung nach Kategorie",donutSub:"Anteil jeder Kategorie am Gesamtwert",
@@ -3387,18 +3403,32 @@ function renderDashboard(){
   if (mediaExamesExpBase) mediaExamesExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
   if (mediaSaudeExpBase) mediaSaudeExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
 
-  // Média Atendimentos / Dia = média geral de atendimentos por expedição
-  const mediaAtendDia = nExp > 0 ? totalGeral / nExp : 0;
+  // Média de Atendimentos em Saúde por Expedição
+  const mediaSaudePorExp = nExp > 0 ? totalSaude / nExp : 0;
+
+  const bigMediaSaudeExp = document.getElementById('bigMediaSaudeExp');
+  const mediaSaudeExpBase = document.getElementById('mediaSaudeExpBase');
+  if (bigMediaSaudeExp) {
+    bigMediaSaudeExp.textContent = fmtAvg(mediaSaudePorExp);
+  }
+  if (mediaSaudeExpBase) {
+    mediaSaudeExpBase.textContent = I18N[CUR_LANG].mediaSaudeExpBase
+      ? I18N[CUR_LANG].mediaSaudeExpBase.replace('{n}', nExp)
+      : `Média de atendimentos em saúde por expedição (${nExp} expedições)`;
+  }
+
+  // Média de Atendimentos Gerais por Expedição (Total Geral / Expedições)
+  const mediaAtendPorExp = nExp > 0 ? totalGeral / nExp : 0;
 
   const bigMediaAtendDia = document.getElementById('bigMediaAtendDia');
   const mediaAtendDiaBase = document.getElementById('mediaAtendDiaBase');
   if (bigMediaAtendDia) {
-    bigMediaAtendDia.textContent = fmtAvg(mediaAtendDia);
+    bigMediaAtendDia.textContent = fmtAvg(mediaAtendPorExp);
   }
   if (mediaAtendDiaBase) {
-    mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
+    mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaAtendDiaBase
       ? I18N[CUR_LANG].mediaDiaBase.replace('{n}', nExp)
-      : `Média geral: ${fmtAvg(mediaAtendDia)} atendimentos por expedição (${nExp} expedições)`;
+      : `Média de atendimentos gerais por expedição (${nExp} expedições)`;
   }
 
   // --- Abrangência ---
@@ -3530,42 +3560,132 @@ function openDieselDetalhe(exp){
   const overlay = document.createElement('div');
   overlay.id = 'dieselDetalheOverlay';
   overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+  // Filtrar expedições por ano para cálculos corretos
+  const exp2025 = exp.filter(e => e.year === 2025);
+  const exp2026plus = exp.filter(e => e.year >= 2026);
+  const expComDiesel = exp.filter(e => e.diesel != null && e.diesel > 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
+  const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
+
+  // Cálculos para o filtro atual
+  const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
+
+  // Para média: considerar apenas expedições com diesel válido (> 0)
+  const expComDieselValido = exp.filter(e => e.diesel != null && e.diesel > 0);
+  const media = expComDieselValido.length > 0 ? total / expComDieselValido.length : 0;
+
+  // Contar expedições 2025 sem diesel (não têm dados)
+  const exp2025SemDiesel = exp2025.filter(e => e.diesel == null || e.diesel === 0);
+  const exp2026ComDiesel = exp2026plus.filter(e => e.diesel != null && e.diesel > 0);
+  const exp2026SemDiesel = exp2026plus.filter(e => e.diesel == null || e.diesel === 0);
+
+  // Calcular média considerando apenas anos com dados (2026+)
+  const total2026plus = exp2026plus.reduce((a,b) => a + (b.diesel || 0), 0);
+  const exp2026ComDieselValido = exp2026plus.filter(e => e.diesel != null && e.diesel > 0);
+  const media2026plus = expComDieselValido.length > 0 ? total / expComDieselValido.length : 0;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'dieselDetalheOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
+
+  // Determinar texto do período
+  let periodoTexto = '';
+  if (YEAR === 'all') {
+    periodoTexto = 'Todos os anos (2025 ignorado no cálculo de média — sem dados)';
+  } else if (YEAR === 2025) {
+    periodoTexto = '2025 — Nenhum dado de diesel disponível';
+  } else {
+    periodoTexto = `${YEAR}`;
+  }
+
+  // Dados de navegação para o Resumo de Navegação
+  const expComNav = exp.filter(e => {
+    const nav = getNavData(e);
+    return nav && (nav.idaMin > 0 || nav.voltaMin > 0);
+  });
+  const totalMinNav = exp.reduce((a, e) => {
+    const nav = getNavData(e);
+    return a + (nav?.idaMin || 0) + (nav?.voltaMin || 0) + (nav?.extraMin || 0);
+  }, 0);
+  const totalHorasNav = totalMinNav / 60;
+  const expComNavValido = exp.filter(e => getNavData(e)?.idaMin > 0 || getNavData(e)?.voltaMin > 0);
+  const mediaHorasNav = expComNav.length > 0 ? totalHorasNav / expComNav.length : 0;
+  const expSemNav = exp.filter(e => {
+    const nav = getNavData(e);
+    return !nav || (nav.idaMin === 0 && nav.voltaMin === 0);
+  });
+
+  const overlay = document.createElement('div');
+  overlay.id = 'dieselDetalheOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
-    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
         <div>
           <div class="serif" style="font-size:1.3rem;font-weight:600;color:var(--navy);">${t.dieselTotalL || 'Total de Diesel'}</div>
-          <div style="color:var(--muted);font-size:0.85rem;">${exp.length} expedições no período (${YEAR === 'all' ? 'Todos os anos' : YEAR})</div>
+          <div style="color:var(--muted);font-size:0.85rem;">${exp.length} expedições no período (${periodoTexto})</div>
         </div>
         <button id="dieselDetalheClose" style="background:var(--panel-2);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--muted);">✕</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;">
-        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--gold);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--gold);">${total > 0 ? fmt(total) : '—'}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total (L)</div>
-        </div>
-        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--teal);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--teal);">${exp.length > 0 ? fmt(Math.round(media)) : '—'}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Média/Exp. (L)</div>
-        </div>
-        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--navy);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--navy);">${exp.length}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total Expedições</div>
-        </div>
-        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--danger);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--danger);">${expSemDiesel.length}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Sem Registro</div>
-        </div>
-        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--gold);text-align:center;">
-          <div class="serif mono" style="font-size:1.6rem;color:var(--gold);">${expComDiesel.length}</div>
-          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Com Registro</div>
+      <!-- Resumo de Diesel -->
+      <div style="margin-bottom:20px;padding:12px;background:var(--panel-2);border-radius:10px;border-left:4px solid var(--gold);">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.dieselResumoL || 'Resumo de Diesel'}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--gold);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--gold);">${total > 0 ? fmt(total) : '—'}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total de Diesel (L)</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--teal);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--teal);">${expComDieselValido.length > 0 ? fmt(Math.round(total / expComDieselValido.length)) : (YEAR === 2025 ? 'N/D' : '—')}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Média/Exp. (L)</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--navy);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--navy);">${expComDieselValido.length}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Expedições com Consumo Válido</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--danger);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--danger);">${exp.filter(e => e.diesel == null || e.diesel === 0 || e.diesel === undefined).length}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Sem Registro / Sem Dados</div>
+          </div>
         </div>
       </div>
 
-      ${expComDiesel.length > 0 ? `
+      <!-- Resumo de Navegação -->
+      <div style="margin-bottom:20px;padding:12px;background:var(--panel-2);border-radius:10px;border-left:4px solid var(--teal);">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.navResumoL || 'Resumo de Navegação'}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--teal);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--teal);">${totalHorasNav > 0 ? totalHorasNav.toFixed(1) : '—'}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total Horas Navegadas</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--gold);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--gold);">${exp.filter(e => getNavData(e)?.idaMin > 0).reduce((a,e)=>a+(getNavData(e)?.idaMin||0),0)/60 > 0 ? fmt((exp.reduce((a,e)=>a+(getNavData(e)?.idaMin||0),0)/60).toFixed(1)) : '—'}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Horas de Ida</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--danger);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--danger);">${exp.filter(e => getNavData(e)?.voltaMin > 0).reduce((a,e)=>a+(getNavData(e)?.voltaMin||0),0)/60 > 0 ? fmt((exp.reduce((a,e)=>a+(getNavData(e)?.voltaMin||0),0)/60).toFixed(1)) : '—'}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Horas de Volta</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--teal);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--teal);">${expComNav.length > 0 ? mediaHorasNav.toFixed(1) : '—'}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Média Horas/Exp.</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--navy);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--navy);">${expComNav.length}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Expedições com Navegação</div>
+          </div>
+          <div style="background:var(--panel);border-radius:8px;padding:12px;border-top:3px solid var(--danger);text-align:center;">
+            <div class="serif mono" style="font-size:1.5rem;color:var(--danger);">${expSemNav.length}</div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Sem Dados de Navegação</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela de Diesel por Expedição -->
+      ${expComDieselValido.length > 0 ? `
       <div style="margin-bottom:16px;">
-        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.dieselPorExp || 'Consumo por Expedição'}</div>
+        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.dieselPorExp || 'Consumo de Diesel por Expedição'}</div>
         <div style="max-height:300px;overflow-y:auto;">
           <table style="width:100%;font-size:0.8rem;border-collapse:collapse;">
             <thead>
@@ -3573,26 +3693,73 @@ function openDieselDetalhe(exp){
                 <th style="padding:8px;text-align:left;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">${t.colExp || 'Expedição'}</th>
                 <th style="padding:8px;text-align:left;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">${t.colMun || 'Município'}</th>
                 <th style="padding:8px;text-align:right;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">Diesel (L)</th>
+                <th style="padding:8px;text-align:center;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">Obs.</th>
               </tr>
             </thead>
             <tbody>
-              ${expComDiesel.map(e => `
-                <tr style="border-bottom:1px solid var(--line);">
-                  <td style="padding:8px;">${e.year}·${e.n}</td>
-                  <td style="padding:8px;">${e.mun}</td>
-                  <td style="padding:8px;text-align:right;font-weight:600;color:var(--gold);">${fmt(e.diesel)}</td>
-                </tr>
-              `).join('')}
+              ${expComDieselValido.map(e => {
+                const nav = getNavData(e);
+                let obs = '';
+                if (e.year === 2026 && e.n === 44 && e.mun.includes('Beruri')) {
+                  obs = '⚠ 3.000 L consumidos no porto J. Leite (incêndio fiação)';
+                }
+                return `
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:8px;">${e.year}·${e.n}</td>
+                    <td style="padding:8px;">${e.mun}</td>
+                    <td style="padding:8px;text-align:right;font-weight:600;color:var(--gold);">${fmt(e.diesel)}</td>
+                    <td style="padding:8px;text-align:center;font-size:0.7rem;color:var(--danger);">${obs}</td>
+                  </tr>
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>
       </div>` : ''}
 
-      ${expSemDiesel.length > 0 ? `
-      <div>
-        <div style="font-weight:600;font-size:0.85rem;color:var(--muted);margin-bottom:8px;">${t.dieselSemRegistro || 'Expedições sem registro de diesel'}</div>
-        <div style="font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;">
-          ${expSemDiesel.map(e => `<span style="background:var(--panel-2);padding:4px 8px;border-radius:6px;">${e.year}·${e.n} — ${e.mun}</span>`).join('')}
+      <!-- Tabela de Navegação por Expedição -->
+      ${exp.length > 0 ? `
+      <div style="margin-top:16px;">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.navDetalheL || 'Detalhamento de Navegação por Expedição'}</div>
+        <div style="max-height:300px;overflow-y:auto;">
+          <table style="width:100%;font-size:0.75rem;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--navy-soft);">
+                <th style="padding:6px;text-align:left;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">${t.colExp || 'Expedição'}</th>
+                <th style="padding:6px;text-align:left;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">${t.colMun || 'Município'}</th>
+                <th style="padding:6px;text-align:center;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">Ida (h)</th>
+                <th style="padding:6px;text-align:center;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">Volta (h)</th>
+                <th style="padding:6px;text-align:center;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">Total (h)</th>
+                <th style="padding:6px;text-align:center;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">Diesel (L)</th>
+                <th style="padding:6px;text-align:center;font-size:0.6rem;text-transform:uppercase;color:var(--navy);">Obs.</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${exp.map(e => {
+                const nav = getNavData(e);
+                const ida = nav?.idaMin ? (nav.idaMin/60).toFixed(1) : '—';
+                const volta = nav?.voltaMin ? (nav.voltaMin/60).toFixed(1) : '—';
+                const total = (nav?.idaMin || 0) + (nav?.voltaMin || 0) + (nav?.extraMin || 0);
+                const totalH = total > 0 ? (total/60).toFixed(1) : '—';
+                const diesel = e.diesel != null && e.diesel > 0 ? fmt(e.diesel) : (e.year === 2025 ? 'S/D' : '—');
+                let obs = '';
+                if (e.year === 2026 && e.n === 44 && e.mun.includes('Beruri')) {
+                  obs = '⚠ 3.000 L porto J. Leite (incêndio)';
+                }
+                return `
+                  <tr style="border-bottom:1px solid var(--line);">
+                    <td style="padding:6px;">${e.year}·${e.n}</td>
+                    <td style="padding:6px;">${e.mun}</td>
+                    <td style="padding:6px;text-align:center;">${ida}</td>
+                    <td style="padding:6px;text-align:center;">${volta}</td>
+                    <td style="padding:6px;text-align:center;">${totalH}</td>
+                    <td style="padding:6px;text-align:center;font-weight:600;color:var(--gold);">${diesel}</td>
+                    <td style="padding:6px;text-align:center;font-size:0.65rem;color:var(--danger);">${obs}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
         </div>
       </div>` : ''}
     </div>`;
