@@ -38,7 +38,7 @@
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 21:21</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 18/12/2026 21:41</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -97,6 +97,15 @@
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="colExp">Expedições</div>
             <div class="v mono" id="bigCountExp" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
+          </div>
+
+          <!-- Viagens da Expedição (Compacto) -->
+          <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
+              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
+            </div>
+            <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
           </div>
 
           <!-- Tempo de Operação (Dias em Expedições) -->
@@ -636,14 +645,14 @@
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:21</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:41</div>
             <div data-i18n="footerLgpd">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:21</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 18/12/2026 21:41</div>
       <div data-i18n="footerLgpd" style="margin-top:3px;">Este painel contém apenas dados agregados de atendimento (contagens), sem qualquer informação pessoal identificável de pacientes.</div>
     </footer>
   </main>
@@ -967,7 +976,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "18/12/2026 21:21";
+const GENERATED_AT = "18/12/2026 21:41";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -3315,7 +3324,7 @@ function openExpeditionModal(exp){
   });
 }
 
-let chartArea, chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav;
+let chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav, chartAreaSaude;
 let EXAM_AVG_MODE = 'geral';
 
 /* ================= tipo de gráfico selecionável (barra / linha / pizza) ================= */
@@ -3412,24 +3421,8 @@ function buildAllCharts(){
   const exp = currentExpeditions();
   const colors = getChartColors();
 
-  destroyIfExists(chartArea);
-  const ctx3 = document.getElementById('chartArea').getContext('2d');
-  const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
-  const goldRgba = goldColor.startsWith('#') ? goldColor.replace(/^#/, '').match(/.{2}/g).map(c => parseInt(c, 16)).join(',') : '184,147,74';
-  const gradFill = ctx3.createLinearGradient(0,0,0,220);
-  gradFill.addColorStop(0,`rgba(${goldRgba},0.35)`); gradFill.addColorStop(1,`rgba(${goldRgba},0.02)`);
-  // Use gold color for the line in both themes for better visibility
-  chartArea = new Chart(ctx3,{type:'line',
-    data:{labels:exp.map(x=>(YEAR==='all'?x.year+'·':'')+x.n),
-      datasets:[{data:exp.map(x=>x.geral),borderColor:goldColor,backgroundColor:gradFill,fill:true,tension:0.35,pointRadius:2,pointBackgroundColor:goldColor}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{
-        title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : '',
-        label:(item)=> fmt(item.raw)
-      }}, valueLabel:{}},
-      scales:{x:{ticks:{font:{size:8},color:colors.axisText},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
-  });
-  markLoaded('chartArea');
+  // chartArea (Evolução do Atendimento Geral) foi substituído por chartAreaSaude (Evolução dos Atendimentos em Saúde)
+  // que é construído em renderDashboard() via buildChartAreaSaude()
 
   destroyIfExists(chartCirEvol);
   if(document.getElementById('chartCirEvol')){

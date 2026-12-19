@@ -525,6 +525,15 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
             <div class="v mono" id="bigCountExp" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
           </div>
 
+          <!-- Viagens da Expedição (Compacto) -->
+          <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
+              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
+              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
+            </div>
+            <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
+          </div>
+
           <!-- Tempo de Operação (Dias em Expedições) -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasExpTitle">Tempo de Operação</div>
@@ -3734,7 +3743,7 @@ function openExpeditionModal(exp){
   });
 }
 
-let chartArea, chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav;
+let chartSpecialties, chartExamsBar, chartExamsDonut, chartTop10, chartExamsMini, chartBreakdown, chartCirEvol, chartCirTop10, chartExamAvg, chartNav, chartAreaSaude;
 let EXAM_AVG_MODE = 'geral';
 
 /* ================= tipo de gráfico selecionável (barra / linha / pizza) ================= */
@@ -3831,24 +3840,8 @@ function buildAllCharts(){
   const exp = currentExpeditions();
   const colors = getChartColors();
 
-  destroyIfExists(chartArea);
-  const ctx3 = document.getElementById('chartArea').getContext('2d');
-  const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
-  const goldRgba = goldColor.startsWith('#') ? goldColor.replace(/^#/, '').match(/.{2}/g).map(c => parseInt(c, 16)).join(',') : '184,147,74';
-  const gradFill = ctx3.createLinearGradient(0,0,0,220);
-  gradFill.addColorStop(0,`rgba(${goldRgba},0.35)`); gradFill.addColorStop(1,`rgba(${goldRgba},0.02)`);
-  // Use gold color for the line in both themes for better visibility
-  chartArea = new Chart(ctx3,{type:'line',
-    data:{labels:exp.map(x=>(YEAR==='all'?x.year+'·':'')+x.n),
-      datasets:[{data:exp.map(x=>x.geral),borderColor:goldColor,backgroundColor:gradFill,fill:true,tension:0.35,pointRadius:2,pointBackgroundColor:goldColor}]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{
-        title:(items)=> exp[items[0].dataIndex] ? exp[items[0].dataIndex].mun : '',
-        label:(item)=> fmt(item.raw)
-      }}, valueLabel:{}},
-      scales:{x:{ticks:{font:{size:8},color:colors.axisText},grid:{display:false}},y:{grid:{color:colors.gridColor}}}}
-  });
-  markLoaded('chartArea');
+  // chartArea (Evolução do Atendimento Geral) foi substituído por chartAreaSaude (Evolução dos Atendimentos em Saúde)
+  // que é construído em renderDashboard() via buildChartAreaSaude()
 
   destroyIfExists(chartCirEvol);
   if(document.getElementById('chartCirEvol')){
