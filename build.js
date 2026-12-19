@@ -24,14 +24,11 @@ const html = fs.readFileSync(SOURCE_HTML, 'utf-8');
 const styleMatch = html.match(/<style[^>]*>([\s\S]*?)<\/style>/);
 const rawCSS = styleMatch ? styleMatch[1] : '';
 
-// Extract JS from <script> block
-const scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/);
-const rawJS = scriptMatch ? scriptMatch[1] : '';
-
-// Extract HTML skeleton without CSS/JS blocks
-const htmlWithoutAssets = html
-  .replace(/<style[^>]*>[\s\S]*?<\/style>/, '')
-  .replace(/<script[^>]*>[\s\S]*?<\/script>/, '');
+// Extract JS from the LAST <script> block (the main app script)
+const scriptMatches = html.match(/<script[^>]*>([\s\S]*?)<\/script>/g);
+const rawJS = scriptMatches && scriptMatches.length > 0
+  ? scriptMatches[scriptMatches.length - 1].replace(/<script[^>]*>/, '').replace(/<\/script>/, '')
+  : '';
 
 // Minify CSS
 const cleanCSS = new CleanCSS({
@@ -40,34 +37,28 @@ const cleanCSS = new CleanCSS({
 });
 const minifiedCSS = cleanCSS.minify(rawCSS).styles;
 
-async function build() {
-  // Build final HTML: inline CSS and JS
-  let finalHTML = htmlWithoutAssets
-    // Replace CSS link with inline CSS
-    .replace(
-      /<link[^>]*style\.min\.css[^>]*>/g,
-      '<style>' + minifiedCSS + '</style>'
-    )
-    // Replace external JS script with inline JS
-    .replace(
-      /<script[^>]*app\.min\.js[^>]*><\/script>/g,
-      '<script>' + rawJS + '</script>'
-    )
-    // Add service worker registration
-    .replace(
-      /<\/body>/,
-      `<script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('sw.js')
-            .then(reg => console.log('SW registered:', reg.scope))
-            .catch(err => console.log('SW registration failed:', err));
-        });
-      }
-      </script>
-      </body>`
-    );
+// Replace the original <style> block with minified CSS, and the main <script> block with rawJS
+// Keep everything else as-is, just minify the inline assets
+let finalHTML = html
+  .replace(/<style[^>]*>[\s\S]*?<\/style>/, '<style>' + minifiedCSS + '</style>')
+  .replace(/<script[^>]*>[\s\S]*?<\/script>/, '<script>' + rawJS + '</script>');
 
+// Add service worker registration before </body>
+finalHTML = finalHTML.replace(
+  /<\/body>/,
+  `<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registered:', reg.scope))
+        .catch(err => console.log('SW registration failed:', err));
+    });
+  }
+  </script>
+  </body>`
+);
+
+async function build() {
   // Write final HTML
   fs.writeFileSync(OUT_HTML, finalHTML);
 

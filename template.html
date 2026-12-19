@@ -493,7 +493,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
 
     <div class="view visible" id="view-dashboard">
       <div class="dash-grid-v2">
-        <!-- PAINEL COMPACTO: Métricas Principais em Grid Responsivo -->
+        <!-- PRIMEIRA LINHA – Dados gerais da operação -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px;">
           <!-- Atendimento Geral -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
@@ -509,31 +509,64 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
             <div class="delta" id="bigSaudeDelta" style="font-size:0.7rem;margin-top:2px;"></div>
           </div>
 
-          <!-- Viagens da Expedição (Compacto) -->
-          <div class="panel" id="tripInfoPanelCompact" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+          <!-- Total de Diesel -->
+          <div class="panel" id="dieselCard" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--gold);cursor:pointer;" title="Clique para ver detalhamento por expedição">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;display:flex;align-items:center;justify-content:center;gap:6px;">
-              <span data-i18n="tripInfoTitle">Viagens da Expedição</span>
-              <button class="info-icon" data-info="infoNavKm" style="vertical-align:middle;">?</button>
+              <span data-i18n="dieselTotalL">Total de Diesel</span>
+              <button class="info-icon" data-info="infoDiesel" style="vertical-align:middle;">?</button>
             </div>
-            <div id="tripInfoCompact" style="font-size:0.75rem;color:var(--navy);"></div>
-          </div>
-
-          <!-- Dias em Expedições -->
-          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasExpTitle">Dias em Expedições</div>
-            <div class="v mono" id="bigDiasExp" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
-          </div>
-
-          <!-- Dias em Atendimento -->
-          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
-            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasAtendTitle">Dias em Atendimento</div>
-            <div class="v mono" id="bigDiasAtend" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
+            <div class="v mono" id="bigDieselTotal" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
+            <div id="dieselMediaHint" style="font-size:0.6rem;color:var(--muted);margin-top:2px;"></div>
           </div>
 
           <!-- Expedições -->
           <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
             <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="colExp">Expedições</div>
             <div class="v mono" id="bigCountExp" style="font-size:1.6rem;color:var(--navy);font-weight:700;">—</div>
+          </div>
+
+          <!-- Tempo de Operação (Dias em Expedições) -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="diasExpTitle">Tempo de Operação</div>
+            <div class="v mono" id="bigDiasExp" style="font-size:1.6rem;color:var(--gold);font-weight:700;">—</div>
+          </div>
+
+          <!-- Pacientes Únicos Atendidos (NOVO) -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:4px;" data-i18n="pacientesUnicosL">Pacientes Únicos</div>
+            <div class="v mono" id="bigPacientesUnicos" style="font-size:1.6rem;color:var(--teal);font-weight:700;">—</div>
+            <div id="pacientesUnicosHint" style="font-size:0.6rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <!-- SEGUNDA LINHA – Médias e eficiência -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px;">
+          <!-- Média Consultas Médicas / Expedição -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--navy);">
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaConsultasExpL">Média Consultas Médicas / Exp.</div>
+            <div class="v mono" id="bigMediaConsultasExp" style="font-size:1.4rem;color:var(--navy);font-weight:700;">—</div>
+            <div id="mediaConsultasExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+
+          <!-- Média Exames / Expedição -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--teal);">
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaExamesExpL">Média Exames / Exp.</div>
+            <div class="v mono" id="bigMediaExamesExp" style="font-size:1.4rem;color:var(--teal);font-weight:700;">—</div>
+            <div id="mediaExamesExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+
+          <!-- Média Atendimentos em Saúde / Expedição -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--gold);">
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaSaudeExpL">Média Saúde / Exp.</div>
+            <div class="v mono" id="bigMediaSaudeExp" style="font-size:1.4rem;color:var(--gold);font-weight:700;">—</div>
+            <div id="mediaSaudeExpBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
+          </div>
+
+          <!-- Média Atendimentos / Dia (NOVO) -->
+          <div class="panel" style="padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:90px;border-left:3px solid var(--danger);">
+            <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:3px;line-height:1.1;" data-i18n="mediaAtendDiaL">Média Atendimentos / Dia</div>
+            <div class="v mono" id="bigMediaAtendDia" style="font-size:1.4rem;color:var(--danger);font-weight:700;">—</div>
+            <div id="mediaAtendDiaBase" style="font-size:0.55rem;color:var(--muted);margin-top:2px;"></div>
           </div>
         </div>
 
@@ -546,32 +579,31 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           <div id="tripInfoRow" style="display:flex;gap:24px;flex-wrap:wrap;"></div>
         </div>
 
-        <!-- Detalhamento de Atendimentos - Gráfico Grande -->
-        <div class="panel breakdown-hero">
-          <div class="panel-title"><span data-i18n="breakdownTitle">Detalhamento de Atendimentos</span><button class="info-icon" data-info="infoBreakdown">i</button><div class="chart-type-toggle" data-chart-key="breakdown">
-            <button data-type="bar" class="active" title="Barra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></button>
-            <button data-type="line" title="Linha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 9-9"/></svg></button>
-            <button data-type="pie" title="Pizza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 4"/></svg></button>
-          </div></div>
-          <div class="panel-sub" data-i18n="breakdownSub">Todas as categorias de atendimento no período selecionado</div>
-          <div class="breakdown-hero-body">
-            <div class="chart-wrap" id="chartBreakdownWrap"><canvas id="chartBreakdown"></canvas></div>
-            <div id="breakdownList"></div>
-          </div>
+        <!-- GRÁFICO PRINCIPAL – Evolução dos Atendimentos em Saúde -->
+        <div class="panel" style="flex:1;min-height:380px;display:flex;flex-direction:column;">
+          <div class="panel-title"><span data-i18n="areaSaudeTitle">Evolução dos Atendimentos em Saúde</span><button class="info-icon" data-info="infoAreaSaude">i</button></div>
+          <div class="panel-sub" data-i18n="areaSaudeSub">Barras verticais por expedição — valor acima de cada barra — passe o mouse para detalhes</div>
+          <div class="chart-wrap" style="flex:1;min-height:320px;" id="chartAreaSaudeWrap"><canvas id="chartAreaSaude"></canvas></div>
         </div>
-        <div class="two-col" style="flex:1;min-height:0;">
-          <div class="panel">
-            <div class="panel-title"><span data-i18n="areaTitle">Evolução do Atendimento Geral</span><button class="info-icon" data-info="infoArea">i</button></div>
-            <div class="panel-sub" data-i18n="areaSub">Ao longo das expedições, na ordem em que ocorreram — passe o mouse para ver o município</div>
-            <div class="chart-wrap" id="chartAreaWrap"><canvas id="chartArea"></canvas></div>
-          </div>
-          <div class="panel">
-            <div class="panel-title"><span data-i18n="examMiniTitle">Exames por Tipo</span><button class="info-icon" data-info="infoExam">i</button></div>
-            <div class="panel-sub" data-i18n="examNote">Distribuição dos exames realizados, considerando o período selecionado.</div>
-            <div class="chart-wrap" id="
 
-chartExamsMiniWrap"><canvas id="chartExamsMini"></canvas></div>
+        <!-- ABRANGÊNCIA DAS EXPEDIÇÕES (NOVO) -->
+        <div class="panel" id="abrangenciaPanel" style="margin-top:16px;">
+          <div class="panel-title"><span data-i18n="abrangenciaTitle">Abrangência das Expedições</span><button class="info-icon" data-info="infoAbrangencia">i</button></div>
+          <div class="panel-sub" data-i18n="abrangenciaSub">Municípios e comunidades atendidos no período selecionado</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:10px;">
+            <div style="text-align:center;padding:12px;background:var(--panel-2);border-radius:10px;border-top:3px solid var(--navy);">
+              <div class="v mono" id="abrangenciaMunicipios" style="font-size:1.8rem;color:var(--navy);font-weight:700;">—</div>
+              <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;" data-i18n="abrangenciaMunL">Municípios</div>
+            </div>
+            <div style="text-align:center;padding:12px;background:var(--panel-2);border-radius:10px;border-top:3px solid var(--teal);">
+              <div class="v mono" id="abrangenciaComunidades" style="font-size:1.8rem;color:var(--teal);font-weight:700;">—</div>
+              <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;font-weight:600;" data-i18n="abrangenciaComL">Comunidades</div>
+            </div>
+            <div style="text-align:center;padding:12px;background:var(--panel-2);border-radius:10px;border-top:3px solid var(--gold);">
+              <button id="btnVerAbrangencia" class="report-btn" style="width:100%;font-size:0.75rem;padding:10px;" data-i18n="abrangenciaVerBtn">Ver lista completa</button>
+            </div>
           </div>
+          <div id="abrangenciaDetalhe" style="display:none;margin-top:12px;padding:12px;background:var(--panel-2);border-radius:10px;max-height:300px;overflow-y:auto;"></div>
         </div>
       </div>
     </div>
@@ -1530,7 +1562,25 @@ const I18N = {
   gauge2Title:"Participação da Odontologia",gauge2Sub:"% do atendimento em saúde",
   yoyVs:"vs.",
   bigGeralL:"Atendimento Geral",bigSaudeL:"Em Saúde",
+  dieselTotalL:"Total de Diesel",dieselMediaHint:"Média: {media} L/expedição ({n} expedições)",dieselSemDados:"Dados não disponíveis",
+  pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificação individual necessária",
   miniExpL:"Expedições",miniMunL:"Municípios",miniAvgL:"Média/Expedição",miniAlimL:"Refeições",
+  mediaBase:"Base: {n} expedições",
+  mediaDiaBase:"{dias} dias · {n} expedições",
+  mediaDiaSemDados:"Sem dias registrados",
+  mediaConsultasExpL:"Média Consultas Médicas / Exp.",
+  mediaExamesExpL:"Média Exames / Exp.",
+  mediaSaudeExpL:"Média Saúde / Exp.",
+  mediaAtendDiaL:"Média Atendimentos / Dia",
+  abrangenciaTitle:"Abrangência das Expedições",abrangenciaSub:"Municípios e comunidades atendidos no período selecionado",
+  abrangenciaMunL:"Municípios",abrangenciaComL:"Comunidades",
+  abrangenciaVerBtn:"Ver lista completa",abrangenciaOcultarBtn:"Ocultar",
+  areaSaudeTitle:"Evolução dos Atendimentos em Saúde",areaSaudeSub:"Barras verticais por expedição — valor acima de cada barra — passe o mouse para detalhes",
+  infoDiesel:"Consumo total de diesel no período. Média calculada apenas sobre expedições com registro de consumo.",
+  infoAbrangencia:"Quantidade de municípios e comunidades distintos atendidos no período. Clique em 'Ver lista completa' para expandir.",
+  infoAreaSaude:"Atendimentos em saúde por expedição, na ordem cronológica. Valores acima de cada barra.",
+  dieselPorExp:"Consumo por Expedição",dieselSemRegistro:"Expedições sem registro de diesel",
+  colExp:"Expedição",colMun:"Município",
   stackTitle:"Atendimento por Expedição · por Categoria",stackSub:"Composição de cada expedição, empilhada por tipo de atendimento",
   top5Title:"Top 5 Especialidades Médicas",top5Sub:"Maior volume de consultas no período",
   donutTitle:"Distribuição por Categoria",donutSub:"Participação de cada categoria no total",
@@ -1743,7 +1793,25 @@ const I18N = {
   gauge2Title:"Dental Share",gauge2Sub:"% of health attendance",
   yoyVs:"vs.",
   bigGeralL:"Total Attendance",bigSaudeL:"Health",
+  dieselTotalL:"Total Diesel",dieselMediaHint:"Avg: {media} L/expedition ({n} expeditions)",dieselSemDados:"Data not available",
+  pacientesUnicosL:"Unique Patients",pacientesUnicosNA:"N/A",pacientesUnicosHint:"Individual identification required",
   miniExpL:"Expeditions",miniMunL:"Municipalities",miniAvgL:"Avg/Expedition",miniAlimL:"Meals",
+  mediaBase:"Base: {n} expeditions",
+  mediaDiaBase:"{dias} days · {n} expeditions",
+  mediaDiaSemDados:"No days recorded",
+  mediaConsultasExpL:"Avg Consultations / Exp.",
+  mediaExamesExpL:"Avg Exams / Exp.",
+  mediaSaudeExpL:"Avg Health / Exp.",
+  mediaAtendDiaL:"Avg Attendances / Day",
+  abrangenciaTitle:"Expedition Coverage",abrangenciaSub:"Municipalities and communities served in the selected period",
+  abrangenciaMunL:"Municipalities",abrangenciaComL:"Communities",
+  abrangenciaVerBtn:"View complete list",abrangenciaOcultarBtn:"Hide",
+  areaSaudeTitle:"Health Attendance Trend",areaSaudeSub:"Vertical bars per expedition — value above each bar — hover for details",
+  infoDiesel:"Total diesel consumption for the period. Average calculated only over expeditions with consumption records.",
+  infoAbrangencia:"Number of distinct municipalities and communities served in the period. Click 'View complete list' to expand.",
+  infoAreaSaude:"Health attendances per expedition, in chronological order. Values above each bar.",
+  dieselPorExp:"Consumption per Expedition",dieselSemRegistro:"Expeditions without diesel record",
+  colExp:"Expedition",colMun:"Municipality",
   stackTitle:"Attendance by Expedition · by Category",stackSub:"Composition of each expedition, stacked by attendance type",
   top5Title:"Top 5 Medical Specialties",top5Sub:"Highest consultation volume in the period",
   donutTitle:"Category Distribution",donutSub:"Share of each category in the total",
@@ -3262,25 +3330,268 @@ function renderRecentExpeditions(){
 
 function renderDashboard(){
   const exp = currentExpeditions();
-  const totalGeral=sum(exp,'geral'), totalSaude=sum(exp,'saude');
-  const totalDiasAtend=exp.reduce((a,b)=>a+(b.diasAtendimento||0),0);
-  const totalDiasExp=exp.length * 7; // 7 dias padrão por expedição
+  const totalGeral = sum(exp, 'geral');
+  const totalSaude = sum(exp, 'saude');
+  const totalDiasAtend = exp.reduce((a, b) => a + (b.diasAtendimento || 0), 0);
+  const totalDiasExp = exp.length * 7;
+  const totalConsultas = sum(exp, 'consultas');
+  const totalExames = sum(exp, 'exames');
+  const totalDiesel = exp.reduce((a, b) => a + (b.diesel || 0), 0);
+  const dieselComDados = exp.filter(e => e.diesel != null && e.diesel > 0).length;
 
+  // --- Primeira linha ---
   document.getElementById('bigGeral').textContent = fmt(totalGeral);
   document.getElementById('bigSaude').textContent = fmt(totalSaude);
+  document.getElementById('bigCountExp').textContent = exp.length.toString();
+  document.getElementById('bigDiasExp').textContent = totalDiasExp.toString();
 
-  const bigDiasAtend = document.getElementById('bigDiasAtend');
-  if(bigDiasAtend) bigDiasAtend.textContent = totalDiasAtend.toFixed(1);
+  // Total de Diesel
+  const bigDieselTotal = document.getElementById('bigDieselTotal');
+  if (bigDieselTotal) bigDieselTotal.textContent = totalDiesel > 0 ? fmt(totalDiesel) : '—';
+  const dieselMediaHint = document.getElementById('dieselMediaHint');
+  if (dieselMediaHint) {
+    if (dieselComDados > 0) {
+      dieselMediaHint.textContent = I18N[CUR_LANG].dieselMediaHint ?
+        I18N[CUR_LANG].dieselMediaHint.replace('{media}', fmt(Math.round(totalDiesel / dieselComDados))).replace('{n}', dieselComDados)
+        : `Média: ${fmt(Math.round(totalDiesel / dieselComDados))} L/expedição (${dieselComDados} expedições)`;
+    } else {
+      dieselMediaHint.textContent = I18N[CUR_LANG].dieselSemDados || 'Dados não disponíveis';
+    }
+  }
 
-  const bigDiasExp = document.getElementById('bigDiasExp');
-  if(bigDiasExp) bigDiasExp.textContent = totalDiasExp.toString();
-
-  const bigCountExp = document.getElementById('bigCountExp');
-  if(bigCountExp) bigCountExp.textContent = exp.length.toString();
+  // Pacientes Únicos (usar soma de pacientes por expedição se não houver identificação individual)
+  const bigPacientesUnicos = document.getElementById('bigPacientesUnicos');
+  const pacientesUnicosHint = document.getElementById('pacientesUnicosHint');
+  const totalPacientesPlanilha = sum(exp, 'pacientes');
+  // Nota: pacientes na planilha = soma por expedição (pode ter duplicidade entre expedições)
+  // Sem identificação individual (CPF/nome), não podemos calcular únicos reais
+  if (bigPacientesUnicos) {
+    // Verificar se há identificação individual suficiente (não temos, então mostrar aviso)
+    bigPacientesUnicos.textContent = I18N[CUR_LANG].pacientesUnicosNA || 'N/D';
+  }
+  if (pacientesUnicosHint) {
+    pacientesUnicosHint.textContent = I18N[CUR_LANG].pacientesUnicosHint || 'Identificação individual necessária';
+  }
 
   renderYoyBadge('bigGeralDelta', 'geral');
   renderYoyBadge('bigSaudeDelta', 'saude');
+
+  // --- Segunda linha: Médias e eficiência ---
+  const nExp = exp.length || 1;
+  const mediaConsultasExp = Math.round(totalConsultas / nExp);
+  const mediaExamesExp = Math.round(totalExames / nExp);
+  const mediaSaudeExp = Math.round(totalSaude / nExp);
+
+  document.getElementById('bigMediaConsultasExp').textContent = fmt(mediaConsultasExp);
+  document.getElementById('bigMediaExamesExp').textContent = fmt(mediaExamesExp);
+  document.getElementById('bigMediaSaudeExp').textContent = fmt(mediaSaudeExp);
+
+  const mediaConsultasExpBase = document.getElementById('mediaConsultasExpBase');
+  const mediaExamesExpBase = document.getElementById('mediaExamesExpBase');
+  const mediaSaudeExpBase = document.getElementById('mediaSaudeExpBase');
+  if (mediaConsultasExpBase) mediaConsultasExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
+  if (mediaExamesExpBase) mediaExamesExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
+  if (mediaSaudeExpBase) mediaSaudeExpBase.textContent = I18N[CUR_LANG].mediaBase ? I18N[CUR_LANG].mediaBase.replace('{n}', nExp) : `Base: ${nExp} expedições`;
+
+  // Média Atendimentos / Dia (somente expedições com dias registrados > 0)
+  const expComDias = exp.filter(e => e.diasAtendimento && e.diasAtendimento > 0);
+  const totalDiasValidos = expComDias.reduce((a, b) => a + (b.diasAtendimento || 0), 0);
+  const mediaAtendDia = totalDiasValidos > 0 ? totalSaude / totalDiasValidos : 0;
+  const nExpComDias = expComDias.length;
+
+  const bigMediaAtendDia = document.getElementById('bigMediaAtendDia');
+  const mediaAtendDiaBase = document.getElementById('mediaAtendDiaBase');
+  if (bigMediaAtendDia) {
+    bigMediaAtendDia.textContent = totalDiasValidos > 0 ? fmtAvg(mediaAtendDia) : '—';
+  }
+  if (mediaAtendDiaBase) {
+    if (totalDiasValidos > 0) {
+      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaBase
+        ? I18N[CUR_LANG].mediaDiaBase.replace('{dias}', totalDiasValidos.toFixed(1)).replace('{n}', nExpComDias)
+        : `${totalDiasValidos.toFixed(1)} dias · ${nExpComDias} expedições`;
+    } else {
+      mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaDiaSemDados || 'Sem dias registrados';
+    }
+  }
+
+  // --- Abrangência ---
+  const municipiosSet = new Set();
+  const comunidadesSet = new Set();
+  exp.forEach(e => {
+    if (e.mun) municipiosSet.add(e.mun);
+    if (e.comunidade) comunidadesSet.add(e.comunidade);
+  });
+  document.getElementById('abrangenciaMunicipios').textContent = municipiosSet.size.toString();
+  document.getElementById('abrangenciaComunidades').textContent = comunidadesSet.size.toString();
+
+  // Botão ver abrangência
+  const btnVer = document.getElementById('btnVerAbrangencia');
+  const detalheDiv = document.getElementById('abrangenciaDetalhe');
+  if (btnVer && detalheDiv) {
+    btnVer.onclick = () => {
+      if (detalheDiv.style.display === 'none' || detalheDiv.style.display === '') {
+        // Agrupar comunidades por município
+        const mapa = {};
+        exp.forEach(e => {
+          if (!e.mun) return;
+          if (!mapa[e.mun]) mapa[e.mun] = new Set();
+          if (e.comunidade) mapa[e.mun].add(e.comunidade);
+        });
+        let html = '<div style="font-size:0.8rem;">';
+        Object.keys(mapa).sort().forEach(mun => {
+          const coms = Array.from(mapa[mun]).sort().join(', ');
+          html += `<div style="margin-bottom:8px;"><strong>${mun}:</strong> ${coms}</div>`;
+        });
+        html += '</div>';
+        detalheDiv.innerHTML = html;
+        detalheDiv.style.display = 'block';
+        btnVer.textContent = I18N[CUR_LANG].abrangenciaOcultarBtn || 'Ocultar';
+      } else {
+        detalheDiv.style.display = 'none';
+        btnVer.textContent = I18N[CUR_LANG].abrangenciaVerBtn || 'Ver lista completa';
+      }
+    };
+  }
+
+  // Event listener para card de diesel
+  const dieselCard = document.getElementById('dieselCard');
+  if (dieselCard) {
+    dieselCard.onclick = () => openDieselDetalhe(exp);
+  }
+
   renderTripInfo();
+  buildChartAreaSaude(exp);
+}
+
+// --- Novo gráfico: Evolução dos Atendimentos em Saúde ---
+let chartAreaSaude;
+function buildChartAreaSaude(exp){
+  if(!window.HAS_CHART || !document.getElementById('chartAreaSaude')) return;
+  destroyIfExists(chartAreaSaude);
+  const ctx = document.getElementById('chartAreaSaude').getContext('2d');
+  const colors = getChartColors();
+  const tealColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#1a5d50';
+  const goldColor = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#b8934a';
+  const labels = exp.map(e => `${e.year}·${e.n} — ${e.mun}`);
+  chartAreaSaude = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: I18N[CUR_LANG].areaSaudeTitle || 'Atendimentos em Saúde',
+        data: exp.map(e => e.saude),
+        backgroundColor: tealColor,
+        borderRadius: 5,
+        maxBarThickness: 40
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => {
+              const e = exp[items[0].dataIndex];
+              return `${e.year}·${e.n} — ${e.mun}${e.data ? ' — ' + e.data : ''}`;
+            },
+            label: (item) => `${I18N[CUR_LANG].areaSaudeTitle || 'Atendimentos em Saúde'}: ${fmt(item.raw)}`
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { font: { size: 8 }, color: colors.axisText, maxRotation: 60, minRotation: 60 },
+          grid: { display: false }
+        },
+        y: {
+          grid: { color: colors.gridColor },
+          beginAtZero: true
+        }
+      }
+    }
+  });
+  markLoaded('chartAreaSaude');
+}
+
+// --- Detalhamento de Diesel por Expedição ---
+function openDieselDetalhe(exp){
+  const t = I18N[CUR_LANG];
+  const expComDiesel = exp.filter(e => e.diesel != null && e.diesel > 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
+  const expSemDiesel = exp.filter(e => e.diesel == null || e.diesel === 0).sort((a,b) => (a.year - b.year) || (a.n - b.n));
+
+  const total = exp.reduce((a,b) => a + (b.diesel || 0), 0);
+  const media = expComDiesel.length > 0 ? total / expComDiesel.length : 0;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'dieselDetalheOverlay';
+  overlay.style.cssText = 'position:fixed;inset:0;background:var(--overlay-bg);z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;';
+  overlay.innerHTML = `
+    <div class="modal-card-light" style="background:var(--panel);border-radius:14px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div class="serif" style="font-size:1.3rem;font-weight:600;color:var(--navy);">${t.dieselTotalL || 'Total de Diesel'}</div>
+          <div style="color:var(--muted);font-size:0.85rem;">${exp.length} expedições no período (${YEAR === 'all' ? 'Todos os anos' : YEAR})</div>
+        </div>
+        <button id="dieselDetalheClose" style="background:var(--panel-2);border:1px solid var(--line);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--muted);">✕</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px;">
+        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--gold);text-align:center;">
+          <div class="serif mono" style="font-size:1.6rem;color:var(--gold);">${total > 0 ? fmt(total) : '—'}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Total (L)</div>
+        </div>
+        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--teal);text-align:center;">
+          <div class="serif mono" style="font-size:1.6rem;color:var(--teal);">${expComDiesel.length > 0 ? fmt(Math.round(media)) : '—'}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Média/Exp. (L)</div>
+        </div>
+        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--navy);text-align:center;">
+          <div class="serif mono" style="font-size:1.6rem;color:var(--navy);">${expComDiesel.length}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Com Registro</div>
+        </div>
+        <div style="background:var(--panel-2);border-radius:10px;padding:14px;border-top:3px solid var(--danger);text-align:center;">
+          <div class="serif mono" style="font-size:1.6rem;color:var(--danger);">${expSemDiesel.length}</div>
+          <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;">Sem Registro</div>
+        </div>
+      </div>
+
+      ${expComDiesel.length > 0 ? `
+      <div style="margin-bottom:16px;">
+        <div style="font-weight:600;font-size:0.85rem;color:var(--navy);margin-bottom:8px;">${t.dieselPorExp || 'Consumo por Expedição'}</div>
+        <div style="max-height:300px;overflow-y:auto;">
+          <table style="width:100%;font-size:0.8rem;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--navy-soft);">
+                <th style="padding:8px;text-align:left;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">${t.colExp || 'Expedição'}</th>
+                <th style="padding:8px;text-align:left;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">${t.colMun || 'Município'}</th>
+                <th style="padding:8px;text-align:right;font-size:0.65rem;text-transform:uppercase;color:var(--navy);">Diesel (L)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${expComDiesel.map(e => `
+                <tr style="border-bottom:1px solid var(--line);">
+                  <td style="padding:8px;">${e.year}·${e.n}</td>
+                  <td style="padding:8px;">${e.mun}</td>
+                  <td style="padding:8px;text-align:right;font-weight:600;color:var(--gold);">${fmt(e.diesel)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+
+      ${expSemDiesel.length > 0 ? `
+      <div>
+        <div style="font-weight:600;font-size:0.85rem;color:var(--muted);margin-bottom:8px;">${t.dieselSemRegistro || 'Expedições sem registro de diesel'}</div>
+        <div style="font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;">
+          ${expSemDiesel.map(e => `<span style="background:var(--panel-2);padding:4px 8px;border-radius:6px;">${e.year}·${e.n} — ${e.mun}</span>`).join('')}
+        </div>
+      </div>` : ''}
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if(e.target === overlay) overlay.remove(); });
+  document.getElementById('dieselDetalheClose').addEventListener('click', () => overlay.remove());
 }
 
 function renderVoyage(){
