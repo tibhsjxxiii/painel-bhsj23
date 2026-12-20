@@ -464,7 +464,7 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
       <div>
         <h1 class="serif" data-i18n="brandTitle">Barco Hospital São João XXIII</h1>
         <div class="sub" data-i18n="brandSub">Painel Executivo de Expedições · Amazonas</div>
-        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 15:58</div>
+        <div class="updated-badge" data-i18n-prefix="updatedPrefix">Atualizado em 19/12/2026 21:17</div>
       </div>
       <div class="topbar-controls">
         <button id="btnLastExp" class="report-btn" style="display:flex;align-items:center;gap:8px;background:var(--gold);">
@@ -1061,13 +1061,13 @@ code.inline{background:var(--navy-soft);padding:2px 6px;border-radius:4px;font-f
           </section>
 
           <div class="report-doc-footer">
-            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:58</div>
+            <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 21:17</div>
           </div>
         </div>
       </div>
     </div>
     <footer class="app-footer">
-      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 15:58</div>
+      <div data-i18n="footerText">Fonte: planilha oficial de expedições · Extração programática, linha por linha · Última atualização: 19/12/2026 21:17</div>
     </footer>
   </main>
 </div>
@@ -1398,7 +1398,7 @@ const EXAMS_BY_YEAR = {"2025": {"Raios-X": 4807, "Mamografia": 3624, "Ultrassom"
     if(exp.exam) exp.exam = mergeDict(exp.exam, examCanon);
   });
 })();
-const GENERATED_AT = "19/12/2026 15:58";
+const GENERATED_AT = "19/12/2026 21:17";
 
 // Dados anuais de pacientes atendidos e atendimentos gerais — extraídos automaticamente
 // da planilha de expedições pelo gerador de dashboard.
@@ -1596,10 +1596,10 @@ const I18N = {
   dieselResumoPeriodo:"2025 ignorado no cálculo de média — sem dados de diesel",
   pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificação individual necessária",
   miniExpL:"Expedições",miniMunL:"Municípios",miniAvgL:"Média/Expedição",miniAlimL:"Refeições",
-  dieselPorExp:"Consumo por Expedición",dieselSemRegistro:"Expediciones sin registro de diesel",
-  dieselResumoL:"Resumen de Diesel",navResumoL:"Resumen de Navegación",navDetalheL:"Detalle de Navegación",
-  dieselResumoPeriodo:"2025 ignorado en el cálculo de media — sin datos de diesel",
-  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  dieselPorExp:"Consumo de Diesel por Expedição",dieselSemRegistro:"Expedições sem registro de diesel",
+  dieselResumoL:"Resumo de Diesel",navResumoL:"Resumo de Navegação",navDetalheL:"Detalhamento de Navegação",
+  dieselResumoPeriodo:"2025 ignorado no cálculo de média — sem dados de diesel",
+  mediaSaudeExpL:"Média de Atendimentos por Expedição",mediaAtendDiaL:"Média Geral por Expedição",
   mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
   mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
   pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
@@ -2332,15 +2332,15 @@ const I18N = {
   navDieselMissoes:"Expediciones con Datos:",
   navDieselAviso:"Datos de consumo de diésel disponibles solo para 2026. Datos de 2025 no registrados.",
   navDieselSemInfo:"Sin datos",
-  dieselPorExp:"Consumo por Expedición",dieselSemRegistro:"Expediciones sin registro de diesel",
-  dieselResumoL:"Resumen de Diesel",navResumoL:"Resumen de Navegación",navDetalheL:"Detalle de Navegación",
-  dieselResumoPeriodo:"2025 ignorado en el cálculo de media — sin datos de diesel",
-  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  dieselPorExp:"Consumo de Diesel por Expedição",dieselSemRegistro:"Expedições sem registro de diesel",
+  dieselResumoL:"Resumo de Diesel",navResumoL:"Resumo de Navegação",navDetalheL:"Detalhamento de Navegação",
+  dieselResumoPeriodo:"2025 ignorado no cálculo de média — sem dados de diesel",
+  mediaSaudeExpL:"Média de Atendimentos por Expedição",mediaAtendDiaL:"Média Geral por Expedição",
   mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
   mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
   pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
   mediaConsultasExpL:"Média Consultas Médicas / Exp.",mediaExamesExpL:"Média Exames / Exp.",
-  mediaSaudeExpL:"Média de Atendimentos por Expedición",mediaAtendDiaL:"Média de Atendimentos por Expedición",
+  mediaSaudeExpL:"Média de Atendimentos por Expedição",mediaAtendDiaL:"Média Geral por Expedição",
   mediaSaudeExpBase:"Média de atendimentos em saúde por expedição ({n} expedições)",
   mediaAtendDiaBase:"Média de atendimentos gerais por expedição ({n} expedições)",
   pacientesUnicosL:"Pacientes Únicos",pacientesUnicosNA:"N/D",pacientesUnicosHint:"Identificación individual necesaria",
@@ -3457,7 +3457,7 @@ function renderDashboard(){
   }
   if (mediaAtendDiaBase) {
     mediaAtendDiaBase.textContent = I18N[CUR_LANG].mediaAtendDiaBase
-      ? I18N[CUR_LANG].mediaDiaBase.replace('{n}', nExp)
+      ? I18N[CUR_LANG].mediaAtendDiaBase.replace('{n}', nExp)
       : `Média de atendimentos gerais por expedição (${nExp} expedições)`;
   }
 
